@@ -1,0 +1,45 @@
+name: Avoid AI Writing Gate
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "docs/**/*.md"
+      - "specs/**/*.md"
+      - ".github/workflows/avoid-ai-writing.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "docs/**/*.md"
+      - "specs/**/*.md"
+      - ".github/workflows/avoid-ai-writing.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  avoid-ai-writing:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: lts/*
+
+      - name: Avoid AI Writing Gate
+        uses: conorbronsdon/avoid-ai-writing@v3.39.1
+        with:
+          glob: "docs/**/*.md"
+          context: technical
+          threshold: "6"
+
+      - name: Avoid AI Writing Gate (specs)
+        uses: conorbronsdon/avoid-ai-writing@v3.39.1
+        with:
+          glob: "specs/**/*.md"
+          context: technical
+          threshold: "6"
