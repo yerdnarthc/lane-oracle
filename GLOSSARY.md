@@ -40,6 +40,10 @@ _Avoid_: Valve role, tag, class
 A hero's execution difficulty tier (`1–3`) alongside micro-management burden (`No Micro`), used to cap **Candidate Heroes**.
 _Avoid_: Difficulty, skill floor
 
+**Innate Ability**:
+A hero's built-in passive ability displayed as read-only context on a **Recommendation** without affecting filtering or scoring.
+_Avoid_: Facet, passive perk
+
 **Personal Hero Pool**:
 A player's locally stored hero eligibility preferences, defaulting to all heroes minus **Personal Exclusions** with an optional **Comfort Pool** mode that intersects with active filters.
 _Avoid_: Roster, favorites, allowlist
