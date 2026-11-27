@@ -67,5 +67,5 @@ A ranked **Candidate Hero** surfaced for the current **Draft Board** (or current
 _Avoid_: Suggestion, tip, result
 
 **Coaching Note**:
-A concise one-line explanation attached to a **Recommendation** summarizing why the pick fits the **Draft Board** and flagging any **Position** overlap with an **Allied Pick**.
+A concise one-line explanation attached to a **Recommendation** summarizing why the pick fits the **Draft Board**.
 _Avoid_: Reason, explanation, tooltip
