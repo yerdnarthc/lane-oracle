@@ -1,0 +1,309 @@
+@* THROWAWAY PROTOTYPE VARIANT A: Command Palette & Split Coach (no card grid) *@
+
+<div class="mx-auto max-w-6xl px-3 sm:px-6 pt-4">
+    <!-- Top Brand & Omnibox Command Bar -->
+    <header class="rounded-lg border border-gb-border bg-gb-surface p-3 mb-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <div class="flex items-center gap-2.5">
+                <span class="text-base font-bold tracking-tight text-gb-gold">LaneOracle</span>
+                <span class="rounded bg-gb-elevated border border-gb-border px-2 py-0.5 text-[11px] text-gb-muted">Patch 7.42a · Herald–Ancient</span>
+            </div>
+            <div class="flex items-center gap-2 text-xs">
+                <button type="button" @onclick="LoadSample" class="rounded border border-gb-border bg-gb-elevated px-2.5 py-1 text-gb-fg2 hover:border-gb-gold hover:text-gb-gold transition">
+                    Load Sample Draft
+                </button>
+                <button type="button" @onclick="ClearDraft" class="rounded border border-gb-border bg-gb-elevated px-2.5 py-1 text-gb-muted hover:text-gb-red transition">
+                    Clear Board
+                </button>
+            </div>
+        </div>
+
+        <!-- Keyboard-first Omnibox + Target Switch -->
+        <div class="flex flex-col sm:flex-row gap-2">
+            <div class="flex rounded-md border border-gb-border bg-gb-canvas p-0.5 shrink-0">
+                @foreach (var target in new[] { (DraftSlotKind.Enemy, "Enemy", "text-gb-red bg-gb-red/15"), (DraftSlotKind.Ally, "Ally", "text-gb-ally bg-gb-ally/15"), (DraftSlotKind.Ban, "Ban", "text-gb-muted bg-gb-hover") })
+                {
+                    var active = State.ActiveTarget == target.Item1;
+                    <button type="button"
+                            @onclick="() => SetTarget(target.Item1)"
+                            class="px-2.5 py-1 rounded text-xs font-semibold transition @(active ? target.Item3 : "text-gb-dim hover:text-gb-fg")">
+                        @target.Item2
+                    </button>
+                }
+            </div>
+
+            <div class="relative flex-1">
+                <input id="variant-a-search"
+                       type="text"
+                       value="@State.SearchQuery"
+                       @oninput="OnSearchInput"
+                       @onkeydown="OnSearchKeyDown"
+                       placeholder="Type hero alias (e.g. pa, am, es, cm) — Enter adds Enemy · Alt+Enter Ally · Shift+Enter Ban"
+                       class="w-full rounded-md border border-gb-border-strong bg-gb-canvas px-3 py-1.5 text-sm text-gb-fg placeholder:text-gb-dim focus:border-gb-gold focus:outline-none" />
+
+                @if (!string.IsNullOrWhiteSpace(State.SearchQuery))
+                {
+                    var matches = State.SearchMatches().ToList();
+                    <div class="absolute left-0 right-0 top-full mt-1 z-30 rounded-md border border-gb-border-strong bg-gb-elevated shadow-2xl divide-y divide-gb-border">
+                        @if (matches.Count == 0)
+                        {
+                            <div class="px-3 py-2 text-xs text-gb-muted">No matching available heroes.</div>
+                        }
+                        else
+                        {
+                            @foreach (var hero in matches)
+                            {
+                                <div class="flex items-center justify-between px-3 py-1.5 hover:bg-gb-hover text-xs">
+                                    <button type="button" @onclick="() => AddHero(hero, null)" class="flex items-center gap-2 text-left flex-1">
+                                        <span class="inline-flex h-6 w-6 items-center justify-center rounded border text-[10px] font-bold @PrototypeState.AttributeColorClass(hero.Attribute)">@hero.ShortCode</span>
+                                        <span class="font-semibold text-gb-fg">@hero.Name</span>
+                                        <span class="text-gb-dim">@PrototypeState.FormatPosition(hero.PrimaryPosition)</span>
+                                    </button>
+                                    <div class="flex items-center gap-1">
+                                        <button type="button" @onclick="() => AddHero(hero, DraftSlotKind.Enemy)" class="rounded px-1.5 py-0.5 text-[11px] bg-gb-red/15 text-gb-red hover:bg-gb-red/30">+Enemy</button>
+                                        <button type="button" @onclick="() => AddHero(hero, DraftSlotKind.Ally)" class="rounded px-1.5 py-0.5 text-[11px] bg-gb-ally/15 text-gb-ally hover:bg-gb-ally/30">+Ally</button>
+                                        <button type="button" @onclick="() => AddHero(hero, DraftSlotKind.Ban)" class="rounded px-1.5 py-0.5 text-[11px] bg-gb-hover text-gb-muted hover:text-gb-fg">+Ban</button>
+                                    </div>
+                                </div>
+                            }
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- Inline Draft Board Chip Strip -->
+        <div class="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs">
+            <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-gb-ally font-semibold">Allied (@State.AlliedPicks.Count/4):</span>
+                @if (State.AlliedPicks.Count == 0)
+                {
+                    <span class="text-gb-dim italic">none</span>
+                }
+                @foreach (var hero in State.AlliedPicks)
+                {
+                    <button type="button" @onclick="() => RemoveHero(hero.Id)" class="inline-flex items-center gap-1 rounded border border-gb-ally/40 bg-gb-ally/10 px-2 py-0.5 text-gb-ally hover:bg-gb-ally/20" title="Click to remove">
+                        <span>@hero.Name</span><span class="opacity-60">×</span>
+                    </button>
+                }
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-gb-red font-semibold">Enemy (@State.EnemyPicks.Count/5):</span>
+                @if (State.EnemyPicks.Count == 0)
+                {
+                    <span class="text-gb-dim italic">none</span>
+                }
+                @foreach (var hero in State.EnemyPicks)
+                {
+                    <button type="button" @onclick="() => RemoveHero(hero.Id)" class="inline-flex items-center gap-1 rounded border border-gb-red/40 bg-gb-red/10 px-2 py-0.5 text-gb-red hover:bg-gb-red/20" title="Click to remove">
+                        <span>@hero.Name</span><span class="opacity-60">×</span>
+                    </button>
+                }
+            </div>
+
+            @if (State.BannedHeroes.Count > 0)
+            {
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-gb-dim font-semibold">Banned (@State.BannedHeroes.Count):</span>
+                    @foreach (var hero in State.BannedHeroes)
+                    {
+                        <button type="button" @onclick="() => RemoveHero(hero.Id)" class="inline-flex items-center gap-1 rounded border border-gb-border bg-gb-elevated px-2 py-0.5 text-gb-muted line-through hover:text-gb-fg" title="Click to remove">
+                            <span>@hero.Name</span>
+                        </button>
+                    }
+                </div>
+            }
+        </div>
+    </header>
+
+    <!-- Two-Column Split: Left Sticky Criteria Rail + Main Editorial Shortlist -->
+    <div class="grid grid-cols-1 md:grid-cols-[260px_1fr] gap-4 items-start">
+        <aside class="rounded-lg border border-gb-border bg-gb-surface p-3 space-y-4">
+            <div>
+                <div class="flex items-center justify-between mb-1.5">
+                    <h2 class="text-xs font-semibold uppercase tracking-wider text-gb-muted">Position</h2>
+                    <button type="button" @onclick="ResetFilters" class="text-[11px] text-gb-dim hover:text-gb-gold">Reset</button>
+                </div>
+                <div class="grid grid-cols-2 gap-1">
+                    @foreach (var pos in Enum.GetValues<Position>())
+                    {
+                        var selected = State.SelectedPosition == pos;
+                        <button type="button"
+                                @onclick="() => SetPosition(pos)"
+                                class="rounded px-2 py-1 text-left text-xs font-medium border transition @(selected ? "border-gb-gold bg-gb-gold/15 text-gb-gold" : "border-gb-border bg-gb-elevated text-gb-fg2 hover:bg-gb-hover")">
+                            @PrototypeState.FormatPosition(pos)
+                        </button>
+                    }
+                </div>
+                @if (State.HasPositionOverlapWarning())
+                {
+                    <div class="mt-2 rounded border border-gb-orange/50 bg-gb-orange/10 px-2 py-1.5 text-[11px] text-gb-orange leading-snug">
+                        ⚠ Allied Pick (@State.GetPositionOverlapHeroNames()) already fills @PrototypeState.FormatPosition(State.SelectedPosition).
+                    </div>
+                }
+            </div>
+
+            <div>
+                <h2 class="text-xs font-semibold uppercase tracking-wider text-gb-muted mb-1.5">Primary Attribute</h2>
+                <div class="grid grid-cols-5 gap-1">
+                    @foreach (var attr in Enum.GetValues<PrimaryAttribute>())
+                    {
+                        var selected = State.SelectedAttribute == attr;
+                        <button type="button"
+                                @onclick="() => SetAttribute(attr)"
+                                class="rounded py-1 text-center text-[11px] font-bold border transition @(selected ? "border-gb-gold bg-gb-gold/15 text-gb-gold" : "border-gb-border bg-gb-elevated text-gb-muted hover:text-gb-fg")">
+                            @PrototypeState.AttributeShort(attr)
+                        </button>
+                    }
+                </div>
+            </div>
+
+            <div>
+                <h2 class="text-xs font-semibold uppercase tracking-wider text-gb-muted mb-1.5">Playstyle Traits (AND)</h2>
+                <div class="flex flex-wrap gap-1">
+                    @foreach (var trait in Enum.GetValues<PlaystyleTrait>())
+                    {
+                        var active = State.SelectedTraits.Contains(trait);
+                        <button type="button"
+                                @onclick="() => ToggleTrait(trait)"
+                                class="rounded px-2 py-0.5 text-[11px] border transition @(active ? "border-gb-blue bg-gb-blue/20 text-gb-blue font-semibold" : "border-gb-border bg-gb-elevated text-gb-muted hover:text-gb-fg")">
+                            @trait
+                        </button>
+                    }
+                </div>
+            </div>
+
+            <div class="space-y-2 border-t border-gb-border pt-3">
+                <div class="flex items-center justify-between text-xs">
+                    <span class="text-gb-muted">Max Complexity</span>
+                    <div class="flex gap-1">
+                        @for (var c = 1; c <= 3; c++)
+                        {
+                            var lvl = c;
+                            <button type="button"
+                                    @onclick="() => SetMaxComplexity(lvl)"
+                                    class="h-6 w-6 rounded border text-xs font-semibold @(State.MaxComplexity == lvl ? "border-gb-gold bg-gb-gold/15 text-gb-gold" : "border-gb-border bg-gb-elevated text-gb-muted")">
+                                @lvl
+                            </button>
+                        }
+                    </div>
+                </div>
+
+                <label class="flex items-center justify-between text-xs text-gb-fg2 cursor-pointer">
+                    <span>No Micro only</span>
+                    <input type="checkbox" checked="@State.NoMicroOnly" @onchange="ToggleNoMicro" class="accent-gb-gold" />
+                </label>
+
+                <label class="flex items-center justify-between text-xs text-gb-fg2 cursor-pointer">
+                    <span>Comfort Pool only (@State.ComfortPool.Count)</span>
+                    <input type="checkbox" checked="@State.ComfortPoolOnly" @onchange="ToggleComfortOnly" class="accent-gb-gold" />
+                </label>
+            </div>
+        </aside>
+
+        <!-- Main Pane: Editorial Ranked List (No Card Grid) -->
+        <section class="rounded-lg border border-gb-border bg-gb-surface overflow-hidden">
+            @{
+                var (recs, usedFallback, strictCount) = State.GetRecommendations(8);
+            }
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gb-border px-4 py-2.5 bg-gb-elevated/60">
+                <div class="flex items-center gap-2">
+                    <h1 class="text-sm font-bold text-gb-fg">Recommendations</h1>
+                    <span class="text-xs text-gb-muted">@strictCount exact Candidate Heroes</span>
+                </div>
+                @if (usedFallback)
+                {
+                    <span class="rounded border border-gb-orange/50 bg-gb-orange/15 px-2 py-0.5 text-[11px] text-gb-orange">
+                        &lt;3 exact matches — relaxed near-matches shown below
+                    </span>
+                }
+            </div>
+
+            <div class="divide-y divide-gb-border">
+                @for (var i = 0; i < recs.Count; i++)
+                {
+                    var rec = recs[i];
+                    var rank = i + 1;
+                    var isComfort = State.ComfortPool.Contains(rec.Hero.Id);
+                    <div class="flex items-start gap-3 px-4 py-3 hover:bg-gb-hover/60 transition @(rec.IsNearMatchFallback ? "opacity-80" : "")">
+                        <div class="w-6 pt-0.5 text-sm font-bold @(rank <= 3 && !rec.IsNearMatchFallback ? "text-gb-gold" : "text-gb-dim")">
+                            #@rank
+                        </div>
+
+                        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border-2 bg-gb-canvas text-xs font-extrabold @PrototypeState.AttributeColorClass(rec.Hero.Attribute)">
+                            @rec.Hero.ShortCode
+                        </div>
+
+                        <div class="min-w-0 flex-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="font-bold text-sm text-gb-fg">@rec.Hero.Name</span>
+                                <span class="rounded bg-gb-elevated px-1.5 py-0.5 text-[11px] font-medium text-gb-fg2">
+                                    @PrototypeState.FormatPosition(rec.Hero.PrimaryPosition)
+                                </span>
+                                @if (rec.IsFlexFit)
+                                {
+                                    <span class="rounded border border-gb-blue/40 bg-gb-blue/10 px-1.5 py-0.5 text-[10px] text-gb-blue">Flex</span>
+                                }
+                                @if (isComfort)
+                                {
+                                    <span class="text-gb-gold text-xs" title="In Comfort Pool">★</span>
+                                }
+                                <span class="text-[11px] text-gb-dim">Innate: @rec.Hero.Innate</span>
+                            </div>
+
+                            <p class="mt-1 text-sm text-gb-fg2 leading-snug">
+                                @rec.CoachingNote
+                            </p>
+                        </div>
+
+                        <div class="flex flex-col items-end gap-1.5 shrink-0">
+                            <span class="rounded border border-gb-ally/40 bg-gb-ally/10 px-2 py-0.5 text-xs font-semibold text-gb-ally">
+                                @rec.EdgeBadge
+                            </span>
+                            <div class="flex items-center gap-2 text-[11px]">
+                                <button type="button" @onclick="() => ToggleComfort(rec.Hero.Id)" class="text-gb-dim hover:text-gb-gold">
+                                    @(isComfort ? "Unstar" : "Star")
+                                </button>
+                                <button type="button" @onclick="() => ExcludeHero(rec.Hero.Id)" class="text-gb-dim hover:text-gb-red">
+                                    Exclude
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </section>
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public PrototypeState State { get; set; } = default!;
+    [Parameter, EditorRequired] public EventCallback OnChanged { get; set; }
+
+    private Task SetTarget(DraftSlotKind kind) { State.ActiveTarget = kind; return OnChanged.InvokeAsync(); }
+    private Task OnSearchInput(ChangeEventArgs e) { State.SearchQuery = e.Value?.ToString() ?? ""; return OnChanged.InvokeAsync(); }
+
+    private Task OnSearchKeyDown(KeyboardEventArgs e)
+    {
+        if (e.Key != "Enter") return Task.CompletedTask;
+        var first = State.SearchMatches().FirstOrDefault();
+        if (first is null) return Task.CompletedTask;
+        var target = e.AltKey ? DraftSlotKind.Ally : e.ShiftKey ? DraftSlotKind.Ban : (DraftSlotKind?)null;
+        return AddHero(first, target);
+    }
+
+    private Task AddHero(ProtoHero hero, DraftSlotKind? target) { State.TryAddHero(hero, target); return OnChanged.InvokeAsync(); }
+    private Task RemoveHero(string id) { State.RemoveHero(id); return OnChanged.InvokeAsync(); }
+    private Task SetPosition(Position pos) { State.SelectedPosition = pos; return OnChanged.InvokeAsync(); }
+    private Task SetAttribute(PrimaryAttribute attr) { State.SelectedAttribute = attr; return OnChanged.InvokeAsync(); }
+    private Task ToggleTrait(PlaystyleTrait t) { State.ToggleTrait(t); return OnChanged.InvokeAsync(); }
+    private Task SetMaxComplexity(int c) { State.MaxComplexity = c; return OnChanged.InvokeAsync(); }
+    private Task ToggleNoMicro(ChangeEventArgs e) { State.NoMicroOnly = (bool)(e.Value ?? false); return OnChanged.InvokeAsync(); }
+    private Task ToggleComfortOnly(ChangeEventArgs e) { State.ComfortPoolOnly = (bool)(e.Value ?? false); return OnChanged.InvokeAsync(); }
+    private Task ExcludeHero(string id) { State.ToggleExclusion(id); return OnChanged.InvokeAsync(); }
+    private Task ToggleComfort(string id) { State.ToggleComfort(id); return OnChanged.InvokeAsync(); }
+    private Task LoadSample() { State.LoadSampleDraft(); return OnChanged.InvokeAsync(); }
+    private Task ClearDraft() { State.ClearDraft(); return OnChanged.InvokeAsync(); }
+    private Task ResetFilters() { State.ResetFilters(); return OnChanged.InvokeAsync(); }
+}

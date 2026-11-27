@@ -1,0 +1,41 @@
+﻿@page "/"
+@page "/prototype/live-draft"
+@inject NavigationManager Nav
+
+@* THROWAWAY PROTOTYPE HOST — Three structurally different Gruvbox live-draft UI variants switchable via ?variant=A|B|C *@
+
+@if (_variant == "B")
+{
+    <VariantBDraftArena State="_state" OnChanged="StateHasChanged" />
+}
+else if (_variant == "C")
+{
+    <VariantCHeroMatrix State="_state" OnChanged="StateHasChanged" />
+}
+else
+{
+    <VariantACommandSplit State="_state" OnChanged="StateHasChanged" />
+}
+
+<PrototypeSwitcher CurrentVariant="@_variant" OnVariantSelected="SelectVariant" State="_state" />
+
+@code {
+    [SupplyParameterFromQuery(Name = "variant")]
+    public string? VariantQuery { get; set; }
+
+    private readonly PrototypeState _state = new();
+    private string _variant = "A";
+
+    protected override void OnParametersSet()
+    {
+        var normalized = (VariantQuery ?? "A").Trim().ToUpperInvariant();
+        _variant = normalized is "A" or "B" or "C" ? normalized : "A";
+    }
+
+    private void SelectVariant(string nextVariant)
+    {
+        _variant = nextVariant;
+        var uri = Nav.GetUriWithQueryParameter("variant", nextVariant);
+        Nav.NavigateTo(uri, replace: true);
+    }
+}

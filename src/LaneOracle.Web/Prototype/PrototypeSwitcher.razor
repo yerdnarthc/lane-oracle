@@ -1,0 +1,109 @@
+@inject IJSRuntime JS
+@implements IDisposable
+
+@if (ShowInEnvironment)
+{
+    <div data-testid="prototype-switcher" class="fixed bottom-3 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-1.5 max-w-[95vw]">
+        @if (_showStateInspector)
+        {
+            <div class="w-[min(92vw,720px)] rounded-lg border border-gb-gold/50 bg-gb-canvas/95 backdrop-blur px-3 py-2 text-xs text-gb-fg2 shadow-xl">
+                <div class="flex items-center justify-between mb-1 text-gb-gold font-semibold">
+                    <span>PROTOTYPE STATE INSPECTOR (in-memory only)</span>
+                    <button type="button" @onclick="() => _showStateInspector = false" class="text-gb-muted hover:text-gb-fg px-1">✕</button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 text-[11px] leading-snug">
+                    <div><span class="text-gb-ally">Allied Picks (@State.AlliedPicks.Count/4):</span> @(State.AlliedPicks.Count == 0 ? "none" : string.Join(", ", State.AlliedPicks.Select(h => h.Name)))</div>
+                    <div><span class="text-gb-red">Enemy Picks (@State.EnemyPicks.Count/5):</span> @(State.EnemyPicks.Count == 0 ? "none" : string.Join(", ", State.EnemyPicks.Select(h => h.Name)))</div>
+                    <div><span class="text-gb-dim">Banned Heroes (@State.BannedHeroes.Count):</span> @(State.BannedHeroes.Count == 0 ? "none" : string.Join(", ", State.BannedHeroes.Select(h => h.Name)))</div>
+                    <div><span class="text-gb-blue">Position:</span> @PrototypeState.FormatPosition(State.SelectedPosition) · <span class="text-gb-blue">Attr:</span> @PrototypeState.AttributeShort(State.SelectedAttribute) · <span class="text-gb-blue">Max Cpx:</span> @State.MaxComplexity @(State.NoMicroOnly ? "(No Micro)" : "")</div>
+                    <div class="sm:col-span-2"><span class="text-gb-gold">Playstyle Traits (AND):</span> @(State.SelectedTraits.Count == 0 ? "none" : string.Join(", ", State.SelectedTraits)) · <span class="text-gb-gold">Comfort Only:</span> @State.ComfortPoolOnly · <span class="text-gb-red">Exclusions:</span> @State.PersonalExclusions.Count</div>
+                </div>
+            </div>
+        }
+
+        <div class="flex items-center gap-2 rounded-full border-2 border-gb-gold bg-gb-surface/95 px-3 py-1.5 shadow-2xl backdrop-blur">
+            <span class="hidden sm:inline-block rounded bg-gb-gold px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-gb-canvas">
+                Prototype
+            </span>
+
+            <button type="button"
+                    data-testid="variant-prev"
+                    @onclick="() => Cycle(-1)"
+                    class="rounded-full px-2 py-0.5 text-sm font-bold text-gb-fg hover:bg-gb-hover hover:text-gb-gold transition"
+                    title="Previous variant (Left Arrow)">
+                ←
+            </button>
+
+            <span data-testid="variant-label" class="px-2 text-xs sm:text-sm font-semibold text-gb-fg whitespace-nowrap">
+                @CurrentLabel
+            </span>
+
+            <button type="button"
+                    data-testid="variant-next"
+                    @onclick="() => Cycle(1)"
+                    class="rounded-full px-2 py-0.5 text-sm font-bold text-gb-fg hover:bg-gb-hover hover:text-gb-gold transition"
+                    title="Next variant (Right Arrow)">
+                →
+            </button>
+
+            <span class="h-4 w-px bg-gb-border mx-0.5"></span>
+
+            <button type="button"
+                    @onclick="() => _showStateInspector = !_showStateInspector"
+                    class="rounded-full px-2 py-0.5 text-[11px] font-medium @(_showStateInspector ? "bg-gb-gold text-gb-canvas" : "text-gb-muted hover:text-gb-fg hover:bg-gb-hover")">
+                State
+            </button>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter, EditorRequired] public string CurrentVariant { get; set; } = "A";
+    [Parameter, EditorRequired] public EventCallback<string> OnVariantSelected { get; set; }
+    [Parameter, EditorRequired] public PrototypeState State { get; set; } = default!;
+
+    private DotNetObjectReference<PrototypeSwitcher>? _dotNetRef;
+    private bool _showStateInspector;
+
+    private static readonly (string Key, string Label)[] Variants =
+    [
+        ("A", "A (Command Palette & Split Coach)"),
+        ("B", "B (Draft-Mirror Arena & Spotlight)"),
+        ("C", "C (Hero Matrix & Coach Rail)")
+    ];
+
+#if DEBUG
+    private bool ShowInEnvironment => true;
+#else
+    private bool ShowInEnvironment => false;
+#endif
+
+    private string CurrentLabel =>
+        Variants.FirstOrDefault(v => v.Key.Equals(CurrentVariant, StringComparison.OrdinalIgnoreCase)).Label
+        ?? Variants[0].Label;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender && ShowInEnvironment)
+        {
+            _dotNetRef = DotNetObjectReference.Create(this);
+            await JS.InvokeVoidAsync("laneOracleProto.registerVariantArrowHandler", _dotNetRef);
+        }
+    }
+
+    [JSInvokable]
+    public Task OnCycleVariant(int delta) => Cycle(delta);
+
+    private Task Cycle(int delta)
+    {
+        var idx = Array.FindIndex(Variants, v => v.Key.Equals(CurrentVariant, StringComparison.OrdinalIgnoreCase));
+        if (idx < 0) idx = 0;
+        var nextIdx = (idx + delta + Variants.Length) % Variants.Length;
+        return OnVariantSelected.InvokeAsync(Variants[nextIdx].Key);
+    }
+
+    public void Dispose()
+    {
+        _dotNetRef?.Dispose();
+    }
+}

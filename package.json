@@ -1,0 +1,13 @@
+{
+  "name": "lane-oracle",
+  "private": true,
+  "scripts": {
+    "css:build": "npx @tailwindcss/cli -i ./src/LaneOracle.Web/Styles/app.css -o ./src/LaneOracle.Web/wwwroot/css/app.css",
+    "css:watch": "npx @tailwindcss/cli -i ./src/LaneOracle.Web/Styles/app.css -o ./src/LaneOracle.Web/wwwroot/css/app.css --watch",
+    "prototype": "npm run css:build && dotnet run --project src/LaneOracle.Web --urls http://localhost:5173"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}
