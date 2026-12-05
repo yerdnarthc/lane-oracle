@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "patch": "7.42a",
-  "statsWindow": "patch",
+  "statsWindow": "7 days",
   "sampleSize": 25696284,
   "generatedAt": "2026-12-05T12:34:11.141Z",
   "source": "seed snapshot for tracer bullet: OpenDota heroStats Herald-Ancient brackets 1-6",

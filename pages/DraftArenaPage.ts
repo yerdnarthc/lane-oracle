@@ -24,6 +24,10 @@ export class DraftArenaPage {
     return this.page.getByTestId("arena-patch");
   }
 
+  get statsWindow(): Locator {
+    return this.page.getByTestId("stats-window");
+  }
+
   get alliedTeam(): Locator {
     return this.page.getByTestId("allied-team");
   }

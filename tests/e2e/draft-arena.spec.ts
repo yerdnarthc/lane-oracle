@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { DraftArenaPage } from "./pages/DraftArenaPage";
+import { DraftArenaPage } from "../../pages/DraftArenaPage";
 
 test.describe("Empty-board Draft-Mirror Arena", () => {
   let arena: DraftArenaPage;
@@ -13,6 +13,8 @@ test.describe("Empty-board Draft-Mirror Arena", () => {
     await expect(arena.heading).toBeVisible();
     await expect(arena.draftArena).toBeVisible();
     await expect(arena.patchBadge).toContainText(/Patch 7\./);
+    await expect(arena.statsWindow).toContainText("Herald–Ancient");
+    await expect(arena.statsWindow).toContainText("7 days");
 
     await expect(arena.alliedTeam).toBeVisible();
     for (let slot = 1; slot <= 4; slot += 1) {

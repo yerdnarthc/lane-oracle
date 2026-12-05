@@ -18,9 +18,11 @@ public sealed class SeedSnapshotTests
         var snapshot = LoadSeed();
 
         Assert.Equal(1, snapshot.SchemaVersion);
-        Assert.False(string.IsNullOrWhiteSpace(snapshot.Patch));
-        Assert.False(string.IsNullOrWhiteSpace(snapshot.StatsWindow));
+        Assert.Matches(@"^[0-9]+\.[0-9]+[a-z]?$", snapshot.Patch);
+        Assert.Equal("7 days", snapshot.StatsWindow);
         Assert.True(snapshot.SampleSize > 0);
+        Assert.NotEqual(default, snapshot.GeneratedAt);
+        Assert.False(string.IsNullOrWhiteSpace(snapshot.Source));
         Assert.True(snapshot.Heroes.Count >= RecommendationEngine.ShortlistLimit);
 
         Assert.Equal(snapshot.Heroes.Count, snapshot.Heroes.Select(hero => hero.Id).Distinct().Count());

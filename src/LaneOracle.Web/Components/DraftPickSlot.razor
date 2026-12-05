@@ -1,0 +1,17 @@
+<li class="flex h-14 flex-col items-center justify-center rounded border border-dashed border-gb-border bg-gb-canvas/40 text-center"
+    data-testid="@($"{TestIdPrefix}-{Index}")"
+    aria-label="@($"{TeamLabel} pick slot {Index}, empty")">
+    <span class="text-[10px] font-semibold text-gb-dim">@Index</span>
+    <span class="text-[9px] uppercase tracking-wide text-gb-dim">Empty</span>
+</li>
+
+@code {
+    [Parameter, EditorRequired]
+    public string TestIdPrefix { get; set; } = string.Empty;
+
+    [Parameter, EditorRequired]
+    public string TeamLabel { get; set; } = string.Empty;
+
+    [Parameter]
+    public int Index { get; set; }
+}

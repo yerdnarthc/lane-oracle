@@ -47,7 +47,7 @@ internal static class HeroFactory
         {
             SchemaVersion = 1,
             Patch = "7.00",
-            StatsWindow = "patch",
+            StatsWindow = "7 days",
             SampleSize = 25_000_000,
             GeneratedAt = new DateTimeOffset(2026, 1, 1, 0, 0, 0, TimeSpan.Zero),
             Source = "test",

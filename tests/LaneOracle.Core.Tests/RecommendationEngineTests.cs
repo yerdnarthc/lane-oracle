@@ -72,7 +72,7 @@ public sealed class RecommendationEngineTests
         Assert.Equal(
             "Patch meta fit \u00b7 55.1% Herald\u2013Ancient win rate \u00b7 Resilient frontliner.",
             recommendation.CoachingNote);
-        Assert.Equal("+5.1% WR", recommendation.EdgeLabel);
+        Assert.Equal("+5.1% WR", recommendation.WinRateDeltaLabel);
     }
 
     [Fact]
@@ -103,7 +103,20 @@ public sealed class RecommendationEngineTests
             withInnates.Recommendations.Select(Project));
 
         static (int Rank, int HeroId, double Score, string Note, string Edge) Project(Recommendation recommendation) =>
-            (recommendation.Rank, recommendation.Hero.Id, recommendation.Score, recommendation.CoachingNote, recommendation.EdgeLabel);
+            (recommendation.Rank, recommendation.Hero.Id, recommendation.Score, recommendation.CoachingNote, recommendation.WinRateDeltaLabel);
+    }
+
+    [Fact]
+    public void EmptyBoard_DoesNotFilterHeroesByComplexity()
+    {
+        var snapshot = HeroFactory.Snapshot(
+            HeroFactory.Hero(1, "Alpha", winRate: 51.0, complexity: 1),
+            HeroFactory.Hero(2, "Bravo", winRate: 54.0, complexity: 4));
+
+        var result = _engine.Evaluate(new EvaluationRequest(snapshot));
+
+        Assert.Equal(2, result.CandidateCount);
+        Assert.Equal(new[] { "Bravo", "Alpha" }, result.Recommendations.Select(recommendation => recommendation.Hero.Name));
     }
 
     [Fact]

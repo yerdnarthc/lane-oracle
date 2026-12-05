@@ -18,10 +18,10 @@
                     <td class="px-3 py-2">
                         <span class="font-semibold text-gb-fg">@recommendation.Hero.Name</span>
                     </td>
-                    <td class="whitespace-nowrap px-3 py-2 text-gb-muted">@recommendation.Hero.Positions.Primary.ToShortName()</td>
+                    <td class="whitespace-nowrap px-3 py-2 text-gb-muted">@recommendation.PositionShortLabel</td>
                     <td class="px-3 py-2 text-gb-fg2">@recommendation.CoachingNote</td>
                     <td class="whitespace-nowrap px-3 py-2 text-right font-medium text-gb-ally">
-                        @recommendation.EdgeLabel
+                        @recommendation.WinRateDeltaLabel
                     </td>
                 </tr>
             }

@@ -69,3 +69,11 @@ _Avoid_: Suggestion, tip, result
 **Coaching Note**:
 A concise one-line explanation attached to a **Recommendation** summarizing why the pick fits the **Draft Board**.
 _Avoid_: Reason, explanation, tooltip
+
+**Coaching Hook**:
+A curated one-line piece of hero-specific guidance reused inside a **Coaching Note** when no draft edge is strong enough to cite.
+_Avoid_: Slogan, tagline, description
+
+**Edge Badge**:
+A short label on a **Recommendation** highlighting its strongest measurable advantage, such as a win-rate or matchup delta.
+_Avoid_: Score chip, delta pill

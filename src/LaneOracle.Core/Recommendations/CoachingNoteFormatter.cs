@@ -35,7 +35,7 @@ public static class CoachingNoteFormatter
             : PatchMetaFit(hero);
     }
 
-    public static string EdgeLabel(HeroSnapshot hero)
+    public static string WinRateDeltaLabel(HeroSnapshot hero)
     {
         ArgumentNullException.ThrowIfNull(hero);
 

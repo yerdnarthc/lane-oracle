@@ -53,7 +53,7 @@ public sealed class RecommendationEngine
                 Rank = index + 1,
                 Hero = candidate.Hero,
                 Score = candidate.Score,
-                EdgeLabel = CoachingNoteFormatter.EdgeLabel(candidate.Hero),
+                WinRateDeltaLabel = CoachingNoteFormatter.WinRateDeltaLabel(candidate.Hero),
                 CoachingNote = CoachingNoteFormatter.For(request.Board, candidate.Hero),
             })
             .ToArray();

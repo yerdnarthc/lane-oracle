@@ -1,5 +1,3 @@
-@using System.Globalization
-
 <article aria-labelledby="@($"runner-up-name-{Recommendation.Rank}")"
          class="rounded-xl border border-gb-border bg-gb-surface p-3 shadow-md shadow-black/20"
          data-testid="@($"runner-up-{Recommendation.Rank}")">
@@ -17,7 +15,7 @@
                 <h3 id="@($"runner-up-name-{Recommendation.Rank}")" class="truncate text-sm font-bold text-gb-fg" data-testid="@($"runner-up-name-{Recommendation.Rank}")">
                     @Recommendation.Hero.Name
                 </h3>
-                <span class="text-[10px] text-gb-muted">@Recommendation.Hero.Positions.Primary.ToShortName()</span>
+                <span class="text-[10px] text-gb-muted">@Recommendation.PositionShortLabel</span>
             </div>
 
             <p class="mt-1 text-xs leading-snug text-gb-fg2" data-testid="@($"runner-up-note-{Recommendation.Rank}")">
@@ -25,8 +23,8 @@
             </p>
 
             <div class="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px]">
-                <span class="font-bold text-gb-ally">@Recommendation.EdgeLabel</span>
-                <span class="text-gb-muted">@Recommendation.Hero.Meta.WinRate.ToString("0.0", CultureInfo.InvariantCulture)% WR</span>
+                <span class="font-bold text-gb-ally">@Recommendation.WinRateDeltaLabel</span>
+                <span class="text-gb-muted">@Recommendation.WinRateLabel</span>
                 @foreach (var trait in Recommendation.Hero.Traits)
                 {
                     <span class="rounded bg-gb-elevated px-1 py-0.5 text-gb-fg2">@trait.ToDisplayName()</span>

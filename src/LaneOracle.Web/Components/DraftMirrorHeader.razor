@@ -12,12 +12,7 @@
             <ol class="grid grid-cols-5 gap-1.5" aria-label="Allied pick slots">
                 @for (var slot = 1; slot <= 4; slot++)
                 {
-                    <li class="flex h-14 flex-col items-center justify-center rounded border border-dashed border-gb-border bg-gb-canvas/40 text-center"
-                        data-testid="ally-slot-@slot"
-                        aria-label="Allied pick slot @slot, empty">
-                        <span class="text-[10px] font-semibold text-gb-dim">@slot</span>
-                        <span class="text-[9px] uppercase tracking-wide text-gb-dim">Empty</span>
-                    </li>
+                    <DraftPickSlot TestIdPrefix="ally-slot" TeamLabel="Allied" Index="slot" />
                 }
                 <li class="flex h-14 flex-col items-center justify-center rounded border-2 border-gb-gold/70 bg-gb-gold/10 text-center"
                     data-testid="you-slot"
@@ -44,7 +39,7 @@
                     <span class="text-gb-dim">@Board.BannedHeroes.Count</span>
                 </div>
                 <p class="rounded border border-dashed border-gb-border bg-gb-canvas/40 px-2 py-1.5 text-center text-[10px] text-gb-dim">
-                    No bans on the board
+                    @BanSummary
                 </p>
             </div>
         </div>
@@ -57,12 +52,7 @@
             <ol class="grid grid-cols-5 gap-1.5" aria-label="Enemy pick slots">
                 @for (var slot = 1; slot <= 5; slot++)
                 {
-                    <li class="flex h-14 flex-col items-center justify-center rounded border border-dashed border-gb-border bg-gb-canvas/40 text-center"
-                        data-testid="enemy-slot-@slot"
-                        aria-label="Enemy pick slot @slot, empty">
-                        <span class="text-[10px] font-semibold text-gb-dim">@slot</span>
-                        <span class="text-[9px] uppercase tracking-wide text-gb-dim">Empty</span>
-                    </li>
+                    <DraftPickSlot TestIdPrefix="enemy-slot" TeamLabel="Enemy" Index="slot" />
                 }
             </ol>
         </div>
@@ -72,4 +62,11 @@
 @code {
     [Parameter, EditorRequired]
     public DraftBoard Board { get; set; } = null!;
+
+    private string BanSummary => Board.BannedHeroes.Count switch
+    {
+        0 => "No bans on the board",
+        1 => "1 banned hero",
+        var count => $"{count} banned heroes",
+    };
 }

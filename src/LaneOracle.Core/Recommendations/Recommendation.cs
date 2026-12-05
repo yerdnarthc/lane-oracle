@@ -1,3 +1,5 @@
+using System.Globalization;
+using LaneOracle.Core.Drafting;
 using LaneOracle.Core.Snapshots;
 
 namespace LaneOracle.Core.Recommendations;
@@ -13,7 +15,19 @@ public sealed record Recommendation
 
     public double Score { get; init; }
 
-    public string EdgeLabel { get; init; } = string.Empty;
+    public string WinRateDeltaLabel { get; init; } = string.Empty;
 
     public string CoachingNote { get; init; } = string.Empty;
+
+    public Position PrimaryPosition => Hero.Positions.Primary;
+
+    public string PositionLabel => PrimaryPosition.ToDisplayName();
+
+    public string PositionShortLabel => PrimaryPosition.ToShortName();
+
+    public string WinRateLabel =>
+        string.Create(CultureInfo.InvariantCulture, $"{Hero.Meta.WinRate:0.0}% WR");
+
+    public string MatchCountLabel =>
+        Hero.Meta.Matches.ToString("N0", CultureInfo.InvariantCulture);
 }

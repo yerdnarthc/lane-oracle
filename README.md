@@ -2,7 +2,7 @@
 
 LaneOracle is a static Dota 2 draft coaching assistant for solo-queue ranked players. The v1 app is a .NET 10 Blazor WebAssembly Standalone SPA that loads a checked-in meta snapshot and recommends heroes without any runtime API calls.
 
-This branch contains the tracer bullet: the app shell, the Draft-Mirror Arena header, the empty-board meta shortlist, the core ranking engine, and the first unit and E2E test suites.
+The current app covers the tracer bullet: the app shell, the Draft-Mirror Arena header, the empty-board meta shortlist, the core ranking engine, and the first unit and E2E test suites.
 
 ## Requirements
 
@@ -10,12 +10,19 @@ This branch contains the tracer bullet: the app shell, the Draft-Mirror Arena he
 - Node.js 24 or later and npm.
 - A Chromium build for Playwright (`npx playwright install chromium`).
 
+If an older SDK lives in `C:\Program Files\dotnet`, put the .NET 10 install ahead of it for the session, or install the .NET 10 SDK machine-wide:
+
+```powershell
+$env:PATH = "$env:USERPROFILE\.dotnet;$env:PATH"
+dotnet --version
+```
+
 ## Layout
 
 - `src/LaneOracle.Core` holds the domain model, snapshot contracts, and the public recommendation entry point (`RecommendationEngine.Evaluate`). The JSON contract uses a source-generated serializer context so it stays safe under IL trimming.
 - `src/LaneOracle.Web` is the Blazor WebAssembly Standalone app. It is published with IL trimming enabled and AOT disabled.
 - `tests/LaneOracle.Core.Tests` is the xUnit v3 suite.
-- `tests/e2e` is the Playwright TypeScript suite. The shared `DraftArenaPage` page object uses only `getByRole` and `data-testid` locators.
+- `tests/e2e` is the Playwright TypeScript suite. The shared `DraftArenaPage` page object lives in `pages/` and uses only `getByRole` and `data-testid` locators.
 - `src/LaneOracle.Web/wwwroot/data/meta-snapshot.json` is the checked-in seed snapshot. `src/LaneOracle.Web/wwwroot/assets` holds the mirrored hero portraits and innate ability icons.
 
 ## Build
@@ -48,7 +55,7 @@ npm run test:e2e
 
 ## Snapshot data
 
-The seed snapshot stores real Dota 2 hero names, innate abilities, and portraits. Win rates are derived from OpenDota hero stats for Herald through Ancient brackets and captured on the `generatedAt` date. Ticket #12 replaces this hand-built seed with the offline snapshot sync CLI, which will also produce the per-patch matchup and synergy tables.
+The seed snapshot stores real Dota 2 hero names, innate abilities, and portraits. Win rates are derived from the OpenDota Herald–Ancient hero stats for patch `7.42a`, reported as the 7-day window the v1 contract expects, and captured on the `generatedAt` date. Ticket #12 replaces this hand-built seed with the offline snapshot sync CLI, which will also produce the per-patch matchup and synergy tables.
 
 ## Notes
 

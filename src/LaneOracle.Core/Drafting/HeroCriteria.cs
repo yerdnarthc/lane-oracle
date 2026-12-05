@@ -13,7 +13,7 @@ public sealed record HeroCriteria
 
     public IReadOnlyList<PlaystyleTrait> RequiredTraits { get; init; } = Array.Empty<PlaystyleTrait>();
 
-    public int MaxComplexity { get; init; } = 3;
+    public int MaxComplexity { get; init; } = int.MaxValue;
 
     public bool NoMicroOnly { get; init; }
 }
