@@ -1,0 +1,69 @@
+name: Application CI
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - global.json
+      - LaneOracle.slnx
+      - package.json
+      - package-lock.json
+      - playwright.config.ts
+      - tsconfig.json
+      - pages/**
+      - scripts/**
+      - src/**
+      - tests/**
+  push:
+    branches:
+      - main
+    paths:
+      - global.json
+      - LaneOracle.slnx
+      - package.json
+      - package-lock.json
+      - playwright.config.ts
+      - tsconfig.json
+      - pages/**
+      - scripts/**
+      - src/**
+      - tests/**
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Build and test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Build solution
+        run: dotnet build LaneOracle.slnx
+
+      - name: Test solution
+        run: dotnet test --solution LaneOracle.slnx
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Run Playwright E2E
+        run: npm run test:e2e
