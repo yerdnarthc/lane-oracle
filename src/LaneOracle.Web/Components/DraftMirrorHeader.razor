@@ -1,0 +1,72 @@
+@using System.Globalization
+
+<section aria-labelledby="arena-heading" class="rounded-xl border border-gb-border bg-gb-surface/90 p-3 shadow-lg shadow-black/20">
+    <h2 id="arena-heading" class="sr-only">Draft-Mirror Arena</h2>
+
+    <div class="grid gap-3 lg:grid-cols-[1fr_minmax(200px,260px)_1fr] lg:items-center">
+        <div data-testid="allied-team">
+            <div class="mb-1.5 flex items-baseline justify-between gap-2">
+                <h3 class="text-[11px] font-bold uppercase tracking-wider text-gb-ally">Allied picks</h3>
+                <span class="text-[10px] text-gb-muted">@Board.AlliedPicks.Count/4 + YOU</span>
+            </div>
+            <ol class="grid grid-cols-5 gap-1.5" aria-label="Allied pick slots">
+                @for (var slot = 1; slot <= 4; slot++)
+                {
+                    <DraftPickSlot TestIdPrefix="ally-slot" TeamLabel="Allied" Index="slot" />
+                }
+                <li class="flex h-14 flex-col items-center justify-center rounded border-2 border-gb-gold/70 bg-gb-gold/10 text-center"
+                    data-testid="you-slot"
+                    aria-label="Your pick slot, empty">
+                    <span class="text-[10px] font-black tracking-wide text-gb-gold">YOU</span>
+                    <span class="text-[9px] uppercase tracking-wide text-gb-fg2">Your pick</span>
+                </li>
+            </ol>
+        </div>
+
+        <div class="space-y-2">
+            <div>
+                <label class="sr-only" for="quick-pick">Quick pick hero search</label>
+                <input id="quick-pick"
+                       type="search"
+                       disabled
+                       placeholder="Quick pick arrives with live draft entry"
+                       class="w-full rounded border border-gb-border-strong bg-gb-canvas px-2.5 py-1.5 text-xs text-gb-fg placeholder:text-gb-dim disabled:cursor-not-allowed"
+                       data-testid="quick-pick-input" />
+            </div>
+            <div role="group" aria-label="Banned heroes" data-testid="banned-strip">
+                <div class="mb-1 flex items-center justify-between text-[10px] font-semibold uppercase tracking-wider">
+                    <span class="text-gb-muted">Banned heroes</span>
+                    <span class="text-gb-dim">@Board.BannedHeroes.Count</span>
+                </div>
+                <p class="rounded border border-dashed border-gb-border bg-gb-canvas/40 px-2 py-1.5 text-center text-[10px] text-gb-dim">
+                    @BanSummary
+                </p>
+            </div>
+        </div>
+
+        <div data-testid="enemy-team">
+            <div class="mb-1.5 flex items-baseline justify-between gap-2">
+                <h3 class="text-[11px] font-bold uppercase tracking-wider text-gb-red">Enemy picks</h3>
+                <span class="text-[10px] text-gb-muted">@Board.EnemyPicks.Count/5</span>
+            </div>
+            <ol class="grid grid-cols-5 gap-1.5" aria-label="Enemy pick slots">
+                @for (var slot = 1; slot <= 5; slot++)
+                {
+                    <DraftPickSlot TestIdPrefix="enemy-slot" TeamLabel="Enemy" Index="slot" />
+                }
+            </ol>
+        </div>
+    </div>
+</section>
+
+@code {
+    [Parameter, EditorRequired]
+    public DraftBoard Board { get; set; } = null!;
+
+    private string BanSummary => Board.BannedHeroes.Count switch
+    {
+        0 => "No bans on the board",
+        1 => "1 banned hero",
+        var count => $"{count} banned heroes",
+    };
+}

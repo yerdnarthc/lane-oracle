@@ -1,0 +1,41 @@
+@page "/"
+@inject MetaSnapshotClient SnapshotClient
+
+<PageTitle>LaneOracle · Dota 2 Draft Coach</PageTitle>
+
+@if (_snapshot is null && _error is null)
+{
+    <div class="mx-auto flex max-w-3xl flex-col items-center gap-3 px-4 py-24" role="status" data-testid="loading-state">
+        <span class="h-8 w-8 animate-spin rounded-full border-2 border-gb-border-strong border-t-gb-gold" aria-hidden="true"></span>
+        <p class="text-sm text-gb-muted">Loading the current-patch meta snapshot…</p>
+    </div>
+}
+else if (_error is not null)
+{
+    <section class="mx-auto max-w-3xl px-4 py-16" role="alert" data-testid="load-error">
+        <h1 class="text-xl font-bold text-gb-red">The meta snapshot could not be loaded</h1>
+        <p class="mt-2 text-sm text-gb-fg2">@_error</p>
+        <p class="mt-2 text-sm text-gb-muted">Reload the page to try the checked-in snapshot again.</p>
+    </section>
+}
+else
+{
+    <DraftArena Snapshot="_snapshot!" />
+}
+
+@code {
+    private MetaSnapshot? _snapshot;
+    private string? _error;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            _snapshot = await SnapshotClient.GetAsync();
+        }
+        catch (Exception exception)
+        {
+            _error = exception.Message;
+        }
+    }
+}

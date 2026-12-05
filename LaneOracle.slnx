@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/LaneOracle.Core/LaneOracle.Core.csproj" />
+    <Project Path="src/LaneOracle.Web/LaneOracle.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/LaneOracle.Core.Tests/LaneOracle.Core.Tests.csproj" />
+  </Folder>
+</Solution>
