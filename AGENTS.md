@@ -11,3 +11,17 @@ Uses the five canonical triage labels (`needs-triage`, `needs-info`, `ready-for-
 ### Domain docs
 
 Single-context layout (`GLOSSARY.md` and `docs/adr/` at the repo root). See `docs/agents/domain.md`.
+
+## Cloud ↔ Local Agent Workflow
+
+### Roles & Branch Discipline
+
+- **Cloud agents (planning, research, reviews):** Only create GitHub Issues, open/review PRs, or commit staged specs/files to `ai/staging`. Never push directly to `main`.
+- **Local execution agents (any IDE/CLI agent):** Work on a dedicated feature branch off `main` (one branch per GitHub Issue). Pull specs or staged reference files from the target GitHub Issue or `origin/ai/staging`, integrate locally, and run `dotnet build` / `dotnet test` (and Playwright when applicable) before opening a PR.
+- **Docs CI gate:** Any Markdown under `docs/**/*.md` must use plain, direct technical prose to pass `.github/workflows/avoid-ai-writing.yml`.
+
+### Cross-Agent Handoff (When Switching Tools Mid-Ticket)
+
+- **Before starting:** Check `git status`, `git branch --show-current`, and `git log -n 5 --oneline` to resume any in-progress work instead of restarting from scratch.
+- **Before stopping or switching agents:** Leave the working tree clean with a `wip:` commit on the active feature branch (or a brief progress comment on the GitHub Issue) noting what is done, what failed, and the next concrete step.
+- **Uncommitted scratch files:** Keep generated Repomix bundles and advisor briefs inside `.ai/context/` (gitignored) so they stay accessible across tools without polluting commits.

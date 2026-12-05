@@ -24,3 +24,6 @@ playwright/.cache/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Project codebase context bundled via Repomix
+.ai/context/
