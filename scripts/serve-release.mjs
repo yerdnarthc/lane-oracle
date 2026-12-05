@@ -47,6 +47,11 @@ const server = createServer((request, response) => {
   }
 
   if (!existsSync(filePath) || !statSync(filePath).isFile()) {
+    if (extname(pathname)) {
+      response.writeHead(404).end("Not Found");
+      return;
+    }
+
     filePath = join(root, "index.html");
   }
 
