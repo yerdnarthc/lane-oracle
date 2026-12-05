@@ -1,0 +1,42 @@
+@using System.Globalization
+
+<article aria-labelledby="@($"runner-up-name-{Recommendation.Rank}")"
+         class="rounded-xl border border-gb-border bg-gb-surface p-3 shadow-md shadow-black/20"
+         data-testid="@($"runner-up-{Recommendation.Rank}")">
+    <div class="flex items-start gap-3">
+        <img src="@Recommendation.Hero.Portrait"
+             alt="@($"{Recommendation.Hero.Name} portrait")"
+             width="128"
+             height="72"
+             class="h-12 w-20 shrink-0 rounded border border-gb-border object-cover"
+             data-testid="@($"runner-up-portrait-{Recommendation.Rank}")" />
+
+        <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[11px] font-black text-gb-gold">#@Recommendation.Rank</span>
+                <h3 id="@($"runner-up-name-{Recommendation.Rank}")" class="truncate text-sm font-bold text-gb-fg" data-testid="@($"runner-up-name-{Recommendation.Rank}")">
+                    @Recommendation.Hero.Name
+                </h3>
+                <span class="text-[10px] text-gb-muted">@Recommendation.Hero.Positions.Primary.ToShortName()</span>
+            </div>
+
+            <p class="mt-1 text-xs leading-snug text-gb-fg2" data-testid="@($"runner-up-note-{Recommendation.Rank}")">
+                @Recommendation.CoachingNote
+            </p>
+
+            <div class="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px]">
+                <span class="font-bold text-gb-ally">@Recommendation.EdgeLabel</span>
+                <span class="text-gb-muted">@Recommendation.Hero.Meta.WinRate.ToString("0.0", CultureInfo.InvariantCulture)% WR</span>
+                @foreach (var trait in Recommendation.Hero.Traits)
+                {
+                    <span class="rounded bg-gb-elevated px-1 py-0.5 text-gb-fg2">@trait.ToDisplayName()</span>
+                }
+            </div>
+        </div>
+    </div>
+</article>
+
+@code {
+    [Parameter, EditorRequired]
+    public Recommendation Recommendation { get; set; } = null!;
+}

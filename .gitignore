@@ -27,3 +27,10 @@ Thumbs.db
 
 # Project codebase context bundled via Repomix
 .ai/context/
+# .NET build outputs
+bin/
+obj/
+artifacts/
+
+# Generated Tailwind output
+src/LaneOracle.Web/wwwroot/css/app.css

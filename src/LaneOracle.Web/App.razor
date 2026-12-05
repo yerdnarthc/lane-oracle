@@ -1,0 +1,17 @@
+<Router AppAssembly="typeof(App).Assembly">
+    <Found Context="routeData">
+        <RouteView RouteData="routeData" DefaultLayout="typeof(MainLayout)" />
+        <FocusOnNavigate RouteData="routeData" Selector="h1" />
+    </Found>
+    <NotFound>
+        <LayoutView Layout="typeof(MainLayout)">
+            <section class="mx-auto max-w-3xl px-4 py-16" data-testid="not-found">
+                <h1 class="text-2xl font-bold text-gb-fg">Nothing drafted here</h1>
+                <p class="mt-2 text-sm text-gb-muted">This address does not match a LaneOracle page.</p>
+                <a class="mt-6 inline-block rounded border border-gb-border-strong px-3 py-1.5 text-sm text-gb-gold hover:bg-gb-hover" href="/">
+                    Back to the Draft Arena
+                </a>
+            </section>
+        </LayoutView>
+    </NotFound>
+</Router>

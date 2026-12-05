@@ -1,0 +1,106 @@
+import { expect, type Locator, type Page } from "@playwright/test";
+
+/**
+ * Shared page object for the published Draft-Mirror Arena. All locators are
+ * semantic roles or stable data-testid attributes; no CSS classes or waits.
+ */
+export class DraftArenaPage {
+  constructor(private readonly page: Page) {}
+
+  async goto(path = "/"): Promise<void> {
+    await this.page.goto(path);
+    await expect(this.draftArena).toBeVisible();
+  }
+
+  get draftArena(): Locator {
+    return this.page.getByTestId("draft-arena");
+  }
+
+  get heading(): Locator {
+    return this.page.getByRole("heading", { level: 1, name: "LaneOracle" });
+  }
+
+  get patchBadge(): Locator {
+    return this.page.getByTestId("arena-patch");
+  }
+
+  get alliedTeam(): Locator {
+    return this.page.getByTestId("allied-team");
+  }
+
+  get enemyTeam(): Locator {
+    return this.page.getByTestId("enemy-team");
+  }
+
+  get youSlot(): Locator {
+    return this.page.getByTestId("you-slot");
+  }
+
+  allySlot(slot: number): Locator {
+    return this.page.getByTestId(`ally-slot-${slot}`);
+  }
+
+  enemySlot(slot: number): Locator {
+    return this.page.getByTestId(`enemy-slot-${slot}`);
+  }
+
+  get quickPickInput(): Locator {
+    return this.page.getByTestId("quick-pick-input");
+  }
+
+  get bannedStrip(): Locator {
+    return this.page.getByTestId("banned-strip");
+  }
+
+  get shortlist(): Locator {
+    return this.page.getByTestId("meta-shortlist");
+  }
+
+  get recommendationCount(): Locator {
+    return this.page.getByTestId("recommendation-count");
+  }
+
+  get topPick(): Locator {
+    return this.page.getByTestId("top-pick");
+  }
+
+  get topPickRank(): Locator {
+    return this.page.getByTestId("top-pick-rank");
+  }
+
+  get topPickName(): Locator {
+    return this.page.getByTestId("top-pick-name");
+  }
+
+  get topPickPosition(): Locator {
+    return this.page.getByTestId("top-pick-position");
+  }
+
+  get topPickNote(): Locator {
+    return this.page.getByTestId("top-pick-note");
+  }
+
+  get topPickEdge(): Locator {
+    return this.page.getByTestId("top-pick-edge");
+  }
+
+  get topPickInnate(): Locator {
+    return this.page.getByTestId("top-pick-innate");
+  }
+
+  get topPickInnateIcon(): Locator {
+    return this.page.getByTestId("top-pick-innate-icon");
+  }
+
+  get topPickInnateName(): Locator {
+    return this.page.getByTestId("top-pick-innate-name");
+  }
+
+  runnerUp(rank: number): Locator {
+    return this.page.getByTestId(`runner-up-${rank}`);
+  }
+
+  recommendationRow(rank: number): Locator {
+    return this.page.getByTestId(`recommendation-row-${rank}`);
+  }
+}

@@ -1,0 +1,516 @@
+{
+  "schemaVersion": 1,
+  "patch": "7.42a",
+  "statsWindow": "patch",
+  "sampleSize": 25696284,
+  "generatedAt": "2026-12-05T12:34:11.141Z",
+  "source": "seed snapshot for tracer bullet: OpenDota heroStats Herald-Ancient brackets 1-6",
+  "heroes": [
+    {
+      "id": 42,
+      "slug": "skeleton_king",
+      "name": "Wraith King",
+      "primaryAttribute": "Strength",
+      "positions": {
+        "primary": "Pos1",
+        "flex": [
+          "Pos3"
+        ]
+      },
+      "traits": [
+        "Initiator",
+        "Frontline",
+        "HardCC",
+        "Pusher"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/skeleton_king.png",
+      "meta": {
+        "winRate": 55.08,
+        "matches": 347413
+      },
+      "innateAbility": {
+        "name": "Vampiric Spirit",
+        "icon": "assets/innates/skeleton_king_skeleton_king_vampiric_spirit.png",
+        "description": "Grants Wraith King Lifesteal. When slain Wraith King turns into a free pathing Wraith with Bonus Attack and Movement Speed for a short duration, delaying his death. Wraith King cannot reincarnate after being a Wraith."
+      },
+      "coachingHook": "Resilient frontliner who re-enters fights and closes games before enemy BKBs come online."
+    },
+    {
+      "id": 67,
+      "slug": "spectre",
+      "name": "Spectre",
+      "primaryAttribute": "Agility",
+      "positions": {
+        "primary": "Pos1",
+        "flex": []
+      },
+      "traits": [
+        "Escape",
+        "Frontline"
+      ],
+      "complexity": 2,
+      "noMicro": true,
+      "portrait": "assets/heroes/spectre.png",
+      "meta": {
+        "winRate": 54.45,
+        "matches": 232216
+      },
+      "innateAbility": {
+        "name": "Desolate",
+        "icon": "assets/innates/spectre_spectre_desolate.png",
+        "description": "Spectre and her illusions deal bonus Pure damage if attacking an enemy that does not have any allied units within a 350 radius around them."
+      },
+      "coachingHook": "Scales through Haunt pressure and punishes isolated backliners in long games."
+    },
+    {
+      "id": 95,
+      "slug": "troll_warlord",
+      "name": "Troll Warlord",
+      "primaryAttribute": "Agility",
+      "positions": {
+        "primary": "Pos1",
+        "flex": [
+          "Pos2"
+        ]
+      },
+      "traits": [
+        "Pusher",
+        "Frontline",
+        "Burst"
+      ],
+      "complexity": 2,
+      "noMicro": true,
+      "portrait": "assets/heroes/troll_warlord.png",
+      "meta": {
+        "winRate": 53.41,
+        "matches": 113482
+      },
+      "innateAbility": {
+        "name": "Battle Stance",
+        "icon": "assets/innates/troll_warlord_troll_warlord_switch_stance.png",
+        "description": "Troll Warlord swaps from using ranged to melee attacks. While melee, Troll Warlord's base attack time is improved to 1.4. Troll Warlord gains 1 armor per 30 bonus attack speed."
+      },
+      "coachingHook": "Wins manfights outright and converts pickoffs into towers with Battle Trance."
+    },
+    {
+      "id": 18,
+      "slug": "sven",
+      "name": "Sven",
+      "primaryAttribute": "Strength",
+      "positions": {
+        "primary": "Pos1",
+        "flex": [
+          "Pos3"
+        ]
+      },
+      "traits": [
+        "Initiator",
+        "HardCC",
+        "Burst",
+        "Waveclear"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/sven.png",
+      "meta": {
+        "winRate": 51.55,
+        "matches": 301541
+      },
+      "innateAbility": {
+        "name": "Wrath of God",
+        "icon": "assets/innates/sven_sven_wrath_of_god.png",
+        "description": "Sven gains additional attack damage from Strength."
+      },
+      "coachingHook": "Reliable AoE stun and cleave damage keep lanes and teamfights under control."
+    },
+    {
+      "id": 22,
+      "slug": "zuus",
+      "name": "Zeus",
+      "primaryAttribute": "Intelligence",
+      "positions": {
+        "primary": "Pos2",
+        "flex": [
+          "Pos4"
+        ]
+      },
+      "traits": [
+        "Burst",
+        "Waveclear"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/zuus.png",
+      "meta": {
+        "winRate": 49.37,
+        "matches": 311879
+      },
+      "innateAbility": {
+        "name": "Static Field",
+        "icon": "assets/innates/zuus_zuus_static_field.png",
+        "description": "Zeus shocks any enemy that he attacks or is hit with his abilities, causing damage equal to a percentage of their current health."
+      },
+      "coachingHook": "Global nuke pressure punishes low-HP heroes and forces defensive item timing."
+    },
+    {
+      "id": 74,
+      "slug": "invoker",
+      "name": "Invoker",
+      "primaryAttribute": "Intelligence",
+      "positions": {
+        "primary": "Pos2",
+        "flex": [
+          "Pos4"
+        ]
+      },
+      "traits": [
+        "Burst",
+        "Waveclear",
+        "Escape",
+        "Pusher"
+      ],
+      "complexity": 3,
+      "noMicro": false,
+      "portrait": "assets/heroes/invoker.png",
+      "meta": {
+        "winRate": 49.43,
+        "matches": 423895
+      },
+      "innateAbility": {
+        "name": "Invoke",
+        "icon": "assets/innates/invoker_invoker_invoke.png",
+        "description": "Combines the properties of the elements currently being manipulated to create a new spell for Invoker to use. Invoke cooldown is reduced by 0.3 seconds for each orb level. Invoker gains a bonus ability point for his orbs at levels 6, 12, and 18. Invoker's vast knowledge of magic allows him to choose from Multiple Aghanim's Scepter and Shard options. The items must be activated before they can be used, and cannot be changed after they are chosen. Click the help button to see the list of possible spells."
+      },
+      "coachingHook": "Elemental spell kit scales with player skill and answers most draft gaps."
+    },
+    {
+      "id": 104,
+      "slug": "legion_commander",
+      "name": "Legion Commander",
+      "primaryAttribute": "Strength",
+      "positions": {
+        "primary": "Pos3",
+        "flex": [
+          "Pos1"
+        ]
+      },
+      "traits": [
+        "Initiator",
+        "HardCC",
+        "Frontline"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/legion_commander.png",
+      "meta": {
+        "winRate": 51.84,
+        "matches": 360096
+      },
+      "innateAbility": {
+        "name": "Outfight Them!",
+        "icon": "assets/innates/legion_commander_legion_commander_outfight_them.png",
+        "description": "When Legion Commander or an allied Hero within 1200 range casts an ability, they gain bonus armor for 6s; allies gain 50% of the value. This bonus stacks independently."
+      },
+      "coachingHook": "Duel isolates priority targets and snowballs bonus damage into the mid game."
+    },
+    {
+      "id": 2,
+      "slug": "axe",
+      "name": "Axe",
+      "primaryAttribute": "Strength",
+      "positions": {
+        "primary": "Pos3",
+        "flex": [
+          "Pos4"
+        ]
+      },
+      "traits": [
+        "Initiator",
+        "Frontline",
+        "HardCC",
+        "Waveclear"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/axe.png",
+      "meta": {
+        "winRate": 49.78,
+        "matches": 398132
+      },
+      "innateAbility": {
+        "name": "One Man Army",
+        "icon": "assets/innates/axe_axe_one_man_army.png",
+        "description": "Axe gains Strength based on 50% of his Armor as long as there are no allied heroes within 700 distance from Axe. The effect fades over 3s after approaching an ally."
+      },
+      "coachingHook": "Call punishes clumped enemies and turns lane aggression into blink initiations."
+    },
+    {
+      "id": 60,
+      "slug": "night_stalker",
+      "name": "Night Stalker",
+      "primaryAttribute": "Strength",
+      "positions": {
+        "primary": "Pos3",
+        "flex": [
+          "Pos4"
+        ]
+      },
+      "traits": [
+        "Initiator",
+        "Frontline"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/night_stalker.png",
+      "meta": {
+        "winRate": 51.46,
+        "matches": 158702
+      },
+      "innateAbility": {
+        "name": "Hunter in the Night",
+        "icon": "assets/innates/night_stalker_night_stalker_hunter_in_the_night.png",
+        "description": "Night Stalker is in his element at night, attacking and moving with great swiftness."
+      },
+      "coachingHook": "Night-time tempo hero who converts vision control into forced fights."
+    },
+    {
+      "id": 20,
+      "slug": "vengefulspirit",
+      "name": "Vengeful Spirit",
+      "primaryAttribute": "Agility",
+      "positions": {
+        "primary": "Pos4",
+        "flex": [
+          "Pos5"
+        ]
+      },
+      "traits": [
+        "Initiator",
+        "HardCC",
+        "Save"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/vengefulspirit.png",
+      "meta": {
+        "winRate": 53.27,
+        "matches": 229163
+      },
+      "innateAbility": {
+        "name": "Retribution",
+        "icon": "assets/innates/vengefulspirit_vengefulspirit_retribution.png",
+        "description": "Vengeful Spirit is considered both a ranged and a melee attacker to gain the respective bonuses. When killed by an enemy hero, Vengeful Spirit deals 20% bonus damage to her killer until their next death. Only one debuff can exist at a time."
+      },
+      "coachingHook": "Cheap stun and Nether Swap give her reliable setup and a rescue button."
+    },
+    {
+      "id": 16,
+      "slug": "sand_king",
+      "name": "Sand King",
+      "primaryAttribute": "Universal",
+      "positions": {
+        "primary": "Pos4",
+        "flex": [
+          "Pos3"
+        ]
+      },
+      "traits": [
+        "Initiator",
+        "HardCC",
+        "Waveclear",
+        "Escape"
+      ],
+      "complexity": 2,
+      "noMicro": true,
+      "portrait": "assets/heroes/sand_king.png",
+      "meta": {
+        "winRate": 52.42,
+        "matches": 343071
+      },
+      "innateAbility": {
+        "name": "Caustic Finale",
+        "icon": "assets/innates/sand_king_sandking_caustic_finale.png",
+        "description": "Sand King's attacks inject a venom that causes enemy units to violently explode when they die that does a flat amount of damage and an additional amount based on the dying units max health."
+      },
+      "coachingHook": "Burrowstrike sets up Epicenter and clears waves without exposing him for long."
+    },
+    {
+      "id": 88,
+      "slug": "nyx_assassin",
+      "name": "Nyx Assassin",
+      "primaryAttribute": "Universal",
+      "positions": {
+        "primary": "Pos4",
+        "flex": [
+          "Pos5"
+        ]
+      },
+      "traits": [
+        "Initiator",
+        "Burst",
+        "HardCC"
+      ],
+      "complexity": 2,
+      "noMicro": true,
+      "portrait": "assets/heroes/nyx_assassin.png",
+      "meta": {
+        "winRate": 52.28,
+        "matches": 210348
+      },
+      "innateAbility": {
+        "name": "Scarab Metabolism",
+        "icon": "assets/innates/nyx_assassin_nyx_assassin_scarab_metabolism.png",
+        "description": "After 3s without taking damage, Nyx Assassin gains bonus movement speed and regenerates based on his max health and max mana per second."
+      },
+      "coachingHook": "Impale and Spiked Carapace punish greedy casters with fast burst rotations."
+    },
+    {
+      "id": 5,
+      "slug": "crystal_maiden",
+      "name": "Crystal Maiden",
+      "primaryAttribute": "Intelligence",
+      "positions": {
+        "primary": "Pos5",
+        "flex": [
+          "Pos4"
+        ]
+      },
+      "traits": [
+        "HardCC",
+        "Waveclear"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/crystal_maiden.png",
+      "meta": {
+        "winRate": 52.51,
+        "matches": 388196
+      },
+      "innateAbility": {
+        "name": "Glacial Guard",
+        "icon": "assets/innates/crystal_maiden_crystal_maiden_glacial_guard.png",
+        "description": "A portion of the mana Crystal Maiden spends on her abilities is converted into a physical barrier."
+      },
+      "coachingHook": "Mana aura and reliable frost control keep the lane stable for the carry."
+    },
+    {
+      "id": 50,
+      "slug": "dazzle",
+      "name": "Dazzle",
+      "primaryAttribute": "Universal",
+      "positions": {
+        "primary": "Pos5",
+        "flex": [
+          "Pos4"
+        ]
+      },
+      "traits": [
+        "Save",
+        "Waveclear"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/dazzle.png",
+      "meta": {
+        "winRate": 53.38,
+        "matches": 255947
+      },
+      "innateAbility": {
+        "name": "Weave",
+        "icon": "assets/innates/dazzle_dazzle_innate_weave.png",
+        "description": "Dazzle's abilities apply Weave to both allies and enemies they affect, increasing allied armor and reducing enemy armor. Multiple instances of this effect stack."
+      },
+      "coachingHook": "Weave and Shallow Grave swing armor trades and deny enemy burst kills."
+    },
+    {
+      "id": 27,
+      "slug": "shadow_shaman",
+      "name": "Shadow Shaman",
+      "primaryAttribute": "Intelligence",
+      "positions": {
+        "primary": "Pos5",
+        "flex": [
+          "Pos4"
+        ]
+      },
+      "traits": [
+        "HardCC",
+        "Pusher",
+        "Initiator"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/shadow_shaman.png",
+      "meta": {
+        "winRate": 52.93,
+        "matches": 402313
+      },
+      "innateAbility": {
+        "name": "Fowl Play",
+        "icon": "assets/innates/shadow_shaman_shadow_shaman_fowl_play.png",
+        "description": "When taking lethal damage, Shadow Shaman receives a strong dispel and survives as a 1 HP chicken with increased movement speed. Incoming damage is reduced to zero for a short duration and additional chickens are created to confuse the enemy. Cooldown resets when Shadow Shaman respawns. DISPEL TYPE: Strong Dispel"
+      },
+      "coachingHook": "Hex and Shackles lock down single targets while Serpent Wards take objectives."
+    },
+    {
+      "id": 31,
+      "slug": "lich",
+      "name": "Lich",
+      "primaryAttribute": "Intelligence",
+      "positions": {
+        "primary": "Pos5",
+        "flex": [
+          "Pos4"
+        ]
+      },
+      "traits": [
+        "Save",
+        "Waveclear"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/lich.png",
+      "meta": {
+        "winRate": 53.19,
+        "matches": 272707
+      },
+      "innateAbility": {
+        "name": "Sacrifice",
+        "icon": "assets/innates/lich_lich_death_charge.png",
+        "description": "Sacrifice an allied creep to convert its current health into mana for Lich and give Lich its experience bounty. Begins the game on cooldown and with no charges."
+      },
+      "coachingHook": "Frost Shield mitigates physical damage and Chain Frost punishes grouped pushes."
+    },
+    {
+      "id": 68,
+      "slug": "ancient_apparition",
+      "name": "Ancient Apparition",
+      "primaryAttribute": "Intelligence",
+      "positions": {
+        "primary": "Pos5",
+        "flex": [
+          "Pos4"
+        ]
+      },
+      "traits": [
+        "Waveclear",
+        "Burst"
+      ],
+      "complexity": 2,
+      "noMicro": true,
+      "portrait": "assets/heroes/ancient_apparition.png",
+      "meta": {
+        "winRate": 53.11,
+        "matches": 298031
+      },
+      "innateAbility": {
+        "name": "Bone Chill",
+        "icon": "assets/innates/ancient_apparition_ancient_apparition_bone_chill.png",
+        "description": "When Ancient Apparition deals Magic damage to an enemy Hero with his abilities its Strength is reduced. Multiple instances of this effect stack and have independent durations."
+      },
+      "coachingHook": "Ice Blast blocks healing and finishes low-HP heroes across the map."
+    }
+  ]
+}

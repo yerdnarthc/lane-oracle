@@ -1,0 +1,115 @@
+@import "tailwindcss";
+@source "../";
+
+/*
+ * Semantic Gruvbox dark tokens. Components reference these through the
+ * `gb-*` Tailwind theme aliases below so a future re-theme only touches this file.
+ */
+:root {
+  --color-canvas: #1d2021;
+  --color-surface: #282828;
+  --color-raised: #32302f;
+  --color-hover: #3c3836;
+  --color-border-subtle: #504945;
+  --color-border-strong: #665c54;
+
+  --color-text-primary: #ebdbb2;
+  --color-text-secondary: #d5c4a1;
+  --color-text-muted: #a89984;
+  --color-text-dim: #928374;
+
+  --color-accent-gold: #fabd2f;
+  --color-accent-ally: #8ec07c;
+  --color-accent-synergy: #b8bb26;
+  --color-accent-enemy: #fb4934;
+  --color-accent-warning: #fe8019;
+  --color-accent-info: #83a598;
+  --color-accent-universal: #d3869b;
+}
+
+@theme {
+  --color-gb-canvas: var(--color-canvas);
+  --color-gb-surface: var(--color-surface);
+  --color-gb-elevated: var(--color-raised);
+  --color-gb-hover: var(--color-hover);
+  --color-gb-border: var(--color-border-subtle);
+  --color-gb-border-strong: var(--color-border-strong);
+
+  --color-gb-fg: var(--color-text-primary);
+  --color-gb-fg2: var(--color-text-secondary);
+  --color-gb-muted: var(--color-text-muted);
+  --color-gb-dim: var(--color-text-dim);
+
+  --color-gb-gold: var(--color-accent-gold);
+  --color-gb-ally: var(--color-accent-ally);
+  --color-gb-green: var(--color-accent-synergy);
+  --color-gb-red: var(--color-accent-enemy);
+  --color-gb-orange: var(--color-accent-warning);
+  --color-gb-blue: var(--color-accent-info);
+  --color-gb-purple: var(--color-accent-universal);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    background-image:
+      radial-gradient(60rem 30rem at 50% -10%, rgb(250 189 47 / 0.06), transparent 70%),
+      radial-gradient(40rem 24rem at 100% 0%, rgb(131 165 152 / 0.05), transparent 70%);
+    background-repeat: no-repeat;
+    color: var(--color-text-primary);
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: var(--color-accent-gold);
+    color: var(--color-canvas);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent-gold);
+    outline-offset: 2px;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-subtle);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-border-strong);
+}
+
+#blazor-error-ui {
+  background: var(--color-raised);
+  color: var(--color-accent-enemy);
+  bottom: 0;
+  box-shadow: 0 -2px 8px rgb(0 0 0 / 0.5);
+  display: none;
+  left: 0;
+  padding: 0.6rem 1.25rem;
+  position: fixed;
+  width: 100%;
+  z-index: 1000;
+}
+
+#blazor-error-ui .dismiss {
+  cursor: pointer;
+  position: absolute;
+  right: 0.75rem;
+  top: 0.5rem;
+}

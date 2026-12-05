@@ -1,0 +1,22 @@
+{
+  "name": "lane-oracle",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Static Dota 2 draft coaching assistant for solo-queue ranked players.",
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/LaneOracle.Web/Styles/app.css -o ./src/LaneOracle.Web/wwwroot/css/app.css --minify",
+    "watch:css": "tailwindcss -i ./src/LaneOracle.Web/Styles/app.css -o ./src/LaneOracle.Web/wwwroot/css/app.css --watch",
+    "publish:web": "dotnet publish src/LaneOracle.Web/LaneOracle.Web.csproj -c Release -o artifacts/publish",
+    "build": "npm run build:css && npm run publish:web",
+    "serve:release": "node scripts/serve-release.mjs",
+    "test:e2e": "playwright test",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@tailwindcss/cli": "^4.3.5",
+    "@types/node": "^24.0.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.0"
+  }
+}

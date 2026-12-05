@@ -1,0 +1,35 @@
+<section class="overflow-hidden rounded-xl border border-gb-border bg-gb-surface shadow-md shadow-black/20" aria-labelledby="table-caption">
+    <table class="w-full border-collapse text-left text-xs">
+        <caption id="table-caption" class="sr-only">Remaining Recommendations ranked #4 to #9</caption>
+        <thead class="bg-gb-elevated text-[10px] uppercase tracking-wider text-gb-muted">
+            <tr>
+                <th scope="col" class="px-3 py-2 font-semibold">#</th>
+                <th scope="col" class="px-3 py-2 font-semibold">Candidate Hero</th>
+                <th scope="col" class="px-3 py-2 font-semibold">Pos</th>
+                <th scope="col" class="px-3 py-2 font-semibold">Coaching Note</th>
+                <th scope="col" class="px-3 py-2 text-right font-semibold">Edge</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-gb-border">
+            @foreach (var recommendation in Recommendations)
+            {
+                <tr class="hover:bg-gb-hover/50" data-testid="@($"recommendation-row-{recommendation.Rank}")">
+                    <td class="px-3 py-2 font-bold text-gb-dim">@recommendation.Rank</td>
+                    <td class="px-3 py-2">
+                        <span class="font-semibold text-gb-fg">@recommendation.Hero.Name</span>
+                    </td>
+                    <td class="whitespace-nowrap px-3 py-2 text-gb-muted">@recommendation.Hero.Positions.Primary.ToShortName()</td>
+                    <td class="px-3 py-2 text-gb-fg2">@recommendation.CoachingNote</td>
+                    <td class="whitespace-nowrap px-3 py-2 text-right font-medium text-gb-ally">
+                        @recommendation.EdgeLabel
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</section>
+
+@code {
+    [Parameter, EditorRequired]
+    public IReadOnlyList<Recommendation> Recommendations { get; set; } = Array.Empty<Recommendation>();
+}
