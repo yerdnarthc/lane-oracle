@@ -39,6 +39,7 @@
       "**/bin/**",
       "**/obj/**",
       ".codegraph/**",
+      ".serena/**",
       ".agents/**",
       ".antigravity/**",
       ".vscode/**",
