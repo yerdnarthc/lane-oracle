@@ -2,7 +2,7 @@
 
 ### Issue tracker
 
-Issues and specs for this repo live as GitHub issues (`yerdnarthc/dota2-draft-coach`, via `gh`). See `docs/agents/issue-tracker.md`.
+Issues and specs for this repo live as GitHub issues (`yerdnarthc/lane-oracle`, via `gh`). See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
