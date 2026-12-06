@@ -10,6 +10,7 @@
     "build": "npm run build:css && npm run publish:web",
     "serve:release": "node scripts/serve-release.mjs",
     "test:e2e": "playwright test",
+    "verify:dotnet": "dotnet build LaneOracle.slnx && dotnet test --no-build --solution LaneOracle.slnx && dotnet run --no-build --project tools/LaneOracle.SnapshotSync/LaneOracle.SnapshotSync.csproj -- --validate-only",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write --ignore-unknown .",
     "format:check": "prettier --check --ignore-unknown .",
