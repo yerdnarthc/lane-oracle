@@ -20,12 +20,20 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\LaneOracle.Core\LaneOracle.Core.csproj" />
+    <ProjectReference
+      Include="..\..\tools\LaneOracle.SnapshotSync\LaneOracle.SnapshotSync.csproj"
+    />
   </ItemGroup>
 
   <ItemGroup>
     <Content
       Include="..\..\src\LaneOracle.Web\wwwroot\data\meta-snapshot.json"
       Link="TestData\meta-snapshot.json"
+      CopyToOutputDirectory="PreserveNewest"
+    />
+    <Content
+      Include="..\..\tools\LaneOracle.SnapshotSync\Data\curated-heroes.json"
+      Link="TestData\curated-heroes.json"
       CopyToOutputDirectory="PreserveNewest"
     />
   </ItemGroup>

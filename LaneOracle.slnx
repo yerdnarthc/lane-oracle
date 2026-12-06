@@ -6,4 +6,7 @@
   <Folder Name="/tests/">
     <Project Path="tests/LaneOracle.Core.Tests/LaneOracle.Core.Tests.csproj" />
   </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/LaneOracle.SnapshotSync/LaneOracle.SnapshotSync.csproj" />
+  </Folder>
 </Solution>

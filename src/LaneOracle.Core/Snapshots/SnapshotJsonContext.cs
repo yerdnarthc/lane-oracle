@@ -10,6 +10,8 @@ namespace LaneOracle.Core.Snapshots;
     PropertyNameCaseInsensitive = true,
     WriteIndented = true)]
 [JsonSerializable(typeof(MetaSnapshot))]
+[JsonSerializable(typeof(MatchupSnapshot))]
+[JsonSerializable(typeof(SnapshotManifest))]
 public sealed partial class SnapshotJsonContext : JsonSerializerContext
 {
 }
