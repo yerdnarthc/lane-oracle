@@ -15,6 +15,7 @@ on:
       - scripts/**
       - src/**
       - tests/**
+      - tools/**
   push:
     branches:
       - main
@@ -29,6 +30,7 @@ on:
       - scripts/**
       - src/**
       - tests/**
+      - tools/**
 
 permissions:
   contents: read

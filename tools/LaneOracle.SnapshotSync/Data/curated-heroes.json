@@ -1,0 +1,1402 @@
+{
+  "schemaVersion": 1,
+  "heroes": [
+    {
+      "id": 1,
+      "slug": "antimage",
+      "positions": {
+        "primary": "Pos1",
+        "flex": []
+      },
+      "traits": ["Escape", "Pusher"],
+      "noMicro": true,
+      "coachingHook": "Punishes high-mana cores and splits the map until Battle Fury timings take over."
+    },
+    {
+      "id": 2,
+      "slug": "axe",
+      "positions": {
+        "primary": "Pos3",
+        "flex": []
+      },
+      "traits": ["Initiator", "Frontline", "HardCC", "Waveclear"],
+      "noMicro": true,
+      "coachingHook": "Blink Call pierces debuff immunity to lock down evasive cores and snowball lanes."
+    },
+    {
+      "id": 3,
+      "slug": "bane",
+      "positions": {
+        "primary": "Pos5",
+        "flex": ["Pos4"]
+      },
+      "traits": ["HardCC", "Save"],
+      "noMicro": true,
+      "coachingHook": "BKB-piercing Fiend's Grip and Nightmare neutralize one enemy core every fight."
+    },
+    {
+      "id": 4,
+      "slug": "bloodseeker",
+      "positions": {
+        "primary": "Pos1",
+        "flex": ["Pos2", "Pos3"]
+      },
+      "traits": ["Burst", "Frontline"],
+      "noMicro": true,
+      "coachingHook": "Rupture halts high-mobility cores and fuels relentless mid-game skirmishes."
+    },
+    {
+      "id": 5,
+      "slug": "crystal_maiden",
+      "positions": {
+        "primary": "Pos5",
+        "flex": ["Pos4"]
+      },
+      "traits": ["HardCC", "Waveclear", "Burst"],
+      "noMicro": true,
+      "coachingHook": "Global mana aura accelerates spell-heavy lanes while Frostbite locks down mobile cores."
+    },
+    {
+      "id": 6,
+      "slug": "drow_ranger",
+      "positions": {
+        "primary": "Pos1",
+        "flex": []
+      },
+      "traits": ["Burst", "Pusher"],
+      "noMicro": true,
+      "coachingHook": "Shreds high-armor targets from long range when protected by a reliable frontline."
+    },
+    {
+      "id": 7,
+      "slug": "earthshaker",
+      "positions": {
+        "primary": "Pos4",
+        "flex": ["Pos2", "Pos3"]
+      },
+      "traits": ["Initiator", "HardCC", "Burst", "Waveclear"],
+      "noMicro": true,
+      "coachingHook": "Punishes clumped drafts and summons with chain stuns and game-turning Echo Slams."
+    },
+    {
+      "id": 8,
+      "slug": "juggernaut",
+      "positions": {
+        "primary": "Pos1",
+        "flex": []
+      },
+      "traits": ["Pusher", "Escape", "Burst"],
+      "noMicro": true,
+      "coachingHook": "Built-in magic immunity and Healing Ward enable safe lane pressure and early pushes."
+    },
+    {
+      "id": 9,
+      "slug": "mirana",
+      "positions": {
+        "primary": "Pos4",
+        "flex": ["Pos2", "Pos5"]
+      },
+      "traits": ["Initiator", "Escape", "Burst"],
+      "noMicro": true,
+      "coachingHook": "Global Moonlight Shadow enables smoke-free pickoffs and disengages across the map."
+    },
+    {
+      "id": 10,
+      "slug": "morphling",
+      "positions": {
+        "primary": "Pos1",
+        "flex": ["Pos2"]
+      },
+      "traits": ["Escape", "Burst", "Pusher"],
+      "noMicro": true,
+      "coachingHook": "Outscales physical carries with Attribute Shift survivability and high-value Morph targets."
+    },
+    {
+      "id": 11,
+      "slug": "nevermore",
+      "positions": {
+        "primary": "Pos2",
+        "flex": ["Pos1"]
+      },
+      "traits": ["Burst", "Waveclear", "Pusher"],
+      "noMicro": true,
+      "coachingHook": "Dominates lane tempo with Raze waveclear and converts early leads into fast towers."
+    },
+    {
+      "id": 12,
+      "slug": "phantom_lancer",
+      "positions": {
+        "primary": "Pos1",
+        "flex": []
+      },
+      "traits": ["Escape", "Pusher"],
+      "noMicro": false,
+      "coachingHook": "Overwhelms single-target lineups once Diffusal and Manta illusions flood fights."
+    },
+    {
+      "id": 13,
+      "slug": "puck",
+      "positions": {
+        "primary": "Pos2",
+        "flex": []
+      },
+      "traits": ["Initiator", "Escape", "HardCC", "Waveclear"],
+      "noMicro": true,
+      "coachingHook": "Elusive tempo mid who traps mobile heroes inside Dream Coil and shoves dangerous waves."
+    },
+    {
+      "id": 14,
+      "slug": "pudge",
+      "positions": {
+        "primary": "Pos4",
+        "flex": ["Pos3", "Pos2"]
+      },
+      "traits": ["Initiator", "Frontline", "HardCC", "Save"],
+      "noMicro": true,
+      "coachingHook": "Meat Hook punishes poor positioning and Dismember pierces BKB to isolate key targets."
+    },
+    {
+      "id": 15,
+      "slug": "razor",
+      "positions": {
+        "primary": "Pos3",
+        "flex": ["Pos1", "Pos2"]
+      },
+      "traits": ["Frontline", "Waveclear"],
+      "noMicro": true,
+      "coachingHook": "Static Link drains right-click carries and forces awkward disengages in lane and mid-game."
+    },
+    {
+      "id": 16,
+      "slug": "sand_king",
+      "positions": {
+        "primary": "Pos3",
+        "flex": ["Pos2", "Pos4"]
+      },
+      "traits": ["Initiator", "HardCC", "Waveclear", "Escape"],
+      "noMicro": true,
+      "coachingHook": "Controls teamfight zones with Burrowstrike into Epicenter and rapid waveclear."
+    },
+    {
+      "id": 17,
+      "slug": "storm_spirit",
+      "positions": {
+        "primary": "Pos2",
+        "flex": []
+      },
+      "traits": ["Initiator", "Escape", "Burst", "Waveclear"],
+      "noMicro": true,
+      "coachingHook": "Cross-map Ball Lightning pickoffs punish fragile backliners who lack instant lockdown."
+    },
+    {
+      "id": 18,
+      "slug": "sven",
+      "positions": {
+        "primary": "Pos1",
+        "flex": ["Pos3"]
+      },
+      "traits": ["Initiator", "HardCC", "Burst", "Waveclear"],
+      "noMicro": true,
+      "coachingHook": "Cleave farm speed and God's Strength burst punish drafts light on kiting."
+    },
+    {
+      "id": 19,
+      "slug": "tiny",
+      "positions": {
+        "primary": "Pos2",
+        "flex": ["Pos4", "Pos1", "Pos3"]
+      },
+      "traits": ["Initiator", "HardCC", "Burst", "Pusher"],
+      "noMicro": true,
+      "coachingHook": "Avalanche-Toss burst deletes squishies early and sieges high ground with Tree Grab."
+    },
+    {
+      "id": 20,
+      "slug": "vengefulspirit",
+      "positions": {
+        "primary": "Pos5",
+        "flex": ["Pos4", "Pos3"]
+      },
+      "traits": ["Initiator", "HardCC", "Save"],
+      "noMicro": true,
+      "coachingHook": "Swap saves caught cores or drags key enemies out of position through BKB."
+    },
+    {
+      "id": 21,
+      "slug": "windrunner",
+      "positions": {
+        "primary": "Pos4",
+        "flex": ["Pos2", "Pos3", "Pos1"]
+      },
+      "traits": ["HardCC", "Burst", "Escape", "Pusher"],
+      "noMicro": true,
+      "coachingHook": "Shackleshot pickoffs and Focus Fire pressure punish isolated heroes and unprotected towers."
+    },
+    {
+      "id": 22,
+      "slug": "zuus",
+      "positions": {
+        "primary": "Pos2",
+        "flex": ["Pos4"]
+      },
+      "traits": ["Burst", "Waveclear"],
+      "noMicro": true,
+      "coachingHook": "Global damage and true sight dismantle low-HP supports and invisibility-reliant cores."
+    },
+    {
+      "id": 23,
+      "slug": "kunkka",
+      "positions": {
+        "primary": "Pos2",
+        "flex": ["Pos3"]
+      },
+      "traits": ["Initiator", "Frontline", "HardCC", "Waveclear"],
+      "noMicro": true,
+      "coachingHook": "X-Marks setups and Ghostship rum let your team force favorable mid-game brawls."
+    },
+    {
+      "id": 25,
+      "slug": "lina",
+      "positions": {
+        "primary": "Pos2",
+        "flex": ["Pos1", "Pos4"]
+      },
+      "traits": ["Burst", "Waveclear", "Pusher"],
+      "noMicro": true,
+      "coachingHook": "Relentless lane harass and Fiery Soul scaling melt both heroes and objectives."
+    },
+    {
+      "id": 26,
+      "slug": "lion",
+      "positions": {
+        "primary": "Pos5",
+        "flex": ["Pos4"]
+      },
+      "traits": ["HardCC", "Burst"],
+      "noMicro": true,
+      "coachingHook": "Instant Hex and Earth Spike shut down elusive cores before they can press BKB."
+    },
+    {
+      "id": 27,
+      "slug": "shadow_shaman",
+      "positions": {
+        "primary": "Pos5",
+        "flex": ["Pos4"]
+      },
+      "traits": ["HardCC", "Pusher", "Initiator"],
+      "noMicro": true,
+      "coachingHook": "Double disable guarantees pickoffs while Mass Serpent Wards punish every won fight with towers."
+    },
+    {
+      "id": 28,
+      "slug": "slardar",
+      "positions": {
+        "primary": "Pos3",
+        "flex": ["Pos1"]
+      },
+      "traits": ["Initiator", "Frontline", "HardCC"],
+      "noMicro": true,
+      "coachingHook": "Corrosive Haze shreds armor for Roshan takes and punishes invisibility and tanky cores."
+    },
+    {
+      "id": 29,
+      "slug": "tidehunter",
+      "positions": {
+        "primary": "Pos3",
+        "flex": []
+      },
+      "traits": ["Initiator", "Frontline", "HardCC", "Waveclear"],
+      "noMicro": true,
+      "coachingHook": "Kraken Shell shrugs off lane pressure and Ravage resets or wins every major teamfight."
+    },
+    {
+      "id": 30,
+      "slug": "witch_doctor",
+      "positions": {
+        "primary": "Pos5",
+        "flex": ["Pos4"]
+      },
+      "traits": ["HardCC", "Burst"],
+      "noMicro": true,
+      "coachingHook": "Maledict and Death Ward punish low-interrupt lineups with massive teamfight damage."
+    },
+    {
+      "id": 31,
+      "slug": "lich",
+      "positions": {
+        "primary": "Pos5",
+        "flex": []
+      },
+      "traits": ["Burst", "Waveclear", "Save"],
+      "noMicro": true,
+      "coachingHook": "Frost Shield protects frontline cores while Chain Frost punishes grouped melee fights."
+    },
+    {
+      "id": 32,
+      "slug": "riki",
+      "positions": {
+        "primary": "Pos1",
+        "flex": ["Pos4"]
+      },
+      "traits": ["Escape", "Burst"],
+      "noMicro": true,
+      "coachingHook": "Smoke Screen silences spell-reliant backliners and forces constant enemy detection spend."
+    },
+    {
+      "id": 33,
+      "slug": "enigma",
+      "positions": {
+        "primary": "Pos3",
+        "flex": ["Pos4"]
+      },
+      "traits": ["Initiator", "HardCC", "Pusher"],
+      "noMicro": false,
+      "coachingHook": "Eidolon lane control accelerates Mek/Blink into BKB-piercing Black Hole win conditions."
+    },
+    {
+      "id": 34,
+      "slug": "tinker",
+      "positions": {
+        "primary": "Pos2",
+        "flex": ["Pos4"]
+      },
+      "traits": ["Waveclear", "Burst", "Save"],
+      "noMicro": true,
+      "coachingHook": "Defense Matrix and relentless map presence stall pushes and wear down low-catch drafts."
+    },
+    {
+      "id": 35,
+      "slug": "sniper",
+      "positions": {
+        "primary": "Pos2",
+        "flex": ["Pos1"]
+      },
+      "traits": ["Waveclear", "Pusher", "Burst"],
+      "noMicro": true,
+      "coachingHook": "Long-range Shrapnel and right-clicks dominate fights whenever enemies lack gap close."
+    },
+    {
+      "id": 36,
+      "slug": "necrolyte",
+      "positions": {
+        "primary": "Pos2",
+        "flex": ["Pos3"]
+      },
+      "traits": ["Frontline", "Waveclear", "Burst"],
+      "noMicro": true,
+      "coachingHook": "Heartstopper and Reaper's Scythe punish high-HP strength cores and extended brawls."
+    },
+    {
+      "id": 37,
+      "slug": "warlock",
+      "positions": {
+        "primary": "Pos5",
+        "flex": []
+      },
+      "traits": ["Initiator", "HardCC", "Waveclear", "Pusher"],
+      "noMicro": true,
+      "coachingHook": "Fatal Bonds and Chaotic Offering turn cramped teamfights into unstoppable tower pushes."
+    },
+    {
+      "id": 38,
+      "slug": "beastmaster",
+      "positions": {
+        "primary": "Pos3",
+        "flex": []
+      },
+      "traits": ["Initiator", "HardCC", "Pusher"],
+      "noMicro": false,
+      "coachingHook": "BKB-piercing Primal Roar and Hawk vision drive fast aura-backed objective pushes."
+    },
+    {
+      "id": 39,
+      "slug": "queenofpain",
+      "positions": {
+        "primary": "Pos2",
+        "flex": ["Pos3"]
+      },
+      "traits": ["Burst", "Waveclear", "Escape"],
+      "noMicro": true,
+      "coachingHook": "Wins mid with Shadow Strike and snowballs side lanes with Blink and pure Sonic Wave."
+    },
+    {
+      "id": 40,
+      "slug": "venomancer",
+      "positions": {
+        "primary": "Pos4",
+        "flex": ["Pos5", "Pos3"]
+      },
+      "traits": ["Waveclear", "Pusher"],
+      "noMicro": true,
+      "coachingHook": "Plague Wards control vision and choke points while slows kite melee-heavy lineups."
+    },
+    {
+      "id": 41,
+      "slug": "faceless_void",
+      "positions": {
+        "primary": "Pos1",
+        "flex": []
+      },
+      "traits": ["Initiator", "HardCC", "Escape"],
+      "noMicro": true,
+      "coachingHook": "Chronosphere locks down key targets through BKB to anchor late-game teamfights."
+    },
+    {
+      "id": 42,
+      "slug": "skeleton_king",
+      "positions": {
+        "primary": "Pos1",
+        "flex": ["Pos3"]
+      },
+      "traits": ["Initiator", "Frontline", "HardCC", "Pusher"],
+      "noMicro": true,
+      "coachingHook": "Resilient frontliner who re-enters fights and closes games before enemy BKBs come online."
+    },
+    {
+      "id": 43,
+      "slug": "death_prophet",
+      "positions": {
+        "primary": "Pos2",
+        "flex": ["Pos3"]
+      },
+      "traits": ["Frontline", "Waveclear", "Pusher"],
+      "noMicro": true,
+      "coachingHook": "Spirit Siphon wins lanes and Exorcism converts every cooldown window into towers."
+    },
+    {
+      "id": 44,
+      "slug": "phantom_assassin",
+      "positions": {
+        "primary": "Pos1",
+        "flex": []
+      },
+      "traits": ["Burst", "Escape"],
+      "noMicro": true,
+      "coachingHook": "Blur map evasion and Coup de Grace crits delete fragile backliners once BKB arrives."
+    },
+    {
+      "id": 45,
+      "slug": "pugna",
+      "positions": {
+        "primary": "Pos4",
+        "flex": ["Pos5", "Pos2"]
+      },
+      "traits": ["Burst", "Waveclear", "Pusher", "Save"],
+      "noMicro": true,
+      "coachingHook": "Nether Ward punishes heavy spellcasters while Nether Blast and Life Drain siege towers."
+    },
+    {
+      "id": 46,
+      "slug": "templar_assassin",
+      "positions": {
+        "primary": "Pos2",
+        "flex": ["Pos1"]
+      },
+      "traits": ["Burst", "Waveclear", "Pusher"],
+      "noMicro": true,
+      "coachingHook": "Refraction and Psi Blades accelerate Desolator-Blink timings for early Roshan control."
+    },
+    {
+      "id": 47,
+      "slug": "viper",
+      "positions": {
+        "primary": "Pos2",
+        "flex": ["Pos3"]
+      },
+      "traits": ["Frontline", "Burst"],
+      "noMicro": true,
+      "coachingHook": "Nethertoxin Break and lane slows crush passive-reliant cores and melee matchups."
+    },
+    {
+      "id": 48,
+      "slug": "luna",
+      "positions": {
+        "primary": "Pos1",
+        "flex": []
+      },
+      "traits": ["Waveclear", "Pusher", "Burst"],
+      "noMicro": true,
+      "coachingHook": "Glaives outfarm the map and turn a single won fight into instant barracks pressure."
+    },
+    {
+      "id": 49,
+      "slug": "dragon_knight",
+      "positions": {
+        "primary": "Pos3",
+        "flex": ["Pos2", "Pos1"]
+      },
+      "traits": ["Initiator", "Frontline", "HardCC", "Pusher"],
+      "noMicro": true,
+      "coachingHook": "Reliable instant stun and Elder Dragon Form provide a sturdy frontline and tower siege."
+    },
+    {
+      "id": 50,
+      "slug": "dazzle",
+      "positions": {
+        "primary": "Pos5",
+        "flex": ["Pos4", "Pos2"]
+      },
+      "traits": ["Save", "Waveclear"],
+      "noMicro": true,
+      "coachingHook": "Shallow Grave and Shadow Wave deny burst combos and keep frontline cores fighting."
+    },
+    {
+      "id": 51,
+      "slug": "rattletrap",
+      "positions": {
+        "primary": "Pos4",
+        "flex": ["Pos5", "Pos3"]
+      },
+      "traits": ["Initiator", "Frontline", "HardCC"],
+      "noMicro": true,
+      "coachingHook": "Long-range Hookshot and Power Cogs disrupt channeled spells and isolate immobile cores."
+    },
+    {
+      "id": 52,
+      "slug": "leshrac",
+      "positions": {
+        "primary": "Pos2",
+        "flex": ["Pos3"]
+      },
+      "traits": ["Burst", "Waveclear", "Pusher"],
+      "noMicro": true,
+      "coachingHook": "Relentless magic AoE melts illusions, waves, and towers whenever enemies lack BKB."
+    },
+    {
+      "id": 53,
+      "slug": "furion",
+      "positions": {
+        "primary": "Pos4",
+        "flex": ["Pos5", "Pos3", "Pos1"]
+      },
+      "traits": ["Pusher", "Initiator"],
+      "noMicro": false,
+      "coachingHook": "Global Teleport turns every side-lane skirmish into a numbers advantage and tower push."
+    },
+    {
+      "id": 54,
+      "slug": "life_stealer",
+      "positions": {
+        "primary": "Pos1",
+        "flex": []
+      },
+      "traits": ["Frontline", "Escape"],
+      "noMicro": true,
+      "coachingHook": "Rage magic immunity and Feast shred high-HP strength frontliners in prolonged fights."
+    },
+    {
+      "id": 55,
+      "slug": "dark_seer",
+      "positions": {
+        "primary": "Pos3",
+        "flex": []
+      },
+      "traits": ["Initiator", "Frontline", "Waveclear", "Escape"],
+      "noMicro": true,
+      "coachingHook": "Ion Shell pressures melee carries while Vacuum-Wall punishes stat-heavy agi cores."
+    },
+    {
+      "id": 56,
+      "slug": "clinkz",
+      "positions": {
+        "primary": "Pos1",
+        "flex": ["Pos2", "Pos4"]
+      },
+      "traits": ["Burst", "Pusher", "Escape"],
+      "noMicro": true,
+      "coachingHook": "Skeleton Walk pickoffs and Burning Barrage punish split farmers and unprotected towers."
+    },
+    {
+      "id": 57,
+      "slug": "omniknight",
+      "positions": {
+        "primary": "Pos3",
+        "flex": ["Pos5"]
+      },
+      "traits": ["Frontline", "Save"],
+      "noMicro": true,
+      "coachingHook": "Repel and Guardian Angel nullify physical burst and debuff-heavy enemy initiations."
+    },
+    {
+      "id": 58,
+      "slug": "enchantress",
+      "positions": {
+        "primary": "Pos5",
+        "flex": ["Pos4", "Pos3"]
+      },
+      "traits": ["Pusher", "Frontline"],
+      "noMicro": false,
+      "coachingHook": "Enchanted neutrals dominate early lanes while Untouchable walls off right-click cores."
+    },
+    {
+      "id": 59,
+      "slug": "huskar",
+      "positions": {
+        "primary": "Pos2",
+        "flex": ["Pos3"]
+      },
+      "traits": ["Frontline", "Burst"],
+      "noMicro": true,
+      "coachingHook": "Armlet-driven Roshan control and lane dominance overwhelm drafts light on physical burst."
+    },
+    {
+      "id": 60,
+      "slug": "night_stalker",
+      "positions": {
+        "primary": "Pos3",
+        "flex": []
+      },
+      "traits": ["Initiator", "Frontline", "HardCC"],
+      "noMicro": true,
+      "coachingHook": "Dark Ascension flying vision and AoE silence choke out spell-reliant supports at night."
+    },
+    {
+      "id": 61,
+      "slug": "broodmother",
+      "positions": {
+        "primary": "Pos2",
+        "flex": ["Pos3", "Pos1"]
+      },
+      "traits": ["Pusher", "Escape"],
+      "noMicro": false,
+      "coachingHook": "Spiderling lane takeover crushes drafts lacking AoE clear and forces early map collapse."
+    },
+    {
+      "id": 62,
+      "slug": "bounty_hunter",
+      "positions": {
+        "primary": "Pos4",
+        "flex": ["Pos3"]
+      },
+      "traits": ["Escape", "Burst"],
+      "noMicro": true,
+      "coachingHook": "Track vision and bonus gold snowball skirmish-heavy drafts and counter invisibility."
+    },
+    {
+      "id": 63,
+      "slug": "weaver",
+      "positions": {
+        "primary": "Pos1",
+        "flex": ["Pos4"]
+      },
+      "traits": ["Escape", "Burst"],
+      "noMicro": true,
+      "coachingHook": "Shukuchi and Time Lapse weave through fights against drafts lacking hard lockdown."
+    },
+    {
+      "id": 64,
+      "slug": "jakiro",
+      "positions": {
+        "primary": "Pos5",
+        "flex": ["Pos4"]
+      },
+      "traits": ["HardCC", "Waveclear", "Pusher"],
+      "noMicro": true,
+      "coachingHook": "Dual Breath and Liquid Fire win lanes, clear waves safely, and chip down every tower."
+    },
+    {
+      "id": 65,
+      "slug": "batrider",
+      "positions": {
+        "primary": "Pos3",
+        "flex": ["Pos2", "Pos4"]
+      },
+      "traits": ["Initiator", "HardCC", "Waveclear"],
+      "noMicro": true,
+      "coachingHook": "Flaming Lasso drags a priority core through BKB straight into your team."
+    },
+    {
+      "id": 66,
+      "slug": "chen",
+      "positions": {
+        "primary": "Pos5",
+        "flex": ["Pos4"]
+      },
+      "traits": ["Save", "Pusher"],
+      "noMicro": false,
+      "coachingHook": "Neutral creep timing pushes and global Hand of God heal snowball early map control."
+    },
+    {
+      "id": 67,
+      "slug": "spectre",
+      "positions": {
+        "primary": "Pos1",
+        "flex": []
+      },
+      "traits": ["Escape", "Frontline"],
+      "noMicro": true,
+      "coachingHook": "Scales through Haunt pressure and punishes isolated backliners in long games."
+    },
+    {
+      "id": 68,
+      "slug": "ancient_apparition",
+      "positions": {
+        "primary": "Pos5",
+        "flex": ["Pos4"]
+      },
+      "traits": ["Burst", "Waveclear"],
+      "noMicro": true,
+      "coachingHook": "Ice Blast shuts down healing and lifesteal drafts from anywhere on the map."
+    },
+    {
+      "id": 69,
+      "slug": "doom_bringer",
+      "positions": {
+        "primary": "Pos3",
+        "flex": []
+      },
+      "traits": ["Initiator", "Frontline", "HardCC"],
+      "noMicro": true,
+      "coachingHook": "Doom removes one key enemy core from the fight and accelerates aura timings with Devour."
+    },
+    {
+      "id": 70,
+      "slug": "ursa",
+      "positions": {
+        "primary": "Pos1",
+        "flex": []
+      },
+      "traits": ["Burst", "Frontline"],
+      "noMicro": true,
+      "coachingHook": "Fury Swipes punishes melee offlaners, secures early Roshan, and deletes caught targets."
+    },
+    {
+      "id": 71,
+      "slug": "spirit_breaker",
+      "positions": {
+        "primary": "Pos4",
+        "flex": ["Pos3"]
+      },
+      "traits": ["Initiator", "Frontline", "HardCC"],
+      "noMicro": true,
+      "coachingHook": "Global Charge of Darkness punishes split-pushers and breaks through BKB with Greater Bash."
+    },
+    {
+      "id": 72,
+      "slug": "gyrocopter",
+      "positions": {
+        "primary": "Pos1",
+        "flex": ["Pos4"]
+      },
+      "traits": ["Burst", "Waveclear"],
+      "noMicro": true,
+      "coachingHook": "Flak Cannon clears illusions and grouped teams while Rocket Barrage dominates early brawls."
+    },
+    {
+      "id": 73,
+      "slug": "alchemist",
+      "positions": {
+        "primary": "Pos1",
+        "flex": ["Pos2", "Pos3"]
+      },
+      "traits": ["Frontline", "Waveclear", "HardCC"],
+      "noMicro": true,
+      "coachingHook": "Greevil's Greed item timings overrun slower drafts before enemy cores come online."
+    },
+    {
+      "id": 74,
+      "slug": "invoker",
+      "positions": {
+        "primary": "Pos2",
+        "flex": ["Pos4"]
+      },
+      "traits": ["Burst", "Waveclear", "HardCC", "Pusher"],
+      "noMicro": false,
+      "coachingHook": "Versatile spell toolkit pairs global Sun Strike setups with AoE teamfight control."
+    },
+    {
+      "id": 75,
+      "slug": "silencer",
+      "positions": {
+        "primary": "Pos5",
+        "flex": ["Pos4", "Pos2"]
+      },
+      "traits": ["Burst"],
+      "noMicro": true,
+      "coachingHook": "Global Silence interrupts channeled initiations and disrupts combo-reliant teamfights."
+    },
+    {
+      "id": 76,
+      "slug": "obsidian_destroyer",
+      "positions": {
+        "primary": "Pos2",
+        "flex": []
+      },
+      "traits": ["Burst", "Save"],
+      "noMicro": true,
+      "coachingHook": "Astral Imprisonment wins mid, saves allies from burst, and sets up Sanity's Eclipse."
+    },
+    {
+      "id": 77,
+      "slug": "lycan",
+      "positions": {
+        "primary": "Pos3",
+        "flex": ["Pos1"]
+      },
+      "traits": ["Pusher", "Escape"],
+      "noMicro": false,
+      "coachingHook": "Shapeshift tempo and summon pressure punish greedy drafts and melt unguarded towers."
+    },
+    {
+      "id": 78,
+      "slug": "brewmaster",
+      "positions": {
+        "primary": "Pos3",
+        "flex": []
+      },
+      "traits": ["Initiator", "Frontline", "HardCC"],
+      "noMicro": false,
+      "coachingHook": "Primal Split disrupts teamfights with Cyclone and dispels while soaking heavy initiation."
+    },
+    {
+      "id": 79,
+      "slug": "shadow_demon",
+      "positions": {
+        "primary": "Pos5",
+        "flex": ["Pos4"]
+      },
+      "traits": ["Save", "Burst"],
+      "noMicro": true,
+      "coachingHook": "Disruption saves allies from initiation and Demonic Purge dispels buffs through BKB."
+    },
+    {
+      "id": 80,
+      "slug": "lone_druid",
+      "positions": {
+        "primary": "Pos1",
+        "flex": ["Pos2", "Pos3"]
+      },
+      "traits": ["Frontline", "Pusher"],
+      "noMicro": false,
+      "coachingHook": "Spirit Bear lane dominance and tower siege close games before late-game carries scale."
+    },
+    {
+      "id": 81,
+      "slug": "chaos_knight",
+      "positions": {
+        "primary": "Pos1",
+        "flex": ["Pos3"]
+      },
+      "traits": ["Initiator", "Frontline", "HardCC", "Burst"],
+      "noMicro": true,
+      "coachingHook": "Reality Rift and Phantasm burst delete isolated cores against low-AoE enemy drafts."
+    },
+    {
+      "id": 82,
+      "slug": "meepo",
+      "positions": {
+        "primary": "Pos2",
+        "flex": ["Pos1"]
+      },
+      "traits": ["Burst", "Pusher", "HardCC"],
+      "noMicro": false,
+      "coachingHook": "Rapid Poof farm speed and Earthbind net lock down greedy drafts lacking AoE burst."
+    },
+    {
+      "id": 83,
+      "slug": "treant",
+      "positions": {
+        "primary": "Pos5",
+        "flex": ["Pos4"]
+      },
+      "traits": ["Initiator", "HardCC", "Save"],
+      "noMicro": true,
+      "coachingHook": "Living Armor sustains lanes and towers while Overgrowth roots whole teams through BKB."
+    },
+    {
+      "id": 84,
+      "slug": "ogre_magi",
+      "positions": {
+        "primary": "Pos5",
+        "flex": ["Pos4", "Pos3"]
+      },
+      "traits": ["Frontline", "HardCC", "Burst"],
+      "noMicro": true,
+      "coachingHook": "High lane armor trades favorably early and Bloodlust supercharges your carry's farm."
+    },
+    {
+      "id": 85,
+      "slug": "undying",
+      "positions": {
+        "primary": "Pos5",
+        "flex": ["Pos4", "Pos3"]
+      },
+      "traits": ["Frontline", "Save"],
+      "noMicro": true,
+      "coachingHook": "Decay and Tombstone dominate early lane brawls and force messy enemy retreats."
+    },
+    {
+      "id": 86,
+      "slug": "rubick",
+      "positions": {
+        "primary": "Pos4",
+        "flex": ["Pos2"]
+      },
+      "traits": ["HardCC", "Burst", "Waveclear"],
+      "noMicro": true,
+      "coachingHook": "Telekinesis catch and Spell Steal punish drafts built around high-impact ultimates."
+    },
+    {
+      "id": 87,
+      "slug": "disruptor",
+      "positions": {
+        "primary": "Pos5",
+        "flex": ["Pos4"]
+      },
+      "traits": ["Initiator", "HardCC"],
+      "noMicro": true,
+      "coachingHook": "Glimpse punishes TP rotations and Static Storm locks down spell-reliant cores."
+    },
+    {
+      "id": 88,
+      "slug": "nyx_assassin",
+      "positions": {
+        "primary": "Pos4",
+        "flex": []
+      },
+      "traits": ["Initiator", "HardCC", "Burst", "Escape"],
+      "noMicro": true,
+      "coachingHook": "Spiked Carapace and Vendetta burst punish high-intelligence cores and AoE spellcasters."
+    },
+    {
+      "id": 89,
+      "slug": "naga_siren",
+      "positions": {
+        "primary": "Pos1",
+        "flex": ["Pos4"]
+      },
+      "traits": ["Waveclear", "Pusher", "Initiator", "Save"],
+      "noMicro": false,
+      "coachingHook": "Illusion map pressure starves enemy farm while Song of the Siren resets bad fights."
+    },
+    {
+      "id": 90,
+      "slug": "keeper_of_the_light",
+      "positions": {
+        "primary": "Pos4",
+        "flex": ["Pos2", "Pos5"]
+      },
+      "traits": ["Waveclear", "Save"],
+      "noMicro": true,
+      "coachingHook": "Chakra Magic accelerates spell-heavy cores while Illuminate defends towers safely."
+    },
+    {
+      "id": 91,
+      "slug": "wisp",
+      "positions": {
+        "primary": "Pos5",
+        "flex": ["Pos4"]
+      },
+      "traits": ["Save"],
+      "noMicro": true,
+      "coachingHook": "Tether sustain and global Relocate turn one strong carry into a two-hero map threat."
+    },
+    {
+      "id": 92,
+      "slug": "visage",
+      "positions": {
+        "primary": "Pos3",
+        "flex": ["Pos2"]
+      },
+      "traits": ["Burst", "Pusher", "HardCC"],
+      "noMicro": false,
+      "coachingHook": "Familiar chain stuns and Gravekeeper's Cloak punish squishy backliners and melt towers."
+    },
+    {
+      "id": 93,
+      "slug": "slark",
+      "positions": {
+        "primary": "Pos1",
+        "flex": []
+      },
+      "traits": ["Escape", "Burst"],
+      "noMicro": true,
+      "coachingHook": "Dark Pact shrugs off single-target disables while Essence Shift wins extended brawls."
+    },
+    {
+      "id": 94,
+      "slug": "medusa",
+      "positions": {
+        "primary": "Pos1",
+        "flex": []
+      },
+      "traits": ["Frontline", "Waveclear", "Pusher"],
+      "noMicro": true,
+      "coachingHook": "Mana Shield durability and Stone Gaze anchor late-game sieges against melee dive."
+    },
+    {
+      "id": 95,
+      "slug": "troll_warlord",
+      "positions": {
+        "primary": "Pos1",
+        "flex": ["Pos2"]
+      },
+      "traits": ["Pusher", "Frontline", "Burst"],
+      "noMicro": true,
+      "coachingHook": "Wins manfights outright and converts pickoffs into towers with Battle Trance."
+    },
+    {
+      "id": 96,
+      "slug": "centaur",
+      "positions": {
+        "primary": "Pos3",
+        "flex": []
+      },
+      "traits": ["Initiator", "Frontline", "HardCC", "Save"],
+      "noMicro": true,
+      "coachingHook": "Blink Hoof Stomp starts clean fights and Stampede disengages or chases globally."
+    },
+    {
+      "id": 97,
+      "slug": "magnataur",
+      "positions": {
+        "primary": "Pos3",
+        "flex": ["Pos2", "Pos4"]
+      },
+      "traits": ["Initiator", "Frontline", "HardCC", "Waveclear"],
+      "noMicro": true,
+      "coachingHook": "Empower accelerates melee carries while Reverse Polarity and Skewer swing teamfights."
+    },
+    {
+      "id": 98,
+      "slug": "shredder",
+      "positions": {
+        "primary": "Pos3",
+        "flex": ["Pos2"]
+      },
+      "traits": ["Frontline", "Burst", "Waveclear", "Escape"],
+      "noMicro": true,
+      "coachingHook": "Reactive Armor and pure-damage Whirling Death shred strength-heavy melee lineups."
+    },
+    {
+      "id": 99,
+      "slug": "bristleback",
+      "positions": {
+        "primary": "Pos3",
+        "flex": ["Pos1"]
+      },
+      "traits": ["Frontline", "Waveclear"],
+      "noMicro": true,
+      "coachingHook": "Relentless Quill Spray pressure overwhelms drafts that lack Break or sustained burst."
+    },
+    {
+      "id": 100,
+      "slug": "tusk",
+      "positions": {
+        "primary": "Pos4",
+        "flex": ["Pos5", "Pos3"]
+      },
+      "traits": ["Initiator", "HardCC", "Save", "Burst"],
+      "noMicro": true,
+      "coachingHook": "Snowball saves allies from burst combos and Walrus Punch pierces BKB for instant catch."
+    },
+    {
+      "id": 101,
+      "slug": "skywrath_mage",
+      "positions": {
+        "primary": "Pos4",
+        "flex": ["Pos2", "Pos5"]
+      },
+      "traits": ["Burst"],
+      "noMicro": true,
+      "coachingHook": "Instant Ancient Seal silence and Mystic Flare melt low-mobility cores before Force Staff."
+    },
+    {
+      "id": 102,
+      "slug": "abaddon",
+      "positions": {
+        "primary": "Pos5",
+        "flex": ["Pos3", "Pos1"]
+      },
+      "traits": ["Frontline", "Save"],
+      "noMicro": true,
+      "coachingHook": "Aphotic Shield hard-dispels stuns on your carry while Borrowed Time anchors the front."
+    },
+    {
+      "id": 103,
+      "slug": "elder_titan",
+      "positions": {
+        "primary": "Pos5",
+        "flex": ["Pos4", "Pos3"]
+      },
+      "traits": ["Initiator", "HardCC"],
+      "noMicro": false,
+      "coachingHook": "Natural Order strips base armor from agility carries and Earth Splitter punishes clumps."
+    },
+    {
+      "id": 104,
+      "slug": "legion_commander",
+      "positions": {
+        "primary": "Pos3",
+        "flex": []
+      },
+      "traits": ["Initiator", "Frontline", "HardCC", "Save"],
+      "noMicro": true,
+      "coachingHook": "Press the Attack dispels allies and Blink Duel punishes elusive cores through BKB."
+    },
+    {
+      "id": 105,
+      "slug": "techies",
+      "positions": {
+        "primary": "Pos4",
+        "flex": ["Pos5"]
+      },
+      "traits": ["Burst", "Waveclear", "HardCC"],
+      "noMicro": true,
+      "coachingHook": "Blast Off engages and Proximity Mines control choke points and punish melee pushes."
+    },
+    {
+      "id": 106,
+      "slug": "ember_spirit",
+      "positions": {
+        "primary": "Pos2",
+        "flex": []
+      },
+      "traits": ["Initiator", "Escape", "Waveclear", "Burst"],
+      "noMicro": true,
+      "coachingHook": "Fire Remnant mobility and Sleight of Fist poke let you pressure sidelanes safely."
+    },
+    {
+      "id": 107,
+      "slug": "earth_spirit",
+      "positions": {
+        "primary": "Pos4",
+        "flex": ["Pos2", "Pos3"]
+      },
+      "traits": ["Initiator", "HardCC", "Escape"],
+      "noMicro": true,
+      "coachingHook": "Rolling Boulder gap-close and silence disrupt backline casters from early rotations."
+    },
+    {
+      "id": 108,
+      "slug": "abyssal_underlord",
+      "positions": {
+        "primary": "Pos3",
+        "flex": []
+      },
+      "traits": ["Frontline", "Waveclear", "HardCC", "Save"],
+      "noMicro": true,
+      "coachingHook": "Atrophy Aura weakens right-clickers while Firestorm and Fiend's Gate control map tempo."
+    },
+    {
+      "id": 109,
+      "slug": "terrorblade",
+      "positions": {
+        "primary": "Pos1",
+        "flex": []
+      },
+      "traits": ["Pusher", "Frontline", "Burst"],
+      "noMicro": false,
+      "coachingHook": "Metamorphosis sieges towers on cooldown and Sunder punishes single-target dive."
+    },
+    {
+      "id": 110,
+      "slug": "phoenix",
+      "positions": {
+        "primary": "Pos4",
+        "flex": ["Pos5", "Pos3"]
+      },
+      "traits": ["Initiator", "HardCC", "Waveclear", "Escape"],
+      "noMicro": true,
+      "coachingHook": "Fire Spirits cripple attack speed and Supernova punishes drafts with slow right-clicks."
+    },
+    {
+      "id": 111,
+      "slug": "oracle",
+      "positions": {
+        "primary": "Pos5",
+        "flex": []
+      },
+      "traits": ["Save", "Burst"],
+      "noMicro": true,
+      "coachingHook": "False Promise and Fortune's End dispel heavy debuffs and deny enemy burst initiations."
+    },
+    {
+      "id": 112,
+      "slug": "winter_wyvern",
+      "positions": {
+        "primary": "Pos5",
+        "flex": ["Pos4", "Pos3"]
+      },
+      "traits": ["Save", "Waveclear", "HardCC"],
+      "noMicro": true,
+      "coachingHook": "Cold Embrace stops physical burst and Winter's Curse turns enemy carries against allies."
+    },
+    {
+      "id": 113,
+      "slug": "arc_warden",
+      "positions": {
+        "primary": "Pos2",
+        "flex": ["Pos1"]
+      },
+      "traits": ["Pusher", "Waveclear", "Burst"],
+      "noMicro": false,
+      "coachingHook": "Tempest Double applies safe split-push pressure and Magnetic Field protects high ground."
+    },
+    {
+      "id": 114,
+      "slug": "monkey_king",
+      "positions": {
+        "primary": "Pos1",
+        "flex": ["Pos2", "Pos4"]
+      },
+      "traits": ["Initiator", "Frontline", "HardCC", "Escape"],
+      "noMicro": true,
+      "coachingHook": "Jingu Mastery punishes melee lanes and Wukong's Command dominates objective fights."
+    },
+    {
+      "id": 119,
+      "slug": "dark_willow",
+      "positions": {
+        "primary": "Pos4",
+        "flex": ["Pos5"]
+      },
+      "traits": ["HardCC", "Burst", "Escape"],
+      "noMicro": true,
+      "coachingHook": "Shadow Realm survivability and Terrorize disrupt grouped fights and punish low-AoE cores."
+    },
+    {
+      "id": 120,
+      "slug": "pangolier",
+      "positions": {
+        "primary": "Pos2",
+        "flex": ["Pos3"]
+      },
+      "traits": ["Initiator", "Frontline", "HardCC", "Waveclear", "Escape"],
+      "noMicro": true,
+      "coachingHook": "Rolling Thunder chaos and Swashbuckle poke disrupt backlines and shove lanes safely."
+    },
+    {
+      "id": 121,
+      "slug": "grimstroke",
+      "positions": {
+        "primary": "Pos5",
+        "flex": ["Pos4"]
+      },
+      "traits": ["HardCC", "Waveclear", "Burst"],
+      "noMicro": true,
+      "coachingHook": "Soulbind doubles single-target disables and Ink Swell supercharges melee initiators."
+    },
+    {
+      "id": 123,
+      "slug": "hoodwink",
+      "positions": {
+        "primary": "Pos4",
+        "flex": ["Pos5", "Pos2"]
+      },
+      "traits": ["HardCC", "Burst", "Waveclear", "Escape"],
+      "noMicro": true,
+      "coachingHook": "Bushwhack tree catch and Sharpshooter Break punish passive-reliant cores from range."
+    },
+    {
+      "id": 126,
+      "slug": "void_spirit",
+      "positions": {
+        "primary": "Pos2",
+        "flex": []
+      },
+      "traits": ["Initiator", "Escape", "Burst", "Waveclear"],
+      "noMicro": true,
+      "coachingHook": "Dissimilate and Astral Step deliver fast backline burst while dodging telegraphed spells."
+    },
+    {
+      "id": 128,
+      "slug": "snapfire",
+      "positions": {
+        "primary": "Pos4",
+        "flex": ["Pos5", "Pos2"]
+      },
+      "traits": ["Burst", "Waveclear", "HardCC", "Save"],
+      "noMicro": true,
+      "coachingHook": "Firesnap Cookie repositions allies or starts stuns while Mortimer Kisses zones objectives."
+    },
+    {
+      "id": 129,
+      "slug": "mars",
+      "positions": {
+        "primary": "Pos3",
+        "flex": ["Pos2"]
+      },
+      "traits": ["Initiator", "Frontline", "HardCC", "Waveclear"],
+      "noMicro": true,
+      "coachingHook": "Arena of Blood traps immobile cores and blocks ranged projectiles for clean teamfights."
+    },
+    {
+      "id": 131,
+      "slug": "ringmaster",
+      "positions": {
+        "primary": "Pos4",
+        "flex": ["Pos5"]
+      },
+      "traits": ["Save", "HardCC", "Burst"],
+      "noMicro": true,
+      "coachingHook": "Escape Act saves focused allies while Wheel of Wonder disrupts cramped teamfights."
+    },
+    {
+      "id": 135,
+      "slug": "dawnbreaker",
+      "positions": {
+        "primary": "Pos3",
+        "flex": ["Pos4", "Pos5"]
+      },
+      "traits": ["Initiator", "Frontline", "HardCC", "Save", "Waveclear"],
+      "noMicro": true,
+      "coachingHook": "Global Solar Guardian turns enemy dives into counter-initiations with AoE stun and heal."
+    },
+    {
+      "id": 136,
+      "slug": "marci",
+      "positions": {
+        "primary": "Pos4",
+        "flex": ["Pos5", "Pos3", "Pos1"]
+      },
+      "traits": ["Initiator", "HardCC", "Burst", "Escape"],
+      "noMicro": true,
+      "coachingHook": "Dispose pickoffs and Sidekick lifesteal snowball early skirmishes and empower right-clickers."
+    },
+    {
+      "id": 137,
+      "slug": "primal_beast",
+      "positions": {
+        "primary": "Pos3",
+        "flex": ["Pos2"]
+      },
+      "traits": ["Initiator", "Frontline", "HardCC", "Waveclear"],
+      "noMicro": true,
+      "coachingHook": "Onslaught and Pulverize crush lane momentum and lock down priority cores through BKB."
+    },
+    {
+      "id": 138,
+      "slug": "muerta",
+      "positions": {
+        "primary": "Pos1",
+        "flex": ["Pos4", "Pos2"]
+      },
+      "traits": ["Burst", "Waveclear", "HardCC"],
+      "noMicro": true,
+      "coachingHook": "Pierce the Veil ignores physical armor to shred tanky agility carries in late fights."
+    },
+    {
+      "id": 145,
+      "slug": "kez",
+      "positions": {
+        "primary": "Pos1",
+        "flex": ["Pos2"]
+      },
+      "traits": ["Burst", "Escape", "HardCC"],
+      "noMicro": true,
+      "coachingHook": "Stance-swapping burst and mobility punish squishy backliners and win early skirmishes."
+    },
+    {
+      "id": 155,
+      "slug": "largo",
+      "positions": {
+        "primary": "Pos4",
+        "flex": ["Pos5", "Pos3"]
+      },
+      "traits": ["Save", "HardCC", "Frontline"],
+      "noMicro": true,
+      "coachingHook": "Tempo buffs and area disruption anchor prolonged teamfights and protect core timings."
+    }
+  ]
+}

@@ -25,6 +25,8 @@ public sealed record HeroSnapshot
 
     public string Portrait { get; init; } = string.Empty;
 
+    public string MinimapIcon { get; init; } = string.Empty;
+
     public HeroMetaStats Meta { get; init; } = new();
 
     public InnateAbilityInfo InnateAbility { get; init; } = new();
