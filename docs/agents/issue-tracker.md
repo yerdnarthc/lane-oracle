@@ -51,4 +51,4 @@ Used by `/wayfinder`. The **map** is a single issue with **child** issues as tic
 
 ## GitHub MCP Server (Antigravity & Cloud Agents)
 
-When the `github` MCP server is connected (such as in Antigravity or cloud agents without a local shell), use its tools (`list_issues`, `issue_read`, `issue_write`, `add_issue_comment`, `sub_issue_write`) against `yerdnarthc/lane-oracle` directly alongside or instead of `gh`.
+When the `github` MCP server is connected (such as in Antigravity or cloud agents without a local shell), use its tools (`list_issues`, `issue_read`, `issue_write`, `add_issue_comment`, `sub_issue_write`) against `yerdnarthc/lane-oracle` directly alongside or instead of `gh`. For creating pull requests in a local shell, use `gh pr create` (with `--body-file` for multi-line bodies) instead of the GitHub MCP `create_pull_request` tool, whose interactive form errors in Antigravity.
