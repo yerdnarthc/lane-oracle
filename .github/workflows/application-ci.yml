@@ -61,8 +61,14 @@ jobs:
       - name: Build solution
         run: dotnet build LaneOracle.slnx
 
+      - name: Validate curated hero metadata
+        run: dotnet run --no-build --project tools/LaneOracle.SnapshotSync/LaneOracle.SnapshotSync.csproj -- --validate-only
+
       - name: Test solution
         run: dotnet test --solution LaneOracle.slnx
+
+      - name: Format check
+        run: npm run format:check
 
       - name: Typecheck
         run: npm run typecheck
