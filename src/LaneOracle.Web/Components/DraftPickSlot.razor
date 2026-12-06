@@ -1,8 +1,34 @@
-<li class="flex h-14 flex-col items-center justify-center rounded border border-dashed border-gb-border bg-gb-canvas/40 text-center"
-    data-testid="@($"{TestIdPrefix}-{Index}")"
-    aria-label="@($"{TeamLabel} pick slot {Index}, empty")">
-    <span class="text-[10px] font-semibold text-gb-dim">@Index</span>
-    <span class="text-[9px] uppercase tracking-wide text-gb-dim">Empty</span>
+<li>
+    @if (AssignedHero is null)
+    {
+        <button type="button"
+                class="flex h-14 w-full flex-col items-center justify-center rounded border text-center transition-colors @(IsActiveTarget ? ActiveClasses : "border-dashed border-gb-border bg-gb-canvas/40 hover:border-gb-border-strong hover:bg-gb-hover/40")"
+                data-testid="@($"{TestIdPrefix}-{Index}")"
+                aria-label="@($"{TeamLabel} pick slot {Index}, empty")"
+                aria-pressed="@IsActiveTarget"
+                @onclick="OnSelect">
+            <span class="text-[10px] font-semibold @(IsActiveTarget ? "text-gb-gold" : "text-gb-dim")">@Index</span>
+            <span class="text-[9px] uppercase tracking-wide @(IsActiveTarget ? "text-gb-fg" : "text-gb-dim")">Empty</span>
+        </button>
+    }
+    else
+    {
+        <button type="button"
+                class="group relative flex h-14 w-full flex-col items-center justify-end overflow-hidden rounded border border-gb-border-strong bg-gb-canvas text-center transition-colors hover:border-gb-red"
+                data-testid="@($"{TestIdPrefix}-{Index}")"
+                aria-label="@($"Remove {AssignedHero.Name} from {TeamLabel} pick slot {Index}")"
+                title="@($"Click to remove {AssignedHero.Name}")"
+                @onclick="OnClear">
+            <img src="@AssignedHero.Portrait"
+                 alt=""
+                 width="128"
+                 height="72"
+                 class="absolute inset-0 h-full w-full object-cover opacity-80 transition-opacity group-hover:opacity-60" />
+            <span class="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-linear-to-t from-black/90 via-black/60 to-transparent" aria-hidden="true"></span>
+            <span class="pointer-events-none absolute right-1 top-0.5 rounded bg-black/70 px-1 text-[9px] font-bold text-gb-fg2 group-hover:text-gb-red" aria-hidden="true">×</span>
+            <span class="relative z-10 w-full truncate px-1 pb-1 text-[10px] font-bold text-gb-fg">@AssignedHero.Name</span>
+        </button>
+    }
 </li>
 
 @code {
@@ -14,4 +40,20 @@
 
     [Parameter]
     public int Index { get; set; }
+
+    [Parameter]
+    public HeroSnapshot? AssignedHero { get; set; }
+
+    [Parameter]
+    public bool IsActiveTarget { get; set; }
+
+    [Parameter]
+    public EventCallback OnSelect { get; set; }
+
+    [Parameter]
+    public EventCallback OnClear { get; set; }
+
+    private string ActiveClasses => TeamLabel.Equals("Allied", StringComparison.Ordinal)
+        ? "border-2 border-gb-ally bg-gb-ally/15"
+        : "border-2 border-gb-red bg-gb-red/15";
 }

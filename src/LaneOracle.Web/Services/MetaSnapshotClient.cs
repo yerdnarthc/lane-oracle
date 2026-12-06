@@ -12,4 +12,10 @@ public sealed class MetaSnapshotClient(HttpClient http)
         await using var stream = await http.GetStreamAsync("data/meta-snapshot.json", cancellationToken);
         return await MetaSnapshotJson.LoadAsync(stream, cancellationToken);
     }
+
+    public async Task<MatchupSnapshot> GetMatchupsAsync(CancellationToken cancellationToken = default)
+    {
+        await using var stream = await http.GetStreamAsync("data/matchups-snapshot.json", cancellationToken);
+        return await MetaSnapshotJson.LoadMatchupsAsync(stream, cancellationToken);
+    }
 }

@@ -144,4 +144,193 @@ public sealed class RecommendationEngineTests
         Assert.Empty(result.Recommendations);
         Assert.Equal(0, result.CandidateCount);
     }
+
+    [Fact]
+    public void SmoothDelta_AppliesEmpiricalBayesShrinkageWithK200()
+    {
+        Assert.Equal(2.0, RecommendationEngine.SmoothDelta(4.0, matches: 200), precision: 6);
+        Assert.Equal(1.0, RecommendationEngine.SmoothDelta(5.0, matches: 50), precision: 6);
+        Assert.Equal(0.0, RecommendationEngine.SmoothDelta(10.0, matches: 0), precision: 6);
+        Assert.Equal(-1.5, RecommendationEngine.SmoothDelta(-3.0, matches: 200), precision: 6);
+    }
+
+    [Fact]
+    public void LiveDraft_AppliesExactVsWithAndMissingTeamNeedWeights()
+    {
+        var snapshot = HeroFactory.Snapshot(
+            HeroFactory.Hero(1, "Enemy Carry", winRate: 50.0),
+            HeroFactory.Hero(2, "Allied Support", winRate: 50.0, traits: new[] { PlaystyleTrait.Save }),
+            HeroFactory.Hero(
+                3,
+                "Candidate",
+                winRate: 51.0,
+                traits: new[] { PlaystyleTrait.HardCC, PlaystyleTrait.Waveclear, PlaystyleTrait.Save }));
+
+        var matchups = new MatchupSnapshot
+        {
+            ShrinkageK = 200,
+            Heroes = new[]
+            {
+                new HeroMatchupEntry
+                {
+                    HeroId = 3,
+                    Vs = new[]
+                    {
+                        new MatchupEdge { OtherHeroId = 1, Matches = 200, RawDelta = 4.0 }, // smoothed = +2.0 -> 1.5x = +3.0
+                    },
+                    With = new[]
+                    {
+                        new MatchupEdge { OtherHeroId = 2, Matches = 600, RawDelta = 2.0 }, // smoothed = +1.5 -> 1.0x = +1.5
+                    },
+                },
+            },
+        };
+
+        var result = _engine.Evaluate(new EvaluationRequest(snapshot)
+        {
+            Matchups = matchups,
+            Board = new DraftBoard
+            {
+                AlliedPicks = new[] { 2 },
+                EnemyPicks = new[] { 1 },
+            },
+        });
+
+        var candidate = Assert.Single(result.Recommendations);
+        Assert.Equal("Candidate", candidate.Hero.Name);
+        // 51.0 base + 1.5 * 2.0 (vs) + 1.0 * 1.5 (with) + 1.5 (HardCC) + 0.8 (Waveclear) = 57.8 (Save already covered by ally)
+        Assert.Equal(57.8, candidate.Score, precision: 6);
+    }
+
+    [Fact]
+    public void MissingTeamNeedBonus_CapsAtTwoPointFiveAndRequiresAtLeastOneAlly()
+    {
+        var snapshot = HeroFactory.Snapshot(
+            HeroFactory.Hero(1, "Enemy", winRate: 50.0),
+            HeroFactory.Hero(2, "Ally No Needs", winRate: 50.0, traits: new[] { PlaystyleTrait.Escape }),
+            HeroFactory.Hero(
+                3,
+                "All Needs Hero",
+                winRate: 50.0,
+                traits: new[]
+                {
+                    PlaystyleTrait.HardCC,
+                    PlaystyleTrait.Frontline,
+                    PlaystyleTrait.Waveclear,
+                    PlaystyleTrait.Save,
+                }));
+
+        var enemyOnly = _engine.Evaluate(new EvaluationRequest(snapshot)
+        {
+            Board = new DraftBoard { EnemyPicks = new[] { 1 } },
+        });
+
+        var candidateWithoutAlly = enemyOnly.Recommendations.Single(r => r.Hero.Id == 3);
+        Assert.Equal(50.0, candidateWithoutAlly.Score, precision: 6);
+
+        var withAlly = _engine.Evaluate(new EvaluationRequest(snapshot)
+        {
+            Board = new DraftBoard { AlliedPicks = new[] { 2 }, EnemyPicks = new[] { 1 } },
+        });
+
+        var candidateWithAlly = Assert.Single(withAlly.Recommendations);
+        // Raw sum is 1.5 + 1.2 + 0.8 + 0.7 = 4.2, capped at +2.5
+        Assert.Equal(52.5, candidateWithAlly.Score, precision: 6);
+    }
+
+    [Fact]
+    public void BannedHeroes_ExcludeCandidatesWithoutAffectingScoresOrNotes()
+    {
+        var snapshot = HeroFactory.Snapshot(
+            HeroFactory.Hero(1, "Enemy", winRate: 50.0),
+            HeroFactory.Hero(2, "Banned Hero", winRate: 55.0, traits: new[] { PlaystyleTrait.HardCC }),
+            HeroFactory.Hero(3, "Candidate", winRate: 52.0, hook: "Reliable core."));
+
+        var matchups = new MatchupSnapshot
+        {
+            ShrinkageK = 200,
+            Heroes = new[]
+            {
+                new HeroMatchupEntry
+                {
+                    HeroId = 3,
+                    Vs = new[] { new MatchupEdge { OtherHeroId = 2, Matches = 1000, RawDelta = 8.0 } },
+                    With = new[] { new MatchupEdge { OtherHeroId = 2, Matches = 1000, RawDelta = 8.0 } },
+                },
+            },
+        };
+
+        var withoutBan = _engine.Evaluate(new EvaluationRequest(snapshot)
+        {
+            Matchups = matchups,
+            Board = new DraftBoard { EnemyPicks = new[] { 1 } },
+        });
+
+        var withBan = _engine.Evaluate(new EvaluationRequest(snapshot)
+        {
+            Matchups = matchups,
+            Board = new DraftBoard { EnemyPicks = new[] { 1 }, BannedHeroes = new[] { 2 } },
+        });
+
+        Assert.DoesNotContain(withBan.Recommendations, r => r.Hero.Id == 2);
+
+        var candidateWithoutBan = withoutBan.Recommendations.Single(r => r.Hero.Id == 3);
+        var candidateWithBan = Assert.Single(withBan.Recommendations);
+        Assert.Equal(candidateWithoutBan.Score, candidateWithBan.Score, precision: 6);
+        Assert.Equal(candidateWithoutBan.CoachingNote, candidateWithBan.CoachingNote);
+    }
+
+    [Fact]
+    public void CoachingNote_CitesOnlyEdgesAtOrAboveOnePercentSmoothedDelta()
+    {
+        var snapshot = HeroFactory.Snapshot(
+            HeroFactory.Hero(1, "Spectre", winRate: 54.0),
+            HeroFactory.Hero(2, "Ally", winRate: 50.0, traits: new[] { PlaystyleTrait.Escape }),
+            HeroFactory.Hero(3, "SubThreshold", winRate: 51.0, hook: "Default sub-threshold hook."),
+            HeroFactory.Hero(4, "ExactThreshold", winRate: 51.0, hook: "Default threshold hook."),
+            HeroFactory.Hero(5, "EdgeAndNeed", winRate: 51.0, traits: new[] { PlaystyleTrait.HardCC }, hook: "Unused when need fills."));
+
+        var matchups = new MatchupSnapshot
+        {
+            ShrinkageK = 200,
+            Heroes = new[]
+            {
+                new HeroMatchupEntry
+                {
+                    HeroId = 3,
+                    // 1.98 * 200 / 400 = 0.99 (< 1.0 -> must NOT be cited)
+                    Vs = new[] { new MatchupEdge { OtherHeroId = 1, Matches = 200, RawDelta = 1.98 } },
+                },
+                new HeroMatchupEntry
+                {
+                    HeroId = 4,
+                    // 2.00 * 200 / 400 = 1.00 (>= 1.0 -> MUST be cited)
+                    Vs = new[] { new MatchupEdge { OtherHeroId = 1, Matches = 200, RawDelta = 2.00 } },
+                },
+                new HeroMatchupEntry
+                {
+                    HeroId = 5,
+                    // 4.00 * 200 / 400 = 2.00
+                    With = new[] { new MatchupEdge { OtherHeroId = 2, Matches = 200, RawDelta = 4.00 } },
+                },
+            },
+        };
+
+        var result = _engine.Evaluate(new EvaluationRequest(snapshot)
+        {
+            Matchups = matchups,
+            Board = new DraftBoard { EnemyPicks = new[] { 1 }, AlliedPicks = new[] { 2 } },
+        });
+
+        var sub = result.Recommendations.Single(r => r.Hero.Id == 3);
+        Assert.Equal("Default sub-threshold hook.", sub.CoachingNote);
+
+        var exact = result.Recommendations.Single(r => r.Hero.Id == 4);
+        Assert.Equal("Strong vs Spectre (+1.0%) \u00b7 Default threshold hook.", exact.CoachingNote);
+        Assert.Equal("+1.0% vs", exact.WinRateDeltaLabel);
+
+        var both = result.Recommendations.Single(r => r.Hero.Id == 5);
+        Assert.Equal("Synergizes with Ally (+2.0%) \u00b7 Fills missing Hard CC", both.CoachingNote);
+        Assert.Equal("+2.0% with", both.WinRateDeltaLabel);
+    }
 }

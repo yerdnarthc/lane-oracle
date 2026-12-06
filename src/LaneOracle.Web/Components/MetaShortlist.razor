@@ -1,9 +1,9 @@
 <section aria-labelledby="shortlist-heading" data-testid="meta-shortlist">
     <div class="mb-2 flex flex-wrap items-end justify-between gap-2">
         <div>
-            <h2 id="shortlist-heading" class="text-base font-black tracking-tight text-gb-fg">Meta shortlist</h2>
-            <p class="text-[11px] text-gb-muted">
-                Empty Draft Board · ranked by Herald–Ancient patch win rate
+            <h2 id="shortlist-heading" class="text-base font-black tracking-tight text-gb-fg">@(Board.HasPicks ? "Live recommendations" : "Meta shortlist")</h2>
+            <p class="text-[11px] text-gb-muted" data-testid="shortlist-subtitle">
+                @Subtitle
             </p>
         </div>
         <span class="rounded-full border border-gb-border bg-gb-surface px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-gb-fg2" data-testid="recommendation-count">
@@ -41,6 +41,15 @@
 </section>
 
 @code {
+    [Parameter]
+    public DraftBoard Board { get; set; } = new();
+
     [Parameter, EditorRequired]
     public EvaluationResult Result { get; set; } = null!;
+
+    private string Subtitle => Board.HasPicks
+        ? "Live Draft Board · ranked by counter, synergy & team needs"
+        : Board.IsEmpty
+            ? "Empty Draft Board · ranked by Herald–Ancient patch win rate"
+            : "Bans only · ranked by Herald–Ancient patch win rate";
 }

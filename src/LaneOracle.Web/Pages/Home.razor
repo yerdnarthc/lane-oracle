@@ -20,18 +20,23 @@ else if (_error is not null)
 }
 else
 {
-    <DraftArena Snapshot="_snapshot!" />
+    <DraftArena Snapshot="_snapshot!" Matchups="_matchups!" />
 }
 
 @code {
     private MetaSnapshot? _snapshot;
+    private MatchupSnapshot? _matchups;
     private string? _error;
 
     protected override async Task OnInitializedAsync()
     {
         try
         {
-            _snapshot = await SnapshotClient.GetAsync();
+            var metaTask = SnapshotClient.GetAsync();
+            var matchupsTask = SnapshotClient.GetMatchupsAsync();
+            await Task.WhenAll(metaTask, matchupsTask);
+            _snapshot = await metaTask;
+            _matchups = await matchupsTask;
         }
         catch (Exception exception)
         {
