@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { DraftArenaPage } from "../../pages/DraftArenaPage";
 
-test.describe("Empty-board Draft-Mirror Arena", () => {
+test.describe("Draft-Mirror Arena", () => {
   let arena: DraftArenaPage;
 
   test.beforeEach(async ({ page }) => {
@@ -129,13 +129,16 @@ test.describe("Empty-board Draft-Mirror Arena", () => {
     const firstHero = (await arena.topPickName.textContent())!.trim();
 
     await arena.banHero(firstHero);
-    await expect(arena.bannedHero("skeleton_king")).toBeVisible();
+    const banChip = arena.bannedStrip.getByRole("button", {
+      name: `Remove ${firstHero} from Banned Heroes`,
+    });
+    await expect(banChip).toBeVisible();
     await expect(arena.topPickName).not.toHaveText(firstHero);
     await expect(arena.topPickNote).toContainText("Patch meta fit");
     await expect(arena.resetBoard).toBeEnabled();
 
     // 1-click ban removal restores the hero to #1
-    await arena.bannedHero("skeleton_king").click();
+    await banChip.click();
     await expect(arena.bannedStrip).toContainText("No bans on the board");
     await expect(arena.topPickName).toHaveText(firstHero);
 

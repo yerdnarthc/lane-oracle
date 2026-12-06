@@ -194,11 +194,16 @@
 
     private ElementReference _quickPickInput;
     private string _searchQuery = string.Empty;
+    private IReadOnlyList<HeroSnapshot>? _lastHeroes;
     private Dictionary<int, HeroSnapshot> _heroesById = new();
 
     protected override void OnParametersSet()
     {
-        _heroesById = Heroes.ToDictionary(hero => hero.Id);
+        if (!ReferenceEquals(_lastHeroes, Heroes))
+        {
+            _lastHeroes = Heroes;
+            _heroesById = Heroes.ToDictionary(hero => hero.Id);
+        }
     }
 
     private HeroSnapshot? ResolveHero(int? heroId) =>

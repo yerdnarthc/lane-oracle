@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using LaneOracle.Core.Drafting;
 using LaneOracle.Core.Snapshots;
 
@@ -42,10 +43,17 @@ public sealed class RecommendationEngine
         (PlaystyleTrait.Save, SaveNeedBonus),
     ];
 
+    private static readonly ConditionalWeakTable<MatchupSnapshot, Dictionary<int, HeroMatchupLookup>> MatchupLookupCache = new();
+
+    private static readonly Dictionary<int, HeroMatchupLookup> EmptyMatchupLookup = new();
+
     public static RecommendationEngine Default { get; } = new();
 
-    public static double SmoothDelta(double rawDelta, long matches, int shrinkageK = DefaultShrinkageK) =>
-        matches <= 0 ? 0.0 : rawDelta * matches / (double)(matches + shrinkageK);
+    public static double SmoothDelta(double rawDelta, long matches, int shrinkageK = DefaultShrinkageK)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(shrinkageK);
+        return matches <= 0 ? 0.0 : rawDelta * matches / (double)(matches + shrinkageK);
+    }
 
     public EvaluationResult Evaluate(EvaluationRequest request)
     {
@@ -54,8 +62,12 @@ public sealed class RecommendationEngine
         ArgumentNullException.ThrowIfNull(request.Board);
         ArgumentNullException.ThrowIfNull(request.Criteria);
 
+        var shrinkageK = request.Matchups is { ShrinkageK: > 0 } matchups
+            ? matchups.ShrinkageK
+            : DefaultShrinkageK;
+
         var heroesById = request.Snapshot.Heroes.ToDictionary(hero => hero.Id);
-        var matchupsByHeroId = BuildMatchupLookup(request.Matchups);
+        var matchupsByHeroId = GetMatchupLookup(request.Matchups);
         var excluded = request.Board.UnavailableHeroIds.ToHashSet();
         var alliedPicks = request.Board.AlliedPicks.Distinct().ToArray();
         var enemyPicks = request.Board.EnemyPicks.Distinct().ToArray();
@@ -67,7 +79,8 @@ public sealed class RecommendationEngine
             enemyPicks,
             missingTeamNeeds,
             heroesById,
-            matchupsByHeroId);
+            matchupsByHeroId,
+            shrinkageK);
 
         var scored = new List<ScoredCandidate>();
 
@@ -117,13 +130,13 @@ public sealed class RecommendationEngine
         };
     }
 
-    private static Dictionary<int, HeroMatchupLookup> BuildMatchupLookup(MatchupSnapshot? matchups)
-    {
-        if (matchups is null || matchups.Heroes.Count == 0)
-        {
-            return new Dictionary<int, HeroMatchupLookup>();
-        }
+    private static Dictionary<int, HeroMatchupLookup> GetMatchupLookup(MatchupSnapshot? matchups) =>
+        matchups is null || matchups.Heroes.Count == 0
+            ? EmptyMatchupLookup
+            : MatchupLookupCache.GetValue(matchups, BuildMatchupLookup);
 
+    private static Dictionary<int, HeroMatchupLookup> BuildMatchupLookup(MatchupSnapshot matchups)
+    {
         var lookup = new Dictionary<int, HeroMatchupLookup>(matchups.Heroes.Count);
         foreach (var entry in matchups.Heroes)
         {
@@ -252,7 +265,7 @@ public sealed class RecommendationEngine
                 continue;
             }
 
-            var smoothed = SmoothDelta(edge.RawDelta, edge.Matches, DefaultShrinkageK);
+            var smoothed = SmoothDelta(edge.RawDelta, edge.Matches, context.ShrinkageK);
             sum += smoothed;
 
             if (smoothed >= SignificantEdgeThreshold)
@@ -301,7 +314,8 @@ public sealed class RecommendationEngine
         int[] EnemyPicks,
         IReadOnlyList<(PlaystyleTrait Trait, double Bonus)> MissingTeamNeeds,
         Dictionary<int, HeroSnapshot> HeroesById,
-        Dictionary<int, HeroMatchupLookup> MatchupsByHeroId);
+        Dictionary<int, HeroMatchupLookup> MatchupsByHeroId,
+        int ShrinkageK);
 
     private sealed record HeroMatchupLookup(
         Dictionary<int, MatchupEdge> Vs,
