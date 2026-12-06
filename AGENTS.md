@@ -17,7 +17,7 @@ Single-context layout (`GLOSSARY.md` and `docs/adr/` at the repo root). See `doc
 ### Roles & Branch Discipline
 
 - **Cloud agents (planning, research, reviews):** Only create GitHub Issues, open/review PRs, or commit staged specs/files to `ai/staging`. Never push directly to `main`.
-- **Local execution agents (any IDE/CLI agent):** Work on a dedicated feature branch off `main` (one branch per GitHub Issue). Pull specs or staged reference files from the target GitHub Issue or `origin/ai/staging`, integrate locally, and run `dotnet build` / `dotnet test` (and Playwright when applicable) before opening a PR.
+- **Local execution agents (any IDE/CLI agent):** Work on a dedicated feature branch off `main` (one branch per GitHub Issue). Pull specs or staged reference files from the target GitHub Issue or `origin/ai/staging`, integrate locally, and run `npm run verify:dotnet` and `npm run test:e2e` (which already runs `npm run build`) when applicable before opening a PR.
 - **Docs CI gate:** Any Markdown under `docs/**/*.md` must use plain, direct technical prose to pass `.github/workflows/avoid-ai-writing.yml`.
 
 ### Cross-Agent Handoff (When Switching Tools Mid-Ticket)

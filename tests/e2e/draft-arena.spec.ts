@@ -98,8 +98,31 @@ test.describe("Empty-board Draft-Mirror Arena", () => {
     await arena.pickIntoAllySlot(2, "Crystal");
     await expect(arena.allySlot(2)).toContainText("Crystal Maiden");
 
-    // Spotlight should cite a meaningful counter, synergy, or missing team need
+    // Spotlight and #2-#9 shortlist should update live and exclude all 4 drafted heroes
     await expect(arena.topPickNote).toContainText(/Strong vs|Synergizes with|Fills missing/);
+    await expect(arena.recommendationCount).toHaveText("9 recommendations");
+    await expect(arena.runnerUp(2)).not.toContainText("Patch meta fit");
+    await expect(arena.runnerUp(3)).toBeVisible();
+    await expect(arena.recommendationRow(4)).toBeVisible();
+    await expect(arena.recommendationRow(9)).toBeVisible();
+
+    const draftedHeroes = new Set(["Spectre", "Vengeful Spirit", "Wraith King", "Crystal Maiden"]);
+    const topName = (await arena.topPickName.textContent())!.trim();
+    expect(draftedHeroes.has(topName)).toBe(false);
+
+    for (const rank of [2, 3]) {
+      const runnerUpName = (await arena.runnerUp(rank).getByRole("heading").textContent())!.trim();
+      expect(draftedHeroes.has(runnerUpName)).toBe(false);
+    }
+
+    for (let rank = 4; rank <= 9; rank += 1) {
+      const rowHeroName = (await arena
+        .recommendationRow(rank)
+        .getByRole("cell")
+        .nth(1)
+        .textContent())!.trim();
+      expect(draftedHeroes.has(rowHeroName)).toBe(false);
+    }
   });
 
   test("excludes Banned Heroes without distorting Patch meta fit notes and supports 1-click removal and reset", async () => {

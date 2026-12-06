@@ -54,16 +54,20 @@ public sealed class RecommendationEngine
         ArgumentNullException.ThrowIfNull(request.Board);
         ArgumentNullException.ThrowIfNull(request.Criteria);
 
-        var shrinkageK = request.Matchups is { ShrinkageK: > 0 } matchupsSnapshot
-            ? matchupsSnapshot.ShrinkageK
-            : DefaultShrinkageK;
-
         var heroesById = request.Snapshot.Heroes.ToDictionary(hero => hero.Id);
         var matchupsByHeroId = BuildMatchupLookup(request.Matchups);
         var excluded = request.Board.UnavailableHeroIds.ToHashSet();
         var alliedPicks = request.Board.AlliedPicks.Distinct().ToArray();
         var enemyPicks = request.Board.EnemyPicks.Distinct().ToArray();
         var missingTeamNeeds = ComputeMissingTeamNeeds(alliedPicks, heroesById);
+
+        var context = new EvaluationContext(
+            request.Criteria,
+            alliedPicks,
+            enemyPicks,
+            missingTeamNeeds,
+            heroesById,
+            matchupsByHeroId);
 
         var scored = new List<ScoredCandidate>();
 
@@ -79,15 +83,7 @@ public sealed class RecommendationEngine
                 continue;
             }
 
-            scored.Add(ScoreCandidate(
-                hero,
-                request.Criteria,
-                alliedPicks,
-                enemyPicks,
-                missingTeamNeeds,
-                heroesById,
-                matchupsByHeroId,
-                shrinkageK));
+            scored.Add(ScoreCandidate(hero, context));
         }
 
         var recommendations = scored
@@ -207,68 +203,21 @@ public sealed class RecommendationEngine
         return criteria.RequiredTraits.All(hero.Traits.Contains);
     }
 
-    private static ScoredCandidate ScoreCandidate(
-        HeroSnapshot hero,
-        HeroCriteria criteria,
-        int[] alliedPicks,
-        int[] enemyPicks,
-        IReadOnlyList<(PlaystyleTrait Trait, double Bonus)> missingTeamNeeds,
-        Dictionary<int, HeroSnapshot> heroesById,
-        Dictionary<int, HeroMatchupLookup> matchupsByHeroId,
-        int shrinkageK)
+    private static ScoredCandidate ScoreCandidate(HeroSnapshot hero, EvaluationContext context)
     {
         var vsSum = 0.0;
         var withSum = 0.0;
         DraftEdgeHighlight? strongestEdge = null;
 
-        if (matchupsByHeroId.TryGetValue(hero.Id, out var heroMatchups))
+        if (context.MatchupsByHeroId.TryGetValue(hero.Id, out var heroMatchups))
         {
-            foreach (var enemyId in enemyPicks)
-            {
-                if (!heroMatchups.Vs.TryGetValue(enemyId, out var edge))
-                {
-                    continue;
-                }
-
-                var smoothed = SmoothDelta(edge.RawDelta, edge.Matches, shrinkageK);
-                vsSum += smoothed;
-
-                if (smoothed >= SignificantEdgeThreshold)
-                {
-                    var name = heroesById.TryGetValue(enemyId, out var other) ? other.Name : $"Hero {enemyId}";
-                    var candidateEdge = new DraftEdgeHighlight(true, enemyId, name, smoothed);
-                    if (IsStrongerEdge(candidateEdge, strongestEdge))
-                    {
-                        strongestEdge = candidateEdge;
-                    }
-                }
-            }
-
-            foreach (var allyId in alliedPicks)
-            {
-                if (!heroMatchups.With.TryGetValue(allyId, out var edge))
-                {
-                    continue;
-                }
-
-                var smoothed = SmoothDelta(edge.RawDelta, edge.Matches, shrinkageK);
-                withSum += smoothed;
-
-                if (smoothed >= SignificantEdgeThreshold)
-                {
-                    var name = heroesById.TryGetValue(allyId, out var other) ? other.Name : $"Hero {allyId}";
-                    var candidateEdge = new DraftEdgeHighlight(false, allyId, name, smoothed);
-                    if (IsStrongerEdge(candidateEdge, strongestEdge))
-                    {
-                        strongestEdge = candidateEdge;
-                    }
-                }
-            }
+            vsSum = AccumulateEdges(context.EnemyPicks, heroMatchups.Vs, isVs: true, context, ref strongestEdge);
+            withSum = AccumulateEdges(context.AlliedPicks, heroMatchups.With, isVs: false, context, ref strongestEdge);
         }
 
         var filledNeeds = new List<PlaystyleTrait>();
         var rawTeamNeedBonus = 0.0;
-        foreach (var (trait, bonus) in missingTeamNeeds)
+        foreach (var (trait, bonus) in context.MissingTeamNeeds)
         {
             if (hero.Traits.Contains(trait))
             {
@@ -278,13 +227,46 @@ public sealed class RecommendationEngine
         }
 
         var teamNeedBonus = Math.Min(rawTeamNeedBonus, MaxTeamNeedBonus);
-        var flexPenalty = criteria.DesiredPosition is { } position && hero.Positions.SupportsOnlyAsFlex(position)
+        var flexPenalty = context.Criteria.DesiredPosition is { } position && hero.Positions.SupportsOnlyAsFlex(position)
             ? FlexPositionPenalty
             : 0.0;
 
         var score = hero.Meta.WinRate + (VsWeight * vsSum) + (WithWeight * withSum) + teamNeedBonus - flexPenalty;
 
         return new ScoredCandidate(hero, score, strongestEdge, filledNeeds, teamNeedBonus);
+    }
+
+    private static double AccumulateEdges(
+        int[] pickIds,
+        Dictionary<int, MatchupEdge> edges,
+        bool isVs,
+        EvaluationContext context,
+        ref DraftEdgeHighlight? strongestEdge)
+    {
+        var sum = 0.0;
+
+        foreach (var otherHeroId in pickIds)
+        {
+            if (!edges.TryGetValue(otherHeroId, out var edge))
+            {
+                continue;
+            }
+
+            var smoothed = SmoothDelta(edge.RawDelta, edge.Matches, DefaultShrinkageK);
+            sum += smoothed;
+
+            if (smoothed >= SignificantEdgeThreshold)
+            {
+                var name = context.HeroesById.TryGetValue(otherHeroId, out var other) ? other.Name : $"Hero {otherHeroId}";
+                var candidateEdge = new DraftEdgeHighlight(isVs, otherHeroId, name, smoothed);
+                if (IsStrongerEdge(candidateEdge, strongestEdge))
+                {
+                    strongestEdge = candidateEdge;
+                }
+            }
+        }
+
+        return sum;
     }
 
     private static bool IsStrongerEdge(DraftEdgeHighlight candidate, DraftEdgeHighlight? current)
@@ -312,6 +294,14 @@ public sealed class RecommendationEngine
 
         return candidate.OtherHeroId < existing.OtherHeroId;
     }
+
+    private sealed record EvaluationContext(
+        HeroCriteria Criteria,
+        int[] AlliedPicks,
+        int[] EnemyPicks,
+        IReadOnlyList<(PlaystyleTrait Trait, double Bonus)> MissingTeamNeeds,
+        Dictionary<int, HeroSnapshot> HeroesById,
+        Dictionary<int, HeroMatchupLookup> MatchupsByHeroId);
 
     private sealed record HeroMatchupLookup(
         Dictionary<int, MatchupEdge> Vs,

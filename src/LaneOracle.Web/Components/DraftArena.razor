@@ -92,27 +92,21 @@
         Reevaluate();
     }
 
-    private void ClearAllySlot(int slotIndex)
+    private void ClearAllySlot(int slotIndex) =>
+        ClearSlot(_allySlots, CaptureTargetKind.Ally, slotIndex);
+
+    private void ClearEnemySlot(int slotIndex) =>
+        ClearSlot(_enemySlots, CaptureTargetKind.Enemy, slotIndex);
+
+    private void ClearSlot(int?[] slots, CaptureTargetKind kind, int slotIndex)
     {
-        if (slotIndex < 0 || slotIndex >= _allySlots.Length)
+        if (slotIndex < 0 || slotIndex >= slots.Length)
         {
             return;
         }
 
-        _allySlots[slotIndex] = null;
-        _activeTarget = DraftCaptureTarget.Ally(slotIndex);
-        Reevaluate();
-    }
-
-    private void ClearEnemySlot(int slotIndex)
-    {
-        if (slotIndex < 0 || slotIndex >= _enemySlots.Length)
-        {
-            return;
-        }
-
-        _enemySlots[slotIndex] = null;
-        _activeTarget = DraftCaptureTarget.Enemy(slotIndex);
+        slots[slotIndex] = null;
+        _activeTarget = new DraftCaptureTarget(kind, slotIndex);
         Reevaluate();
     }
 
@@ -133,46 +127,26 @@
         Reevaluate();
     }
 
-    private DraftCaptureTarget FindNextTarget(bool preferEnemy)
+    private DraftCaptureTarget FindNextTarget(bool preferEnemy) =>
+        preferEnemy
+            ? FindEmptySlot(_enemySlots, CaptureTargetKind.Enemy)
+                ?? FindEmptySlot(_allySlots, CaptureTargetKind.Ally)
+                ?? DraftCaptureTarget.Ban
+            : FindEmptySlot(_allySlots, CaptureTargetKind.Ally)
+                ?? FindEmptySlot(_enemySlots, CaptureTargetKind.Enemy)
+                ?? DraftCaptureTarget.Ban;
+
+    private static DraftCaptureTarget? FindEmptySlot(int?[] slots, CaptureTargetKind kind)
     {
-        if (preferEnemy)
+        for (var i = 0; i < slots.Length; i++)
         {
-            for (var i = 0; i < _enemySlots.Length; i++)
+            if (slots[i] is null)
             {
-                if (_enemySlots[i] is null)
-                {
-                    return DraftCaptureTarget.Enemy(i);
-                }
-            }
-
-            for (var i = 0; i < _allySlots.Length; i++)
-            {
-                if (_allySlots[i] is null)
-                {
-                    return DraftCaptureTarget.Ally(i);
-                }
-            }
-        }
-        else
-        {
-            for (var i = 0; i < _allySlots.Length; i++)
-            {
-                if (_allySlots[i] is null)
-                {
-                    return DraftCaptureTarget.Ally(i);
-                }
-            }
-
-            for (var i = 0; i < _enemySlots.Length; i++)
-            {
-                if (_enemySlots[i] is null)
-                {
-                    return DraftCaptureTarget.Enemy(i);
-                }
+                return new DraftCaptureTarget(kind, i);
             }
         }
 
-        return DraftCaptureTarget.Ban;
+        return null;
     }
 
     private void Reevaluate()

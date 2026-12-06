@@ -36,7 +36,7 @@
     public string TestIdPrefix { get; set; } = string.Empty;
 
     [Parameter, EditorRequired]
-    public string TeamLabel { get; set; } = string.Empty;
+    public CaptureTargetKind TeamKind { get; set; }
 
     [Parameter]
     public int Index { get; set; }
@@ -53,7 +53,9 @@
     [Parameter]
     public EventCallback OnClear { get; set; }
 
-    private string ActiveClasses => TeamLabel.Equals("Allied", StringComparison.Ordinal)
+    private string TeamLabel => TeamKind == CaptureTargetKind.Ally ? "Allied" : "Enemy";
+
+    private string ActiveClasses => TeamKind == CaptureTargetKind.Ally
         ? "border-2 border-gb-ally bg-gb-ally/15"
         : "border-2 border-gb-red bg-gb-red/15";
 }

@@ -14,7 +14,7 @@
                 {
                     var slotIndex = slot;
                     <DraftPickSlot TestIdPrefix="ally-slot"
-                                   TeamLabel="Allied"
+                                   TeamKind="CaptureTargetKind.Ally"
                                    Index="@(slotIndex + 1)"
                                    AssignedHero="ResolveHero(AllySlots[slotIndex])"
                                    IsActiveTarget="@(ActiveTarget == DraftCaptureTarget.Ally(slotIndex))"
@@ -146,7 +146,7 @@
                 {
                     var slotIndex = slot;
                     <DraftPickSlot TestIdPrefix="enemy-slot"
-                                   TeamLabel="Enemy"
+                                   TeamKind="CaptureTargetKind.Enemy"
                                    Index="@(slotIndex + 1)"
                                    AssignedHero="ResolveHero(EnemySlots[slotIndex])"
                                    IsActiveTarget="@(ActiveTarget == DraftCaptureTarget.Enemy(slotIndex))"
@@ -253,32 +253,40 @@
 
         return Heroes
             .Where(hero => !unavailable.Contains(hero.Id))
-            .Select(hero => (Hero: hero, Rank: MatchRank(hero, query)))
-            .Where(item => item.Rank < 3)
-            .OrderBy(item => item.Rank)
+            .Select(hero => (Hero: hero, Tier: ClassifyMatch(hero, query)))
+            .Where(item => item.Tier < QuickPickMatchTier.NoMatch)
+            .OrderBy(item => item.Tier)
             .ThenBy(item => item.Hero.Name, StringComparer.Ordinal)
             .Take(6)
             .Select(item => item.Hero)
             .ToArray();
     }
 
-    private static int MatchRank(HeroSnapshot hero, string query)
+    private static QuickPickMatchTier ClassifyMatch(HeroSnapshot hero, string query)
     {
         if (hero.Name.StartsWith(query, StringComparison.OrdinalIgnoreCase))
         {
-            return 0;
+            return QuickPickMatchTier.NamePrefix;
         }
 
         if (hero.Name.Contains(query, StringComparison.OrdinalIgnoreCase))
         {
-            return 1;
+            return QuickPickMatchTier.NameContains;
         }
 
         if (hero.Slug.Contains(query, StringComparison.OrdinalIgnoreCase))
         {
-            return 2;
+            return QuickPickMatchTier.SlugContains;
         }
 
-        return 3;
+        return QuickPickMatchTier.NoMatch;
+    }
+
+    private enum QuickPickMatchTier
+    {
+        NamePrefix,
+        NameContains,
+        SlugContains,
+        NoMatch,
     }
 }
