@@ -265,6 +265,138 @@ public sealed class SnapshotSyncPipelineTests : IDisposable
         Assert.Equal(originalAssetBytes, await File.ReadAllBytesAsync(Path.Combine(_assetsDir, "heroes", "axe.png"), ct));
     }
 
+    [Theory]
+    [InlineData("--bogus")]
+    [InlineData("--curated")]
+    public async Task CliExecute_InvalidArgs_ReturnsExitCodeOneWithErrorMessage(string arg)
+    {
+        var ct = TestContext.Current.CancellationToken;
+        using var stdout = new StringWriter();
+        using var stderr = new StringWriter();
+
+        var exitCode = await SnapshotSyncCli.ExecuteAsync([arg], stdout, stderr, ct);
+
+        Assert.Equal(1, exitCode);
+        Assert.Contains("ERROR:", stderr.ToString(), StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task CorruptExistingManifest_LogsWarningAndRebuildsCleanly()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        var now = new DateTimeOffset(2026, 12, 6, 12, 0, 0, TimeSpan.Zero);
+        var clock = new FixedTimeProvider(now);
+        var handler = new StubUpstreamHandler(
+            postPatchMatches: 60_000,
+            patchNumber: "7.42a",
+            patchTimestamp: now.AddDays(-1).ToUnixTimeSeconds());
+
+        Directory.CreateDirectory(_dataDir);
+        await File.WriteAllTextAsync(Path.Combine(_dataDir, "manifest.json"), "{ corrupt manifest", ct);
+
+        using var http = new HttpClient(handler);
+        var result = await new SnapshotSyncPipeline(http, CreateOptions(), clock, TextWriter.Null).RunAsync(ct);
+
+        Assert.False(result.Skipped);
+        Assert.Contains(result.Warnings, w => w.Contains("could not be read", StringComparison.OrdinalIgnoreCase));
+    }
+
+    [Fact]
+    public async Task TransientTimeout_RetriesAndSucceeds_AndPersistentTimeoutAbortsWithoutClobber()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        var now = new DateTimeOffset(2026, 12, 6, 12, 0, 0, TimeSpan.Zero);
+        var clock = new FixedTimeProvider(now);
+        var handler = new StubUpstreamHandler(
+            postPatchMatches: 60_000,
+            patchNumber: "7.42a",
+            patchTimestamp: now.AddDays(-1).ToUnixTimeSeconds())
+        {
+            HeroStatsTimeoutsRemaining = 1,
+        };
+
+        using var http = new HttpClient(handler);
+        var first = await new SnapshotSyncPipeline(http, CreateOptions(), clock, TextWriter.Null).RunAsync(ct);
+        Assert.False(first.Skipped);
+        Assert.Equal(0, handler.HeroStatsTimeoutsRemaining);
+
+        var originalManifestBytes = await File.ReadAllBytesAsync(first.ManifestPath!, ct);
+
+        handler.HeroStatsTimeoutsRemaining = 10;
+        await Assert.ThrowsAsync<UpstreamFetchException>(
+            () => new SnapshotSyncPipeline(http, CreateOptions(force: true), clock, TextWriter.Null).RunAsync(ct));
+
+        Assert.Equal(originalManifestBytes, await File.ReadAllBytesAsync(first.ManifestPath!, ct));
+    }
+
+    [Fact]
+    public async Task AssetMirror_DropsStaleETagOnChangedBytesWithoutETag_AndSkipsOnDiskHashWithoutManifest()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        var now = new DateTimeOffset(2026, 12, 6, 12, 0, 0, TimeSpan.Zero);
+        var clock = new FixedTimeProvider(now);
+        var handler = new StubUpstreamHandler(
+            postPatchMatches: 60_000,
+            patchNumber: "7.42a",
+            patchTimestamp: now.AddDays(-1).ToUnixTimeSeconds());
+
+        using var http = new HttpClient(handler);
+
+        // First run seeds all 6 icons with ETags.
+        var first = await new SnapshotSyncPipeline(http, CreateOptions(), clock, TextWriter.Null).RunAsync(ct);
+        Assert.Equal(6, first.AssetsDownloaded);
+        Assert.Empty(Directory.GetDirectories(_assetsDir, ".staging-*"));
+
+        // Second run: axe portrait changes bytes with NO ETag header -> stale ETag must be cleared.
+        var updatedBytes = Encoding.UTF8.GetBytes("NEW-BYTES-NO-ETAG");
+        handler.OverrideAsset("/apps/dota2/images/dota_react/heroes/axe.png", updatedBytes, etag: null);
+
+        var second = await new SnapshotSyncPipeline(http, CreateOptions(force: true), clock, TextWriter.Null).RunAsync(ct);
+        Assert.Equal(1, second.AssetsDownloaded);
+        Assert.Equal(5, second.AssetsSkipped);
+        Assert.Empty(Directory.GetDirectories(_assetsDir, ".staging-*"));
+
+        await using (var manifestStream = File.OpenRead(second.ManifestPath!))
+        {
+            var manifest = await MetaSnapshotJson.LoadManifestAsync(manifestStream, ct);
+            Assert.Null(manifest.Assets["assets/heroes/axe.png"].ETag);
+        }
+
+        // Third run: delete manifest.json -> on-disk SHA-256 comparison skips all 6 unchanged icons.
+        File.Delete(second.ManifestPath!);
+        var third = await new SnapshotSyncPipeline(http, CreateOptions(force: true), clock, TextWriter.Null).RunAsync(ct);
+        Assert.Equal(0, third.AssetsDownloaded);
+        Assert.Equal(6, third.AssetsSkipped);
+        Assert.Empty(Directory.GetDirectories(_assetsDir, ".staging-*"));
+    }
+
+    [Fact]
+    public void ComputeRetryDelay_HonorsRetryAfterDeltaAndDateAndCapsAt60Seconds()
+    {
+        var now = new DateTimeOffset(2026, 12, 6, 12, 0, 0, TimeSpan.Zero);
+        var baseDelay = TimeSpan.FromMilliseconds(250);
+
+        Assert.Equal(
+            TimeSpan.FromMilliseconds(500),
+            UpstreamSnapshotClient.ComputeRetryDelay(attempt: 2, baseDelay, retryAfter: null, now));
+
+        Assert.Equal(
+            TimeSpan.FromSeconds(5),
+            UpstreamSnapshotClient.ComputeRetryDelay(attempt: 1, baseDelay, new RetryConditionHeaderValue(TimeSpan.FromSeconds(5)), now));
+
+        Assert.Equal(
+            TimeSpan.FromSeconds(12),
+            UpstreamSnapshotClient.ComputeRetryDelay(attempt: 1, baseDelay, new RetryConditionHeaderValue(now.AddSeconds(12)), now));
+
+        Assert.Equal(
+            TimeSpan.FromSeconds(60),
+            UpstreamSnapshotClient.ComputeRetryDelay(attempt: 1, baseDelay, new RetryConditionHeaderValue(TimeSpan.FromSeconds(180)), now));
+
+        Assert.Equal(
+            TimeSpan.Zero,
+            UpstreamSnapshotClient.ComputeRetryDelay(attempt: 1, TimeSpan.Zero, new RetryConditionHeaderValue(TimeSpan.FromSeconds(5)), now));
+    }
+
     private SnapshotSyncOptions CreateOptions(bool force = false) => new()
     {
         DataOutputDirectory = _dataDir,
@@ -314,7 +446,7 @@ public sealed class SnapshotSyncPipelineTests : IDisposable
 
     private sealed class StubUpstreamHandler : HttpMessageHandler
     {
-        private readonly Dictionary<string, (byte[] Bytes, string ETag)> _assets = new(StringComparer.OrdinalIgnoreCase);
+        private readonly Dictionary<string, (byte[] Bytes, string? ETag)> _assets = new(StringComparer.OrdinalIgnoreCase);
 
         public StubUpstreamHandler(
             long postPatchMatches,
@@ -345,11 +477,12 @@ public sealed class SnapshotSyncPipelineTests : IDisposable
         public long PatchTimestamp { get; set; }
         public bool IncludeUncuratedHero999 { get; set; }
         public bool FailHeroStatsWith500 { get; set; }
+        public int HeroStatsTimeoutsRemaining { get; set; }
         public List<string> RequestedUrls { get; } = new();
 
         public void ResetRequestLog() => RequestedUrls.Clear();
 
-        public void OverrideAsset(string path, byte[] bytes, string etag) => _assets[path] = (bytes, etag);
+        public void OverrideAsset(string path, byte[] bytes, string? etag) => _assets[path] = (bytes, etag);
 
         private void SeedDefaultAsset(string path, string content) =>
             _assets[path] = (Encoding.UTF8.GetBytes(content), $"\"{content}-v1\"");
@@ -505,6 +638,12 @@ public sealed class SnapshotSyncPipelineTests : IDisposable
 
             if (url.Contains("/api/heroStats", StringComparison.OrdinalIgnoreCase))
             {
+                if (HeroStatsTimeoutsRemaining > 0)
+                {
+                    HeroStatsTimeoutsRemaining--;
+                    throw new TaskCanceledException("Simulated HttpClient timeout.");
+                }
+
                 if (FailHeroStatsWith500)
                 {
                     return Task.FromResult(new HttpResponseMessage(HttpStatusCode.InternalServerError));
@@ -540,7 +679,8 @@ public sealed class SnapshotSyncPipelineTests : IDisposable
             var path = request.RequestUri.AbsolutePath;
             if (_assets.TryGetValue(path, out var asset))
             {
-                if (request.Headers.IfNoneMatch.Any(tag => string.Equals(tag.Tag, asset.ETag, StringComparison.Ordinal)))
+                if (asset.ETag is not null &&
+                    request.Headers.IfNoneMatch.Any(tag => string.Equals(tag.Tag, asset.ETag, StringComparison.Ordinal)))
                 {
                     return Task.FromResult(new HttpResponseMessage(HttpStatusCode.NotModified));
                 }
@@ -549,7 +689,11 @@ public sealed class SnapshotSyncPipelineTests : IDisposable
                 {
                     Content = new ByteArrayContent(asset.Bytes),
                 };
-                msg.Headers.ETag = new EntityTagHeaderValue(asset.ETag);
+                if (asset.ETag is not null)
+                {
+                    msg.Headers.ETag = new EntityTagHeaderValue(asset.ETag);
+                }
+
                 return Task.FromResult(msg);
             }
 

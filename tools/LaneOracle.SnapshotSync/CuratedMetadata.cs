@@ -18,13 +18,42 @@ public sealed record CuratedHeroEntry
 
     public string Slug { get; init; } = string.Empty;
 
-    public HeroPositions? Positions { get; init; }
+    public HeroPositions Positions { get; init; } = new();
 
     public IReadOnlyList<PlaystyleTrait> Traits { get; init; } = Array.Empty<PlaystyleTrait>();
 
     public bool NoMicro { get; init; }
 
     public string CoachingHook { get; init; } = string.Empty;
+}
+
+internal sealed record CuratedHeroCatalogInput
+{
+    public int? SchemaVersion { get; init; }
+
+    public IReadOnlyList<CuratedHeroEntryInput>? Heroes { get; init; }
+}
+
+internal sealed record CuratedHeroEntryInput
+{
+    public int? Id { get; init; }
+
+    public string? Slug { get; init; }
+
+    public CuratedPositionsInput? Positions { get; init; }
+
+    public IReadOnlyList<PlaystyleTrait>? Traits { get; init; }
+
+    public bool? NoMicro { get; init; }
+
+    public string? CoachingHook { get; init; }
+}
+
+internal sealed record CuratedPositionsInput
+{
+    public Position? Primary { get; init; }
+
+    public IReadOnlyList<Position>? Flex { get; init; }
 }
 
 public sealed class CuratedMetadataException(string message, Exception? innerException = null)
@@ -48,11 +77,11 @@ public static class CuratedMetadataLoader
             throw new CuratedMetadataException($"Curated hero metadata file not found: '{path}'.");
         }
 
-        CuratedHeroCatalog catalog;
+        CuratedHeroCatalogInput input;
         try
         {
             using var stream = File.OpenRead(path);
-            catalog = JsonSerializer.Deserialize<CuratedHeroCatalog>(stream, JsonOptions)
+            input = JsonSerializer.Deserialize<CuratedHeroCatalogInput>(stream, JsonOptions)
                 ?? throw new CuratedMetadataException("Curated hero metadata JSON was null.");
         }
         catch (CuratedMetadataException)
@@ -63,6 +92,60 @@ public static class CuratedMetadataLoader
         {
             throw new CuratedMetadataException($"Failed to parse curated hero metadata '{path}': {ex.Message}", ex);
         }
+
+        if (input.SchemaVersion is not int schemaVersion)
+        {
+            throw new CuratedMetadataException("Curated metadata is missing required 'schemaVersion'.");
+        }
+
+        if (input.Heroes is null || input.Heroes.Count == 0)
+        {
+            throw new CuratedMetadataException("Curated metadata must contain at least one hero.");
+        }
+
+        var heroes = new List<CuratedHeroEntry>(input.Heroes.Count);
+        foreach (var entry in input.Heroes)
+        {
+            if (entry.Id is not int heroId)
+            {
+                throw new CuratedMetadataException($"Curated hero '{entry.Slug ?? "<unknown>"}' is missing required 'id'.");
+            }
+
+            if (entry.Positions is null)
+            {
+                throw new CuratedMetadataException($"Curated hero {heroId} ({entry.Slug}) is missing required 'positions'.");
+            }
+
+            if (entry.Positions.Primary is not Position primary)
+            {
+                throw new CuratedMetadataException($"Curated hero {heroId} ({entry.Slug}) is missing required 'positions.primary'.");
+            }
+
+            if (entry.NoMicro is not bool noMicro)
+            {
+                throw new CuratedMetadataException($"Curated hero {heroId} ({entry.Slug}) is missing required 'noMicro'.");
+            }
+
+            heroes.Add(new CuratedHeroEntry
+            {
+                Id = heroId,
+                Slug = entry.Slug ?? string.Empty,
+                Positions = new HeroPositions
+                {
+                    Primary = primary,
+                    Flex = entry.Positions.Flex ?? Array.Empty<Position>(),
+                },
+                Traits = entry.Traits ?? Array.Empty<PlaystyleTrait>(),
+                NoMicro = noMicro,
+                CoachingHook = entry.CoachingHook ?? string.Empty,
+            });
+        }
+
+        var catalog = new CuratedHeroCatalog
+        {
+            SchemaVersion = schemaVersion,
+            Heroes = heroes,
+        };
 
         Validate(catalog);
         return catalog;

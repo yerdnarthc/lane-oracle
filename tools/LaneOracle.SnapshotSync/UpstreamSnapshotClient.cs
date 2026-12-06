@@ -1,4 +1,5 @@
 using System.Net;
+using System.Net.Http.Headers;
 using System.Text.Json;
 
 namespace LaneOracle.SnapshotSync;
@@ -150,6 +151,7 @@ public sealed class UpstreamSnapshotClient(HttpClient httpClient, SnapshotSyncOp
         for (var attempt = 1; attempt <= maxAttempts; attempt++)
         {
             using var request = requestFactory();
+            RetryConditionHeaderValue? retryAfter = null;
             try
             {
                 var response = await httpClient.SendAsync(request, cancellationToken).ConfigureAwait(false);
@@ -160,6 +162,11 @@ public sealed class UpstreamSnapshotClient(HttpClient httpClient, SnapshotSyncOp
 
                 var statusCode = (int)response.StatusCode;
                 var isTransient = response.StatusCode == HttpStatusCode.TooManyRequests || statusCode >= 500;
+                if (response.StatusCode == HttpStatusCode.TooManyRequests)
+                {
+                    retryAfter = response.Headers.RetryAfter;
+                }
+
                 response.Dispose();
 
                 lastException = new UpstreamFetchException(
@@ -180,14 +187,45 @@ public sealed class UpstreamSnapshotClient(HttpClient httpClient, SnapshotSyncOp
                 }
             }
 
-            if (options.RetryDelay > TimeSpan.Zero)
+            var delay = ComputeRetryDelay(attempt, options.RetryDelay, retryAfter, DateTimeOffset.UtcNow);
+            if (delay > TimeSpan.Zero)
             {
-                var backoff = TimeSpan.FromMilliseconds(options.RetryDelay.TotalMilliseconds * Math.Pow(2, attempt - 1));
-                await Task.Delay(backoff, cancellationToken).ConfigureAwait(false);
+                await Task.Delay(delay, cancellationToken).ConfigureAwait(false);
             }
         }
 
         throw lastException ?? new UpstreamFetchException("Upstream request failed after retries.");
+    }
+
+    public static TimeSpan ComputeRetryDelay(
+        int attempt,
+        TimeSpan baseDelay,
+        RetryConditionHeaderValue? retryAfter,
+        DateTimeOffset now)
+    {
+        if (baseDelay <= TimeSpan.Zero)
+        {
+            return TimeSpan.Zero;
+        }
+
+        var backoff = TimeSpan.FromMilliseconds(baseDelay.TotalMilliseconds * Math.Pow(2, attempt - 1));
+        TimeSpan? headerDelay = null;
+        if (retryAfter?.Delta is TimeSpan delta && delta > TimeSpan.Zero)
+        {
+            headerDelay = delta;
+        }
+        else if (retryAfter?.Date is DateTimeOffset retryDate)
+        {
+            var diff = retryDate - now;
+            if (diff > TimeSpan.Zero)
+            {
+                headerDelay = diff;
+            }
+        }
+
+        var selected = headerDelay is { } hd && hd > backoff ? hd : backoff;
+        var maxDelay = TimeSpan.FromSeconds(60);
+        return selected > maxDelay ? maxDelay : selected;
     }
 
     private async Task<T> GetJsonAsync<T>(string url, CancellationToken cancellationToken)

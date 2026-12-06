@@ -1,4 +1,5 @@
 using System.Security.Cryptography;
+using System.Text.Json;
 using LaneOracle.Core.Drafting;
 using LaneOracle.Core.Snapshots;
 
@@ -36,7 +37,7 @@ public sealed class SnapshotSyncPipeline(
         // 2. Poll patchnoteslist first.
         var latestPatch = await client.GetLatestPatchAsync(cancellationToken).ConfigureAwait(false);
         var manifestPath = Path.Combine(options.DataOutputDirectory, "manifest.json");
-        var existingManifest = TryLoadExistingManifest(manifestPath);
+        var existingManifest = TryLoadExistingManifest(manifestPath, warnings);
 
         // 3. Smart-skip unless patch changed, manifest is >= 24h old, files are missing, or forced.
         if (!options.Force && existingManifest is not null && CanSmartSkip(existingManifest, latestPatch.PatchNumber, now))
@@ -295,7 +296,7 @@ public sealed class SnapshotSyncPipeline(
             && File.Exists(Path.Combine(options.DataOutputDirectory, existing.MatchupsFile));
     }
 
-    private static SnapshotManifest? TryLoadExistingManifest(string manifestPath)
+    private SnapshotManifest? TryLoadExistingManifest(string manifestPath, List<string> warnings)
     {
         if (!File.Exists(manifestPath))
         {
@@ -307,8 +308,11 @@ public sealed class SnapshotSyncPipeline(
             using var stream = File.OpenRead(manifestPath);
             return MetaSnapshotJson.LoadManifest(stream);
         }
-        catch
+        catch (Exception ex) when (ex is IOException or JsonException or InvalidDataException)
         {
+            var warning = $"Existing manifest '{manifestPath}' could not be read ({ex.Message}); proceeding with full rebuild.";
+            warnings.Add(warning);
+            _log.WriteLine($"WARN: {warning}");
             return null;
         }
     }

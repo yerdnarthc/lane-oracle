@@ -64,9 +64,10 @@ public sealed class AssetMirror(UpstreamSnapshotClient client, SnapshotSyncOptio
                 $"Asset mirror target count ({targets.Count}) exceeds Cloudflare Pages limit ({MaxCloudflarePagesFileCount}).");
         }
 
+        Directory.CreateDirectory(assetsRootDirectory);
         var stagingDir = Path.Combine(
-            Path.GetTempPath(),
-            "laneoracle-assets-" + Guid.NewGuid().ToString("N"));
+            assetsRootDirectory,
+            ".staging-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(stagingDir);
 
         var entries = new Dictionary<string, AssetManifestEntry>(StringComparer.Ordinal);
@@ -76,88 +77,39 @@ public sealed class AssetMirror(UpstreamSnapshotClient client, SnapshotSyncOptio
 
         try
         {
-            foreach (var target in targets)
+            using var gate = new SemaphoreSlim(8);
+            var tasks = targets.Select(async target =>
             {
-                var normalizedRel = target.RelativePath.Replace('\\', '/');
-                var subPath = normalizedRel.StartsWith("assets/", StringComparison.OrdinalIgnoreCase)
-                    ? normalizedRel["assets/".Length..]
-                    : normalizedRel;
-                var destinationPath = Path.Combine(
-                    assetsRootDirectory,
-                    subPath.Replace('/', Path.DirectorySeparatorChar));
-
-                AssetManifestEntry? previous = null;
-                previousEntries?.TryGetValue(normalizedRel, out previous);
-
-                var fileExists = File.Exists(destinationPath);
-
-                using var response = await client.SendWithRetryAsync(() =>
+                await gate.WaitAsync(cancellationToken).ConfigureAwait(false);
+                try
                 {
-                    var req = new HttpRequestMessage(HttpMethod.Get, target.SourceUrl);
-                    if (fileExists && previous is not null)
-                    {
-                        if (!string.IsNullOrWhiteSpace(previous.ETag))
-                        {
-                            req.Headers.TryAddWithoutValidation("If-None-Match", previous.ETag);
-                        }
-
-                        if (!string.IsNullOrWhiteSpace(previous.LastModified))
-                        {
-                            req.Headers.TryAddWithoutValidation("If-Modified-Since", previous.LastModified);
-                        }
-                    }
-
-                    return req;
-                }, cancellationToken).ConfigureAwait(false);
-
-                if (response.StatusCode == HttpStatusCode.NotModified && fileExists && previous is not null)
+                    return await StageSingleAsync(
+                            target,
+                            assetsRootDirectory,
+                            stagingDir,
+                            previousEntries,
+                            cancellationToken)
+                        .ConfigureAwait(false);
+                }
+                finally
                 {
-                    entries[normalizedRel] = previous;
+                    gate.Release();
+                }
+            });
+
+            var results = await Task.WhenAll(tasks).ConfigureAwait(false);
+            foreach (var result in results)
+            {
+                entries[result.NormalizedRelativePath] = result.Entry;
+                if (result.StagedMove is { } move)
+                {
+                    stagedMoves.Add(move);
+                    downloaded++;
+                }
+                else
+                {
                     skipped++;
-                    continue;
                 }
-
-                var bytes = await response.Content.ReadAsByteArrayAsync(cancellationToken).ConfigureAwait(false);
-                if (bytes.LongLength > MaxCloudflarePagesFileBytes)
-                {
-                    throw new UpstreamFetchException(
-                        $"Asset '{target.SourceUrl}' ({bytes.LongLength} bytes) exceeds Cloudflare Pages 25 MiB per-file limit.");
-                }
-
-                var sha256 = Convert.ToHexStringLower(SHA256.HashData(bytes));
-                var etag = response.Headers.ETag?.ToString();
-                var lastModified = response.Content.Headers.LastModified?.ToString("R");
-
-                string? existingSha256 = previous?.Sha256;
-                if (fileExists && string.IsNullOrEmpty(existingSha256))
-                {
-                    var existingBytes = await File.ReadAllBytesAsync(destinationPath, cancellationToken).ConfigureAwait(false);
-                    existingSha256 = Convert.ToHexStringLower(SHA256.HashData(existingBytes));
-                }
-
-                var isUnchanged = fileExists &&
-                    !string.IsNullOrEmpty(existingSha256) &&
-                    string.Equals(existingSha256, sha256, StringComparison.OrdinalIgnoreCase);
-
-                var manifestEntry = new AssetManifestEntry
-                {
-                    Sha256 = sha256,
-                    ETag = etag ?? (isUnchanged ? previous?.ETag : null),
-                    LastModified = lastModified ?? (isUnchanged ? previous?.LastModified : null),
-                };
-
-                if (isUnchanged)
-                {
-                    entries[normalizedRel] = manifestEntry;
-                    skipped++;
-                    continue;
-                }
-
-                var stagedPath = Path.Combine(stagingDir, Guid.NewGuid().ToString("N") + ".bin");
-                await File.WriteAllBytesAsync(stagedPath, bytes, cancellationToken).ConfigureAwait(false);
-                stagedMoves.Add((stagedPath, destinationPath));
-                entries[normalizedRel] = manifestEntry;
-                downloaded++;
             }
 
             return new AssetMirrorPlan(entries, stagedMoves, stagingDir, downloaded, skipped);
@@ -178,6 +130,94 @@ public sealed class AssetMirror(UpstreamSnapshotClient client, SnapshotSyncOptio
 
             throw;
         }
+    }
+
+    private sealed record StagedAssetResult(
+        string NormalizedRelativePath,
+        AssetManifestEntry Entry,
+        (string StagedFilePath, string DestinationPath)? StagedMove);
+
+    private async Task<StagedAssetResult> StageSingleAsync(
+        AssetMirrorTarget target,
+        string assetsRootDirectory,
+        string stagingDir,
+        IReadOnlyDictionary<string, AssetManifestEntry>? previousEntries,
+        CancellationToken cancellationToken)
+    {
+        var normalizedRel = target.RelativePath.Replace('\\', '/');
+        var subPath = normalizedRel.StartsWith("assets/", StringComparison.OrdinalIgnoreCase)
+            ? normalizedRel["assets/".Length..]
+            : normalizedRel;
+        var destinationPath = Path.Combine(
+            assetsRootDirectory,
+            subPath.Replace('/', Path.DirectorySeparatorChar));
+
+        AssetManifestEntry? previous = null;
+        previousEntries?.TryGetValue(normalizedRel, out previous);
+
+        var fileExists = File.Exists(destinationPath);
+
+        using var response = await client.SendWithRetryAsync(() =>
+        {
+            var req = new HttpRequestMessage(HttpMethod.Get, target.SourceUrl);
+            if (fileExists && previous is not null)
+            {
+                if (!string.IsNullOrWhiteSpace(previous.ETag))
+                {
+                    req.Headers.TryAddWithoutValidation("If-None-Match", previous.ETag);
+                }
+
+                if (!string.IsNullOrWhiteSpace(previous.LastModified))
+                {
+                    req.Headers.TryAddWithoutValidation("If-Modified-Since", previous.LastModified);
+                }
+            }
+
+            return req;
+        }, cancellationToken).ConfigureAwait(false);
+
+        if (response.StatusCode == HttpStatusCode.NotModified && fileExists && previous is not null)
+        {
+            return new StagedAssetResult(normalizedRel, previous, null);
+        }
+
+        var bytes = await response.Content.ReadAsByteArrayAsync(cancellationToken).ConfigureAwait(false);
+        if (bytes.LongLength > MaxCloudflarePagesFileBytes)
+        {
+            throw new UpstreamFetchException(
+                $"Asset '{target.SourceUrl}' ({bytes.LongLength} bytes) exceeds Cloudflare Pages 25 MiB per-file limit.");
+        }
+
+        var sha256 = Convert.ToHexStringLower(SHA256.HashData(bytes));
+        var etag = response.Headers.ETag?.ToString();
+        var lastModified = response.Content.Headers.LastModified?.ToString("R");
+
+        string? existingSha256 = previous?.Sha256;
+        if (fileExists && string.IsNullOrEmpty(existingSha256))
+        {
+            var existingBytes = await File.ReadAllBytesAsync(destinationPath, cancellationToken).ConfigureAwait(false);
+            existingSha256 = Convert.ToHexStringLower(SHA256.HashData(existingBytes));
+        }
+
+        var isUnchanged = fileExists &&
+            !string.IsNullOrEmpty(existingSha256) &&
+            string.Equals(existingSha256, sha256, StringComparison.OrdinalIgnoreCase);
+
+        var manifestEntry = new AssetManifestEntry
+        {
+            Sha256 = sha256,
+            ETag = etag ?? (isUnchanged ? previous?.ETag : null),
+            LastModified = lastModified ?? (isUnchanged ? previous?.LastModified : null),
+        };
+
+        if (isUnchanged)
+        {
+            return new StagedAssetResult(normalizedRel, manifestEntry, null);
+        }
+
+        var stagedPath = Path.Combine(stagingDir, Guid.NewGuid().ToString("N") + ".bin");
+        await File.WriteAllBytesAsync(stagedPath, bytes, cancellationToken).ConfigureAwait(false);
+        return new StagedAssetResult(normalizedRel, manifestEntry, (stagedPath, destinationPath));
     }
 
     public string ResolveSteamCdnUrl(string relativePath)

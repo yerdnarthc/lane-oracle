@@ -72,6 +72,30 @@ public sealed class CuratedHeroCatalogTests
       ]
     }
     """)]
+    [InlineData("""
+    {
+      "schemaVersion": 1,
+      "heroes": [
+        { "id": 2, "slug": "axe", "traits": ["Initiator"], "noMicro": true, "coachingHook": "Hook." }
+      ]
+    }
+    """)]
+    [InlineData("""
+    {
+      "schemaVersion": 1,
+      "heroes": [
+        { "id": 2, "slug": "axe", "positions": { "flex": [] }, "traits": ["Initiator"], "noMicro": true, "coachingHook": "Hook." }
+      ]
+    }
+    """)]
+    [InlineData("""
+    {
+      "schemaVersion": 1,
+      "heroes": [
+        { "id": 2, "slug": "axe", "positions": { "primary": "Pos3", "flex": [] }, "traits": ["Initiator"], "coachingHook": "Hook." }
+      ]
+    }
+    """)]
     public void LoadAndValidate_RejectsMalformedCuratedMetadata(string rawJson)
     {
         var tempFile = Path.Combine(Path.GetTempPath(), $"curated-invalid-{Guid.NewGuid():N}.json");
