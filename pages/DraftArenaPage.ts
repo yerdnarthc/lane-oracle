@@ -56,8 +56,54 @@ export class DraftArenaPage {
     return this.page.getByTestId("banned-strip");
   }
 
+  get banTarget(): Locator {
+    return this.page.getByTestId("ban-target");
+  }
+
+  get resetBoard(): Locator {
+    return this.page.getByTestId("reset-board");
+  }
+
+  get captureTargetLabel(): Locator {
+    return this.page.getByTestId("capture-target-label");
+  }
+
+  get quickPickResults(): Locator {
+    return this.page.getByTestId("quick-pick-results");
+  }
+
+  quickPickOption(slug: string): Locator {
+    return this.page.getByTestId(`quick-pick-option-${slug}`);
+  }
+
+  bannedHero(slug: string): Locator {
+    return this.page.getByTestId(`banned-hero-${slug}`);
+  }
+
   get shortlist(): Locator {
     return this.page.getByTestId("meta-shortlist");
+  }
+
+  get shortlistSubtitle(): Locator {
+    return this.page.getByTestId("shortlist-subtitle");
+  }
+
+  async pickIntoAllySlot(slot: number, query: string): Promise<void> {
+    await this.allySlot(slot).click();
+    await this.quickPickInput.fill(query);
+    await this.quickPickInput.press("Enter");
+  }
+
+  async pickIntoEnemySlot(slot: number, query: string): Promise<void> {
+    await this.enemySlot(slot).click();
+    await this.quickPickInput.fill(query);
+    await this.quickPickInput.press("Enter");
+  }
+
+  async banHero(query: string): Promise<void> {
+    await this.banTarget.click();
+    await this.quickPickInput.fill(query);
+    await this.quickPickInput.press("Enter");
   }
 
   get recommendationCount(): Locator {

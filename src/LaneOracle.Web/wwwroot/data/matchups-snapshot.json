@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "patch": "7.42a",
+  "statsWindow": "7 days",
+  "sampleSize": 25696284,
+  "generatedAt": "2026-12-05T12:34:11.141Z",
+  "shrinkageK": 200,
+  "heroes": [
+    {
+      "heroId": 2,
+      "vs": [
+        { "otherHeroId": 67, "matches": 1800, "wins": 990, "rawDelta": 3.4, "smoothedDelta": 3.06 },
+        { "otherHeroId": 50, "matches": 1600, "wins": 912, "rawDelta": 4.2, "smoothedDelta": 3.73 },
+        { "otherHeroId": 95, "matches": 1400, "wins": 756, "rawDelta": 2.4, "smoothedDelta": 2.1 }
+      ],
+      "with": [
+        { "otherHeroId": 50, "matches": 1200, "wins": 660, "rawDelta": 2.6, "smoothedDelta": 2.23 },
+        { "otherHeroId": 68, "matches": 1000, "wins": 540, "rawDelta": 1.8, "smoothedDelta": 1.5 }
+      ]
+    },
+    {
+      "heroId": 5,
+      "vs": [
+        { "otherHeroId": 95, "matches": 1200, "wins": 636, "rawDelta": 1.9, "smoothedDelta": 1.63 }
+      ],
+      "with": [
+        { "otherHeroId": 18, "matches": 1600, "wins": 896, "rawDelta": 2.8, "smoothedDelta": 2.49 },
+        { "otherHeroId": 22, "matches": 1500, "wins": 825, "rawDelta": 2.2, "smoothedDelta": 1.94 }
+      ]
+    },
+    {
+      "heroId": 16,
+      "vs": [
+        { "otherHeroId": 42, "matches": 1400, "wins": 742, "rawDelta": 1.8, "smoothedDelta": 1.58 },
+        { "otherHeroId": 27, "matches": 1200, "wins": 648, "rawDelta": 2.4, "smoothedDelta": 2.06 }
+      ],
+      "with": [
+        { "otherHeroId": 31, "matches": 1100, "wins": 605, "rawDelta": 2.2, "smoothedDelta": 1.86 }
+      ]
+    },
+    {
+      "heroId": 18,
+      "vs": [
+        { "otherHeroId": 42, "matches": 1800, "wins": 972, "rawDelta": 2.8, "smoothedDelta": 2.52 },
+        { "otherHeroId": 67, "matches": 1600, "wins": 848, "rawDelta": 2.1, "smoothedDelta": 1.87 }
+      ],
+      "with": [
+        { "otherHeroId": 20, "matches": 1400, "wins": 784, "rawDelta": 2.9, "smoothedDelta": 2.54 },
+        { "otherHeroId": 5, "matches": 1600, "wins": 880, "rawDelta": 2.4, "smoothedDelta": 2.13 }
+      ]
+    },
+    {
+      "heroId": 20,
+      "vs": [
+        { "otherHeroId": 104, "matches": 1400, "wins": 770, "rawDelta": 3.1, "smoothedDelta": 2.71 }
+      ],
+      "with": [
+        { "otherHeroId": 18, "matches": 1400, "wins": 784, "rawDelta": 2.8, "smoothedDelta": 2.45 },
+        { "otherHeroId": 42, "matches": 1500, "wins": 840, "rawDelta": 2.4, "smoothedDelta": 2.12 }
+      ]
+    },
+    {
+      "heroId": 22,
+      "vs": [
+        {
+          "otherHeroId": 67,
+          "matches": 1500,
+          "wins": 705,
+          "rawDelta": -2.4,
+          "smoothedDelta": -2.12
+        }
+      ],
+      "with": [
+        { "otherHeroId": 67, "matches": 1800, "wins": 1008, "rawDelta": 3.2, "smoothedDelta": 2.88 }
+      ]
+    },
+    {
+      "heroId": 27,
+      "vs": [
+        { "otherHeroId": 60, "matches": 1200, "wins": 636, "rawDelta": 1.9, "smoothedDelta": 1.63 }
+      ],
+      "with": [
+        { "otherHeroId": 42, "matches": 1300, "wins": 728, "rawDelta": 2.1, "smoothedDelta": 1.82 }
+      ]
+    },
+    {
+      "heroId": 31,
+      "vs": [
+        { "otherHeroId": 42, "matches": 1300, "wins": 689, "rawDelta": 1.7, "smoothedDelta": 1.47 }
+      ],
+      "with": [
+        { "otherHeroId": 16, "matches": 1100, "wins": 605, "rawDelta": 2.2, "smoothedDelta": 1.86 }
+      ]
+    },
+    {
+      "heroId": 42,
+      "vs": [
+        {
+          "otherHeroId": 104,
+          "matches": 1600,
+          "wins": 896,
+          "rawDelta": 2.2,
+          "smoothedDelta": 1.96
+        },
+        {
+          "otherHeroId": 68,
+          "matches": 1400,
+          "wins": 672,
+          "rawDelta": -3.1,
+          "smoothedDelta": -2.71
+        }
+      ],
+      "with": [
+        { "otherHeroId": 20, "matches": 1500, "wins": 840, "rawDelta": 2.4, "smoothedDelta": 2.12 }
+      ]
+    },
+    {
+      "heroId": 50,
+      "vs": [
+        {
+          "otherHeroId": 104,
+          "matches": 1500,
+          "wins": 840,
+          "rawDelta": 3.3,
+          "smoothedDelta": 2.91
+        },
+        { "otherHeroId": 2, "matches": 1600, "wins": 688, "rawDelta": -4.2, "smoothedDelta": -3.73 }
+      ],
+      "with": [
+        { "otherHeroId": 2, "matches": 1200, "wins": 660, "rawDelta": 2.6, "smoothedDelta": 2.23 }
+      ]
+    },
+    {
+      "heroId": 60,
+      "vs": [
+        { "otherHeroId": 74, "matches": 1300, "wins": 715, "rawDelta": 2.8, "smoothedDelta": 2.43 },
+        { "otherHeroId": 22, "matches": 1400, "wins": 756, "rawDelta": 2.5, "smoothedDelta": 2.19 }
+      ],
+      "with": [
+        { "otherHeroId": 67, "matches": 1100, "wins": 605, "rawDelta": 2.0, "smoothedDelta": 1.69 }
+      ]
+    },
+    {
+      "heroId": 67,
+      "vs": [
+        { "otherHeroId": 22, "matches": 1500, "wins": 840, "rawDelta": 2.6, "smoothedDelta": 2.29 },
+        { "otherHeroId": 5, "matches": 1400, "wins": 784, "rawDelta": 2.4, "smoothedDelta": 2.1 }
+      ],
+      "with": [
+        { "otherHeroId": 22, "matches": 1800, "wins": 1008, "rawDelta": 3.2, "smoothedDelta": 2.88 }
+      ]
+    },
+    {
+      "heroId": 68,
+      "vs": [
+        { "otherHeroId": 42, "matches": 1600, "wins": 912, "rawDelta": 3.8, "smoothedDelta": 3.38 },
+        { "otherHeroId": 50, "matches": 1400, "wins": 770, "rawDelta": 2.9, "smoothedDelta": 2.54 },
+        { "otherHeroId": 95, "matches": 1300, "wins": 702, "rawDelta": 2.3, "smoothedDelta": 1.99 }
+      ],
+      "with": [
+        { "otherHeroId": 2, "matches": 1000, "wins": 540, "rawDelta": 1.8, "smoothedDelta": 1.5 }
+      ]
+    },
+    {
+      "heroId": 74,
+      "vs": [
+        { "otherHeroId": 42, "matches": 1400, "wins": 742, "rawDelta": 2.1, "smoothedDelta": 1.84 }
+      ],
+      "with": [
+        { "otherHeroId": 2, "matches": 1200, "wins": 648, "rawDelta": 2.0, "smoothedDelta": 1.71 }
+      ]
+    },
+    {
+      "heroId": 88,
+      "vs": [
+        { "otherHeroId": 22, "matches": 1600, "wins": 912, "rawDelta": 4.1, "smoothedDelta": 3.64 },
+        { "otherHeroId": 74, "matches": 1400, "wins": 770, "rawDelta": 3.2, "smoothedDelta": 2.8 }
+      ],
+      "with": [
+        { "otherHeroId": 67, "matches": 1200, "wins": 660, "rawDelta": 2.3, "smoothedDelta": 1.97 }
+      ]
+    },
+    {
+      "heroId": 95,
+      "vs": [
+        { "otherHeroId": 42, "matches": 1500, "wins": 825, "rawDelta": 2.4, "smoothedDelta": 2.12 }
+      ],
+      "with": [
+        { "otherHeroId": 50, "matches": 1100, "wins": 594, "rawDelta": 1.9, "smoothedDelta": 1.61 }
+      ]
+    },
+    {
+      "heroId": 104,
+      "vs": [
+        { "otherHeroId": 67, "matches": 1700, "wins": 952, "rawDelta": 3.6, "smoothedDelta": 3.22 },
+        { "otherHeroId": 74, "matches": 1300, "wins": 702, "rawDelta": 2.3, "smoothedDelta": 1.99 }
+      ],
+      "with": [
+        { "otherHeroId": 68, "matches": 1100, "wins": 605, "rawDelta": 2.1, "smoothedDelta": 1.78 }
+      ]
+    }
+  ]
+}

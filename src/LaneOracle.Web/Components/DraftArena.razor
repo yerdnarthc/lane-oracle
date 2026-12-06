@@ -19,9 +19,19 @@
         </div>
     </header>
 
-    <DraftMirrorHeader Board="Board" />
+    <DraftMirrorHeader Board="_board"
+                       Heroes="Snapshot.Heroes"
+                       AllySlots="_allySlots"
+                       EnemySlots="_enemySlots"
+                       ActiveTarget="_activeTarget"
+                       OnSelectTarget="SelectTarget"
+                       OnAssignHero="AssignHero"
+                       OnClearAllySlot="ClearAllySlot"
+                       OnClearEnemySlot="ClearEnemySlot"
+                       OnRemoveBan="RemoveBan"
+                       OnResetBoard="ResetBoard" />
 
-    <MetaShortlist Result="_result" />
+    <MetaShortlist Board="_board" Result="_result" />
 
     @if (!string.IsNullOrWhiteSpace(Snapshot.Source))
     {
@@ -35,12 +45,124 @@
     [Parameter, EditorRequired]
     public MetaSnapshot Snapshot { get; set; } = null!;
 
-    private readonly DraftBoard Board = new();
+    [Parameter]
+    public MatchupSnapshot? Matchups { get; set; }
+
+    private readonly int?[] _allySlots = new int?[4];
+    private readonly int?[] _enemySlots = new int?[5];
+    private readonly List<int> _bannedHeroIds = new();
+    private DraftCaptureTarget _activeTarget = DraftCaptureTarget.Enemy(0);
+    private DraftBoard _board = new();
     private EvaluationResult _result = new();
 
     protected override void OnParametersSet()
     {
-        _result = RecommendationEngine.Default.Evaluate(new EvaluationRequest(Snapshot) { Board = Board });
+        Reevaluate();
+    }
+
+    private void SelectTarget(DraftCaptureTarget target)
+    {
+        _activeTarget = target;
+    }
+
+    private void AssignHero(int heroId)
+    {
+        if (_board.UnavailableHeroIds.Contains(heroId))
+        {
+            return;
+        }
+
+        switch (_activeTarget.Kind)
+        {
+            case CaptureTargetKind.Ally when _activeTarget.SlotIndex >= 0 && _activeTarget.SlotIndex < _allySlots.Length:
+                _allySlots[_activeTarget.SlotIndex] = heroId;
+                _activeTarget = FindNextTarget(preferEnemy: false);
+                break;
+
+            case CaptureTargetKind.Enemy when _activeTarget.SlotIndex >= 0 && _activeTarget.SlotIndex < _enemySlots.Length:
+                _enemySlots[_activeTarget.SlotIndex] = heroId;
+                _activeTarget = FindNextTarget(preferEnemy: true);
+                break;
+
+            case CaptureTargetKind.Ban:
+                _bannedHeroIds.Add(heroId);
+                break;
+        }
+
+        Reevaluate();
+    }
+
+    private void ClearAllySlot(int slotIndex) =>
+        ClearSlot(_allySlots, CaptureTargetKind.Ally, slotIndex);
+
+    private void ClearEnemySlot(int slotIndex) =>
+        ClearSlot(_enemySlots, CaptureTargetKind.Enemy, slotIndex);
+
+    private void ClearSlot(int?[] slots, CaptureTargetKind kind, int slotIndex)
+    {
+        if (slotIndex < 0 || slotIndex >= slots.Length)
+        {
+            return;
+        }
+
+        slots[slotIndex] = null;
+        _activeTarget = new DraftCaptureTarget(kind, slotIndex);
+        Reevaluate();
+    }
+
+    private void RemoveBan(int heroId)
+    {
+        if (_bannedHeroIds.Remove(heroId))
+        {
+            Reevaluate();
+        }
+    }
+
+    private void ResetBoard()
+    {
+        Array.Clear(_allySlots);
+        Array.Clear(_enemySlots);
+        _bannedHeroIds.Clear();
+        _activeTarget = DraftCaptureTarget.Enemy(0);
+        Reevaluate();
+    }
+
+    private DraftCaptureTarget FindNextTarget(bool preferEnemy) =>
+        preferEnemy
+            ? FindEmptySlot(_enemySlots, CaptureTargetKind.Enemy)
+                ?? FindEmptySlot(_allySlots, CaptureTargetKind.Ally)
+                ?? DraftCaptureTarget.Ban
+            : FindEmptySlot(_allySlots, CaptureTargetKind.Ally)
+                ?? FindEmptySlot(_enemySlots, CaptureTargetKind.Enemy)
+                ?? DraftCaptureTarget.Ban;
+
+    private static DraftCaptureTarget? FindEmptySlot(int?[] slots, CaptureTargetKind kind)
+    {
+        for (var i = 0; i < slots.Length; i++)
+        {
+            if (slots[i] is null)
+            {
+                return new DraftCaptureTarget(kind, i);
+            }
+        }
+
+        return null;
+    }
+
+    private void Reevaluate()
+    {
+        _board = new DraftBoard
+        {
+            AlliedPicks = _allySlots.Where(id => id.HasValue).Select(id => id!.Value).ToArray(),
+            EnemyPicks = _enemySlots.Where(id => id.HasValue).Select(id => id!.Value).ToArray(),
+            BannedHeroes = _bannedHeroIds.ToArray(),
+        };
+
+        _result = RecommendationEngine.Default.Evaluate(new EvaluationRequest(Snapshot)
+        {
+            Matchups = Matchups,
+            Board = _board,
+        });
     }
 
     private static string FormatSampleSize(long sampleSize) =>

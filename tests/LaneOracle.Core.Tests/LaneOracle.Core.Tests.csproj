@@ -32,6 +32,11 @@
       CopyToOutputDirectory="PreserveNewest"
     />
     <Content
+      Include="..\..\src\LaneOracle.Web\wwwroot\data\matchups-snapshot.json"
+      Link="TestData\matchups-snapshot.json"
+      CopyToOutputDirectory="PreserveNewest"
+    />
+    <Content
       Include="..\..\tools\LaneOracle.SnapshotSync\Data\curated-heroes.json"
       Link="TestData\curated-heroes.json"
       CopyToOutputDirectory="PreserveNewest"

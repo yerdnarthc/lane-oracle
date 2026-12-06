@@ -12,6 +12,13 @@ public sealed class SeedSnapshotTests
         return MetaSnapshotJson.Load(stream);
     }
 
+    private static MatchupSnapshot LoadSeedMatchups()
+    {
+        var path = Path.Combine(AppContext.BaseDirectory, "TestData", "matchups-snapshot.json");
+        using var stream = File.OpenRead(path);
+        return MetaSnapshotJson.LoadMatchups(stream);
+    }
+
     [Fact]
     public void CheckedInSeedSnapshot_DeserializesWithUniqueHeroesAndRequiredContext()
     {
@@ -58,5 +65,25 @@ public sealed class SeedSnapshotTests
 
         Assert.All(result.Recommendations, recommendation =>
             Assert.StartsWith("Patch meta fit", recommendation.CoachingNote, StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void CheckedInSeedMatchups_DeserializeAndReferenceSeedHeroes()
+    {
+        var snapshot = LoadSeed();
+        var matchups = LoadSeedMatchups();
+        var validIds = snapshot.Heroes.Select(hero => hero.Id).ToHashSet();
+
+        Assert.Equal(1, matchups.SchemaVersion);
+        Assert.Equal(snapshot.Patch, matchups.Patch);
+        Assert.Equal(RecommendationEngine.DefaultShrinkageK, matchups.ShrinkageK);
+        Assert.NotEmpty(matchups.Heroes);
+
+        foreach (var entry in matchups.Heroes)
+        {
+            Assert.Contains(entry.HeroId, validIds);
+            Assert.All(entry.Vs, edge => Assert.Contains(edge.OtherHeroId, validIds));
+            Assert.All(entry.With, edge => Assert.Contains(edge.OtherHeroId, validIds));
+        }
     }
 }

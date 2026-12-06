@@ -3,16 +3,23 @@
 <section aria-labelledby="arena-heading" class="rounded-xl border border-gb-border bg-gb-surface/90 p-3 shadow-lg shadow-black/20">
     <h2 id="arena-heading" class="sr-only">Draft-Mirror Arena</h2>
 
-    <div class="grid gap-3 lg:grid-cols-[1fr_minmax(200px,260px)_1fr] lg:items-center">
+    <div class="grid gap-3 lg:grid-cols-[1fr_minmax(220px,280px)_1fr] lg:items-start">
         <div data-testid="allied-team">
             <div class="mb-1.5 flex items-baseline justify-between gap-2">
                 <h3 class="text-[11px] font-bold uppercase tracking-wider text-gb-ally">Allied picks</h3>
                 <span class="text-[10px] text-gb-muted">@Board.AlliedPicks.Count/4 + YOU</span>
             </div>
             <ol class="grid grid-cols-5 gap-1.5" aria-label="Allied pick slots">
-                @for (var slot = 1; slot <= 4; slot++)
+                @for (var slot = 0; slot < 4; slot++)
                 {
-                    <DraftPickSlot TestIdPrefix="ally-slot" TeamLabel="Allied" Index="slot" />
+                    var slotIndex = slot;
+                    <DraftPickSlot TestIdPrefix="ally-slot"
+                                   TeamKind="CaptureTargetKind.Ally"
+                                   Index="@(slotIndex + 1)"
+                                   AssignedHero="ResolveHero(AllySlots[slotIndex])"
+                                   IsActiveTarget="@(ActiveTarget == DraftCaptureTarget.Ally(slotIndex))"
+                                   OnSelect="() => SelectAndFocusAsync(DraftCaptureTarget.Ally(slotIndex))"
+                                   OnClear="() => OnClearAllySlot.InvokeAsync(slotIndex)" />
                 }
                 <li class="flex h-14 flex-col items-center justify-center rounded border-2 border-gb-gold/70 bg-gb-gold/10 text-center"
                     data-testid="you-slot"
@@ -24,23 +31,108 @@
         </div>
 
         <div class="space-y-2">
-            <div>
+            <div class="flex items-center justify-between gap-2 text-[10px]">
+                <span class="font-semibold uppercase tracking-wider text-gb-muted">
+                    Target: <strong class="text-gb-gold" data-testid="capture-target-label">@ActiveTarget.DisplayLabel</strong>
+                </span>
+                <button type="button"
+                        class="rounded border border-gb-border px-1.5 py-0.5 text-[10px] font-semibold text-gb-fg2 transition-colors hover:border-gb-red hover:text-gb-red disabled:cursor-not-allowed disabled:opacity-40"
+                        disabled="@Board.IsEmpty"
+                        data-testid="reset-board"
+                        aria-label="Reset Draft Board"
+                        @onclick="HandleReset">
+                    Reset board
+                </button>
+            </div>
+
+            <form class="relative" @onsubmit="SubmitTopMatch" @onsubmit:preventDefault>
                 <label class="sr-only" for="quick-pick">Quick pick hero search</label>
                 <input id="quick-pick"
+                       @ref="_quickPickInput"
                        type="search"
-                       disabled
-                       placeholder="Quick pick arrives with live draft entry"
-                       class="w-full rounded border border-gb-border-strong bg-gb-canvas px-2.5 py-1.5 text-xs text-gb-fg placeholder:text-gb-dim disabled:cursor-not-allowed"
-                       data-testid="quick-pick-input" />
-            </div>
+                       autocomplete="off"
+                       placeholder="@($"Add to {ActiveTarget.DisplayLabel} (Enter)…")"
+                       class="w-full rounded border border-gb-border-strong bg-gb-canvas px-2.5 py-1.5 text-xs text-gb-fg placeholder:text-gb-dim focus:border-gb-gold focus:outline-none"
+                       data-testid="quick-pick-input"
+                       @bind="_searchQuery"
+                       @bind:event="oninput"
+                       @onkeydown="HandleKeyDown" />
+
+                @if (!string.IsNullOrWhiteSpace(_searchQuery))
+                {
+                    var matches = GetMatches();
+                    <div role="listbox"
+                         aria-label="Quick pick hero matches"
+                         class="absolute left-0 right-0 top-full z-20 mt-1 max-h-52 overflow-y-auto rounded-lg border border-gb-border-strong bg-gb-elevated p-1 shadow-xl shadow-black/50"
+                         data-testid="quick-pick-results">
+                        @if (matches.Count == 0)
+                        {
+                            <p class="px-2 py-1.5 text-[11px] text-gb-muted">No matching available heroes</p>
+                        }
+                        else
+                        {
+                            @for (var i = 0; i < matches.Count; i++)
+                            {
+                                var hero = matches[i];
+                                var isTopMatch = i == 0;
+                                <button type="button"
+                                        role="option"
+                                        aria-selected="@isTopMatch"
+                                        class="flex w-full items-center gap-2 rounded px-2 py-1 text-left text-xs transition-colors @(isTopMatch ? "bg-gb-hover text-gb-fg" : "text-gb-fg2 hover:bg-gb-hover/70")"
+                                        data-testid="@($"quick-pick-option-{hero.Slug}")"
+                                        @onclick="() => AssignHeroAsync(hero.Id)">
+                                    <img src="@hero.Portrait"
+                                         alt=""
+                                         width="32"
+                                         height="18"
+                                         class="h-4 w-7 shrink-0 rounded-sm object-cover" />
+                                    <span class="min-w-0 flex-1 truncate font-semibold">@hero.Name</span>
+                                    <span class="text-[10px] text-gb-muted">@hero.Positions.Primary.ToShortName()</span>
+                                </button>
+                            }
+                        }
+                    </div>
+                }
+            </form>
+
             <div role="group" aria-label="Banned heroes" data-testid="banned-strip">
                 <div class="mb-1 flex items-center justify-between text-[10px] font-semibold uppercase tracking-wider">
-                    <span class="text-gb-muted">Banned heroes</span>
-                    <span class="text-gb-dim">@Board.BannedHeroes.Count</span>
+                    <span class="text-gb-muted">Banned heroes (@Board.BannedHeroes.Count)</span>
+                    <button type="button"
+                            class="rounded border px-1.5 py-0.5 text-[10px] font-bold transition-colors @(ActiveTarget.Kind == CaptureTargetKind.Ban ? "border-gb-gold bg-gb-gold/20 text-gb-gold" : "border-gb-border bg-gb-canvas/60 text-gb-fg2 hover:border-gb-border-strong")"
+                            data-testid="ban-target"
+                            aria-pressed="@(ActiveTarget.Kind == CaptureTargetKind.Ban)"
+                            @onclick="() => SelectAndFocusAsync(DraftCaptureTarget.Ban)">
+                        + Ban
+                    </button>
                 </div>
-                <p class="rounded border border-dashed border-gb-border bg-gb-canvas/40 px-2 py-1.5 text-center text-[10px] text-gb-dim">
-                    @BanSummary
-                </p>
+
+                @if (Board.BannedHeroes.Count == 0)
+                {
+                    <p class="rounded border border-dashed border-gb-border bg-gb-canvas/40 px-2 py-1.5 text-center text-[10px] text-gb-dim">
+                        No bans on the board
+                    </p>
+                }
+                else
+                {
+                    <div class="flex flex-wrap gap-1 rounded border border-gb-border bg-gb-canvas/50 p-1.5">
+                        @foreach (var bannedId in Board.BannedHeroes)
+                        {
+                            var hero = ResolveHero(bannedId);
+                            if (hero is not null)
+                            {
+                                <button type="button"
+                                        class="inline-flex items-center gap-1 rounded border border-gb-border-strong bg-gb-surface px-1.5 py-0.5 text-[10px] font-semibold text-gb-fg2 transition-colors hover:border-gb-red hover:text-gb-red"
+                                        data-testid="@($"banned-hero-{hero.Slug}")"
+                                        aria-label="@($"Remove {hero.Name} from Banned Heroes")"
+                                        @onclick="() => OnRemoveBan.InvokeAsync(hero.Id)">
+                                    <span>@hero.Name</span>
+                                    <span aria-hidden="true">×</span>
+                                </button>
+                            }
+                        }
+                    </div>
+                }
             </div>
         </div>
 
@@ -50,9 +142,16 @@
                 <span class="text-[10px] text-gb-muted">@Board.EnemyPicks.Count/5</span>
             </div>
             <ol class="grid grid-cols-5 gap-1.5" aria-label="Enemy pick slots">
-                @for (var slot = 1; slot <= 5; slot++)
+                @for (var slot = 0; slot < 5; slot++)
                 {
-                    <DraftPickSlot TestIdPrefix="enemy-slot" TeamLabel="Enemy" Index="slot" />
+                    var slotIndex = slot;
+                    <DraftPickSlot TestIdPrefix="enemy-slot"
+                                   TeamKind="CaptureTargetKind.Enemy"
+                                   Index="@(slotIndex + 1)"
+                                   AssignedHero="ResolveHero(EnemySlots[slotIndex])"
+                                   IsActiveTarget="@(ActiveTarget == DraftCaptureTarget.Enemy(slotIndex))"
+                                   OnSelect="() => SelectAndFocusAsync(DraftCaptureTarget.Enemy(slotIndex))"
+                                   OnClear="() => OnClearEnemySlot.InvokeAsync(slotIndex)" />
                 }
             </ol>
         </div>
@@ -63,10 +162,136 @@
     [Parameter, EditorRequired]
     public DraftBoard Board { get; set; } = null!;
 
-    private string BanSummary => Board.BannedHeroes.Count switch
+    [Parameter, EditorRequired]
+    public IReadOnlyList<HeroSnapshot> Heroes { get; set; } = Array.Empty<HeroSnapshot>();
+
+    [Parameter, EditorRequired]
+    public int?[] AllySlots { get; set; } = Array.Empty<int?>();
+
+    [Parameter, EditorRequired]
+    public int?[] EnemySlots { get; set; } = Array.Empty<int?>();
+
+    [Parameter]
+    public DraftCaptureTarget ActiveTarget { get; set; } = DraftCaptureTarget.Enemy(0);
+
+    [Parameter]
+    public EventCallback<DraftCaptureTarget> OnSelectTarget { get; set; }
+
+    [Parameter]
+    public EventCallback<int> OnAssignHero { get; set; }
+
+    [Parameter]
+    public EventCallback<int> OnClearAllySlot { get; set; }
+
+    [Parameter]
+    public EventCallback<int> OnClearEnemySlot { get; set; }
+
+    [Parameter]
+    public EventCallback<int> OnRemoveBan { get; set; }
+
+    [Parameter]
+    public EventCallback OnResetBoard { get; set; }
+
+    private ElementReference _quickPickInput;
+    private string _searchQuery = string.Empty;
+    private IReadOnlyList<HeroSnapshot>? _lastHeroes;
+    private Dictionary<int, HeroSnapshot> _heroesById = new();
+
+    protected override void OnParametersSet()
     {
-        0 => "No bans on the board",
-        1 => "1 banned hero",
-        var count => $"{count} banned heroes",
-    };
+        if (!ReferenceEquals(_lastHeroes, Heroes))
+        {
+            _lastHeroes = Heroes;
+            _heroesById = Heroes.ToDictionary(hero => hero.Id);
+        }
+    }
+
+    private HeroSnapshot? ResolveHero(int? heroId) =>
+        heroId is { } id && _heroesById.TryGetValue(id, out var hero) ? hero : null;
+
+    private async Task SelectAndFocusAsync(DraftCaptureTarget target)
+    {
+        await OnSelectTarget.InvokeAsync(target);
+        await _quickPickInput.FocusAsync();
+    }
+
+    private async Task AssignHeroAsync(int heroId)
+    {
+        _searchQuery = string.Empty;
+        await OnAssignHero.InvokeAsync(heroId);
+    }
+
+    private async Task SubmitTopMatch()
+    {
+        var matches = GetMatches();
+        if (matches.Count == 0)
+        {
+            return;
+        }
+
+        await AssignHeroAsync(matches[0].Id);
+    }
+
+    private void HandleKeyDown(KeyboardEventArgs args)
+    {
+        if (args.Key == "Escape")
+        {
+            _searchQuery = string.Empty;
+        }
+    }
+
+    private async Task HandleReset()
+    {
+        _searchQuery = string.Empty;
+        await OnResetBoard.InvokeAsync();
+    }
+
+    private IReadOnlyList<HeroSnapshot> GetMatches()
+    {
+        var query = _searchQuery.Trim();
+        if (query.Length == 0)
+        {
+            return Array.Empty<HeroSnapshot>();
+        }
+
+        var unavailable = Board.UnavailableHeroIds.ToHashSet();
+
+        return Heroes
+            .Where(hero => !unavailable.Contains(hero.Id))
+            .Select(hero => (Hero: hero, Tier: ClassifyMatch(hero, query)))
+            .Where(item => item.Tier < QuickPickMatchTier.NoMatch)
+            .OrderBy(item => item.Tier)
+            .ThenBy(item => item.Hero.Name, StringComparer.Ordinal)
+            .Take(6)
+            .Select(item => item.Hero)
+            .ToArray();
+    }
+
+    private static QuickPickMatchTier ClassifyMatch(HeroSnapshot hero, string query)
+    {
+        if (hero.Name.StartsWith(query, StringComparison.OrdinalIgnoreCase))
+        {
+            return QuickPickMatchTier.NamePrefix;
+        }
+
+        if (hero.Name.Contains(query, StringComparison.OrdinalIgnoreCase))
+        {
+            return QuickPickMatchTier.NameContains;
+        }
+
+        if (hero.Slug.Contains(query, StringComparison.OrdinalIgnoreCase))
+        {
+            return QuickPickMatchTier.SlugContains;
+        }
+
+        return QuickPickMatchTier.NoMatch;
+    }
+
+    private enum QuickPickMatchTier
+    {
+        NamePrefix,
+        NameContains,
+        SlugContains,
+        NoMatch,
+    }
 }
