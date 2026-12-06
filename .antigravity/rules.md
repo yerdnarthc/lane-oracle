@@ -1,4 +1,3 @@
-
 ## Testing rules
 
 - Framework: Playwright with TypeScript

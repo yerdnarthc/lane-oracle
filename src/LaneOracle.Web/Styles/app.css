@@ -61,7 +61,14 @@
       radial-gradient(40rem 24rem at 100% 0%, rgb(131 165 152 / 0.05), transparent 70%);
     background-repeat: no-repeat;
     color: var(--color-text-primary);
-    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family:
+      ui-sans-serif,
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Roboto,
+      sans-serif;
     -webkit-font-smoothing: antialiased;
   }
 

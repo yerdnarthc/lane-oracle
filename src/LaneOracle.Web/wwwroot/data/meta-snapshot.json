@@ -13,16 +13,9 @@
       "primaryAttribute": "Strength",
       "positions": {
         "primary": "Pos1",
-        "flex": [
-          "Pos3"
-        ]
+        "flex": ["Pos3"]
       },
-      "traits": [
-        "Initiator",
-        "Frontline",
-        "HardCC",
-        "Pusher"
-      ],
+      "traits": ["Initiator", "Frontline", "HardCC", "Pusher"],
       "complexity": 1,
       "noMicro": true,
       "portrait": "assets/heroes/skeleton_king.png",
@@ -46,10 +39,7 @@
         "primary": "Pos1",
         "flex": []
       },
-      "traits": [
-        "Escape",
-        "Frontline"
-      ],
+      "traits": ["Escape", "Frontline"],
       "complexity": 2,
       "noMicro": true,
       "portrait": "assets/heroes/spectre.png",
@@ -71,15 +61,9 @@
       "primaryAttribute": "Agility",
       "positions": {
         "primary": "Pos1",
-        "flex": [
-          "Pos2"
-        ]
+        "flex": ["Pos2"]
       },
-      "traits": [
-        "Pusher",
-        "Frontline",
-        "Burst"
-      ],
+      "traits": ["Pusher", "Frontline", "Burst"],
       "complexity": 2,
       "noMicro": true,
       "portrait": "assets/heroes/troll_warlord.png",
@@ -101,16 +85,9 @@
       "primaryAttribute": "Strength",
       "positions": {
         "primary": "Pos1",
-        "flex": [
-          "Pos3"
-        ]
+        "flex": ["Pos3"]
       },
-      "traits": [
-        "Initiator",
-        "HardCC",
-        "Burst",
-        "Waveclear"
-      ],
+      "traits": ["Initiator", "HardCC", "Burst", "Waveclear"],
       "complexity": 1,
       "noMicro": true,
       "portrait": "assets/heroes/sven.png",
@@ -132,14 +109,9 @@
       "primaryAttribute": "Intelligence",
       "positions": {
         "primary": "Pos2",
-        "flex": [
-          "Pos4"
-        ]
+        "flex": ["Pos4"]
       },
-      "traits": [
-        "Burst",
-        "Waveclear"
-      ],
+      "traits": ["Burst", "Waveclear"],
       "complexity": 1,
       "noMicro": true,
       "portrait": "assets/heroes/zuus.png",
@@ -161,16 +133,9 @@
       "primaryAttribute": "Intelligence",
       "positions": {
         "primary": "Pos2",
-        "flex": [
-          "Pos4"
-        ]
+        "flex": ["Pos4"]
       },
-      "traits": [
-        "Burst",
-        "Waveclear",
-        "Escape",
-        "Pusher"
-      ],
+      "traits": ["Burst", "Waveclear", "Escape", "Pusher"],
       "complexity": 3,
       "noMicro": false,
       "portrait": "assets/heroes/invoker.png",
@@ -192,15 +157,9 @@
       "primaryAttribute": "Strength",
       "positions": {
         "primary": "Pos3",
-        "flex": [
-          "Pos1"
-        ]
+        "flex": ["Pos1"]
       },
-      "traits": [
-        "Initiator",
-        "HardCC",
-        "Frontline"
-      ],
+      "traits": ["Initiator", "HardCC", "Frontline"],
       "complexity": 1,
       "noMicro": true,
       "portrait": "assets/heroes/legion_commander.png",
@@ -222,16 +181,9 @@
       "primaryAttribute": "Strength",
       "positions": {
         "primary": "Pos3",
-        "flex": [
-          "Pos4"
-        ]
+        "flex": ["Pos4"]
       },
-      "traits": [
-        "Initiator",
-        "Frontline",
-        "HardCC",
-        "Waveclear"
-      ],
+      "traits": ["Initiator", "Frontline", "HardCC", "Waveclear"],
       "complexity": 1,
       "noMicro": true,
       "portrait": "assets/heroes/axe.png",
@@ -253,14 +205,9 @@
       "primaryAttribute": "Strength",
       "positions": {
         "primary": "Pos3",
-        "flex": [
-          "Pos4"
-        ]
+        "flex": ["Pos4"]
       },
-      "traits": [
-        "Initiator",
-        "Frontline"
-      ],
+      "traits": ["Initiator", "Frontline"],
       "complexity": 1,
       "noMicro": true,
       "portrait": "assets/heroes/night_stalker.png",
@@ -282,15 +229,9 @@
       "primaryAttribute": "Agility",
       "positions": {
         "primary": "Pos4",
-        "flex": [
-          "Pos5"
-        ]
+        "flex": ["Pos5"]
       },
-      "traits": [
-        "Initiator",
-        "HardCC",
-        "Save"
-      ],
+      "traits": ["Initiator", "HardCC", "Save"],
       "complexity": 1,
       "noMicro": true,
       "portrait": "assets/heroes/vengefulspirit.png",
@@ -312,16 +253,9 @@
       "primaryAttribute": "Universal",
       "positions": {
         "primary": "Pos4",
-        "flex": [
-          "Pos3"
-        ]
+        "flex": ["Pos3"]
       },
-      "traits": [
-        "Initiator",
-        "HardCC",
-        "Waveclear",
-        "Escape"
-      ],
+      "traits": ["Initiator", "HardCC", "Waveclear", "Escape"],
       "complexity": 2,
       "noMicro": true,
       "portrait": "assets/heroes/sand_king.png",
@@ -343,15 +277,9 @@
       "primaryAttribute": "Universal",
       "positions": {
         "primary": "Pos4",
-        "flex": [
-          "Pos5"
-        ]
+        "flex": ["Pos5"]
       },
-      "traits": [
-        "Initiator",
-        "Burst",
-        "HardCC"
-      ],
+      "traits": ["Initiator", "Burst", "HardCC"],
       "complexity": 2,
       "noMicro": true,
       "portrait": "assets/heroes/nyx_assassin.png",
@@ -373,14 +301,9 @@
       "primaryAttribute": "Intelligence",
       "positions": {
         "primary": "Pos5",
-        "flex": [
-          "Pos4"
-        ]
+        "flex": ["Pos4"]
       },
-      "traits": [
-        "HardCC",
-        "Waveclear"
-      ],
+      "traits": ["HardCC", "Waveclear"],
       "complexity": 1,
       "noMicro": true,
       "portrait": "assets/heroes/crystal_maiden.png",
@@ -402,14 +325,9 @@
       "primaryAttribute": "Universal",
       "positions": {
         "primary": "Pos5",
-        "flex": [
-          "Pos4"
-        ]
+        "flex": ["Pos4"]
       },
-      "traits": [
-        "Save",
-        "Waveclear"
-      ],
+      "traits": ["Save", "Waveclear"],
       "complexity": 1,
       "noMicro": true,
       "portrait": "assets/heroes/dazzle.png",
@@ -431,15 +349,9 @@
       "primaryAttribute": "Intelligence",
       "positions": {
         "primary": "Pos5",
-        "flex": [
-          "Pos4"
-        ]
+        "flex": ["Pos4"]
       },
-      "traits": [
-        "HardCC",
-        "Pusher",
-        "Initiator"
-      ],
+      "traits": ["HardCC", "Pusher", "Initiator"],
       "complexity": 1,
       "noMicro": true,
       "portrait": "assets/heroes/shadow_shaman.png",
@@ -461,14 +373,9 @@
       "primaryAttribute": "Intelligence",
       "positions": {
         "primary": "Pos5",
-        "flex": [
-          "Pos4"
-        ]
+        "flex": ["Pos4"]
       },
-      "traits": [
-        "Save",
-        "Waveclear"
-      ],
+      "traits": ["Save", "Waveclear"],
       "complexity": 1,
       "noMicro": true,
       "portrait": "assets/heroes/lich.png",
@@ -490,14 +397,9 @@
       "primaryAttribute": "Intelligence",
       "positions": {
         "primary": "Pos5",
-        "flex": [
-          "Pos4"
-        ]
+        "flex": ["Pos4"]
       },
-      "traits": [
-        "Waveclear",
-        "Burst"
-      ],
+      "traits": ["Waveclear", "Burst"],
       "complexity": 2,
       "noMicro": true,
       "portrait": "assets/heroes/ancient_apparition.png",

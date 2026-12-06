@@ -1,0 +1,27 @@
+# Dependencies & lockfiles
+node_modules/
+package-lock.json
+skills-lock.json
+
+# Build, publish & test outputs
+dist/
+build/
+bin/
+obj/
+artifacts/
+playwright-report/
+test-results/
+TestResults/
+
+# Generated CSS
+src/LaneOracle.Web/wwwroot/css/app.css
+
+# Vendored agent skills, local scratch & index dirs
+.agents/
+.ai/
+.scratch/
+.codegraph/
+
+# .NET source files (use `dotnet format` instead of Prettier)
+**/*.cs
+**/*.razor

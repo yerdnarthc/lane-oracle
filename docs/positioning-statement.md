@@ -14,7 +14,7 @@
 
 - **Unlike** raw stat dashboards (Dotabuff, Stratz) and paid or heavy desktop overlays (Dota Plus, Overwolf)
 - **LaneOracle**
-- **provides** zero-install, distraction-free Gruvbox clarity that lets players steer recommendations by playstyle and hero criteria while teaching them *why* a pick wins the draft.
+- **provides** zero-install, distraction-free Gruvbox clarity that lets players steer recommendations by playstyle and hero criteria while teaching them _why_ a pick wins the draft.
 
 ## Strategic Guardrails
 
