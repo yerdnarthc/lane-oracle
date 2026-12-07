@@ -65,6 +65,23 @@
             <span class="text-[10px] text-gb-dim">
                 @Recommendation.MatchCountLabel matches
             </span>
+            <div class="mt-1 flex items-center gap-1.5">
+                <button type="button"
+                        aria-pressed="@(IsComfort ? "true" : "false")"
+                        aria-label="@(IsComfort ? $"Remove {Recommendation.Hero.Name} from Comfort Pool" : $"Add {Recommendation.Hero.Name} to Comfort Pool")"
+                        class="rounded border px-2 py-0.5 text-xs font-bold transition-colors @(IsComfort ? "border-gb-gold bg-gb-gold/20 text-gb-gold" : "border-gb-border bg-gb-surface text-gb-muted hover:border-gb-gold hover:text-gb-gold")"
+                        data-testid="@($"comfort-toggle-{Recommendation.Hero.Slug}")"
+                        @onclick="() => OnToggleComfort.InvokeAsync(Recommendation.Hero.Id)">
+                    @(IsComfort ? "★" : "☆")
+                </button>
+                <button type="button"
+                        aria-label="@($"Exclude {Recommendation.Hero.Name}")"
+                        class="rounded border border-gb-border bg-gb-surface px-2 py-0.5 text-[11px] font-medium text-gb-muted transition-colors hover:border-gb-red hover:text-gb-red"
+                        data-testid="@($"exclude-hero-{Recommendation.Hero.Slug}")"
+                        @onclick="() => OnExcludeHero.InvokeAsync(Recommendation.Hero.Id)">
+                    Exclude
+                </button>
+            </div>
         </div>
     </div>
 </article>
@@ -72,4 +89,13 @@
 @code {
     [Parameter, EditorRequired]
     public Recommendation Recommendation { get; set; } = null!;
+
+    [Parameter]
+    public bool IsComfort { get; set; }
+
+    [Parameter]
+    public EventCallback<int> OnToggleComfort { get; set; }
+
+    [Parameter]
+    public EventCallback<int> OnExcludeHero { get; set; }
 }

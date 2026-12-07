@@ -69,8 +69,9 @@ test.describe("Draft-Mirror Arena", () => {
     expect(description).toBeTruthy();
     expect(description!.length).toBeGreaterThan(20);
 
-    // Read-only context: the spotlight must not expose draft actions in this tracer bullet.
-    await expect(arena.topPick.getByRole("button")).toHaveCount(0);
+    // Read-only Innate Ability context: must not expose interactive controls.
+    await expect(arena.topPickInnate.getByRole("button")).toHaveCount(0);
+    await expect(arena.topPickInnate.getByRole("link")).toHaveCount(0);
     await expect(arena.topPick.getByRole("link")).toHaveCount(0);
     await expect(arena.topPick.getByRole("textbox")).toHaveCount(0);
   });

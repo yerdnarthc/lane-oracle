@@ -1,4 +1,5 @@
 @using System.Globalization
+@inject PlayerPreferencesStore PreferencesStore
 
 <div class="mx-auto max-w-6xl space-y-3 px-3 py-3 sm:px-5" data-testid="draft-arena">
     <header class="flex flex-wrap items-center justify-between gap-3 border-b border-gb-border pb-3">
@@ -33,10 +34,20 @@
                        OnResetBoard="ResetBoard" />
 
     <CriteriaFilterRibbon Criteria="_criteria"
+                          HeroPool="_heroPool"
+                          Heroes="Snapshot.Heroes"
                           PositionOverlap="_result.PositionOverlap"
-                          OnCriteriaChanged="UpdateCriteria" />
+                          OnCriteriaChanged="UpdateCriteria"
+                          OnToggleComfortOnly="ToggleComfortPoolOnly"
+                          OnUnexcludeHero="UnexcludeHero"
+                          OnClearExclusions="ClearExclusions"
+                          OnResetFilters="ResetFilters" />
 
-    <MetaShortlist Board="_board" Result="_result" />
+    <MetaShortlist Board="_board"
+                   Result="_result"
+                   HeroPool="_heroPool"
+                   OnToggleComfort="ToggleComfortHero"
+                   OnExcludeHero="ExcludeHero" />
 
     @if (!string.IsNullOrWhiteSpace(Snapshot.Source))
     {
@@ -53,16 +64,28 @@
     [Parameter]
     public MatchupSnapshot? Matchups { get; set; }
 
+    [Parameter]
+    public PlayerPreferences InitialPreferences { get; set; } = PlayerPreferences.Default;
+
     private readonly int?[] _allySlots = new int?[4];
     private readonly int?[] _enemySlots = new int?[5];
     private readonly List<int> _bannedHeroIds = new();
     private DraftCaptureTarget _activeTarget = DraftCaptureTarget.Enemy(0);
     private DraftBoard _board = new();
     private HeroCriteria _criteria = HeroCriteria.Default;
+    private PersonalHeroPool _heroPool = PersonalHeroPool.Default;
+    private bool _initializedFromPreferences;
     private EvaluationResult _result = new();
 
     protected override void OnParametersSet()
     {
+        if (!_initializedFromPreferences)
+        {
+            _criteria = InitialPreferences.Criteria;
+            _heroPool = InitialPreferences.HeroPool;
+            _initializedFromPreferences = true;
+        }
+
         Reevaluate();
     }
 
@@ -71,11 +94,83 @@
         _activeTarget = target;
     }
 
-    private void UpdateCriteria(HeroCriteria criteria)
+    private Task UpdateCriteria(HeroCriteria criteria)
     {
         _criteria = criteria;
         Reevaluate();
+        return PersistPreferencesAsync();
     }
+
+    private Task ToggleComfortPoolOnly()
+    {
+        _heroPool = _heroPool with { ComfortPoolOnly = !_heroPool.ComfortPoolOnly };
+        Reevaluate();
+        return PersistPreferencesAsync();
+    }
+
+    private Task ResetFilters()
+    {
+        _criteria = HeroCriteria.Default;
+        _heroPool = _heroPool with { ComfortPoolOnly = false };
+        Reevaluate();
+        return PersistPreferencesAsync();
+    }
+
+    private Task ToggleComfortHero(int heroId)
+    {
+        var next = _heroPool.ComfortHeroIds.Contains(heroId)
+            ? _heroPool.ComfortHeroIds.Where(id => id != heroId).ToArray()
+            : _heroPool.ComfortHeroIds.Append(heroId).Distinct().OrderBy(id => id).ToArray();
+
+        _heroPool = _heroPool with { ComfortHeroIds = next };
+        Reevaluate();
+        return PersistPreferencesAsync();
+    }
+
+    private Task ExcludeHero(int heroId)
+    {
+        if (_heroPool.ExcludedHeroIds.Contains(heroId))
+        {
+            return Task.CompletedTask;
+        }
+
+        var next = _heroPool.ExcludedHeroIds.Append(heroId).Distinct().OrderBy(id => id).ToArray();
+        _heroPool = _heroPool with { ExcludedHeroIds = next };
+        Reevaluate();
+        return PersistPreferencesAsync();
+    }
+
+    private Task UnexcludeHero(int heroId)
+    {
+        if (!_heroPool.ExcludedHeroIds.Contains(heroId))
+        {
+            return Task.CompletedTask;
+        }
+
+        var next = _heroPool.ExcludedHeroIds.Where(id => id != heroId).ToArray();
+        _heroPool = _heroPool with { ExcludedHeroIds = next };
+        Reevaluate();
+        return PersistPreferencesAsync();
+    }
+
+    private Task ClearExclusions()
+    {
+        if (_heroPool.ExcludedHeroIds.Count == 0)
+        {
+            return Task.CompletedTask;
+        }
+
+        _heroPool = _heroPool with { ExcludedHeroIds = Array.Empty<int>() };
+        Reevaluate();
+        return PersistPreferencesAsync();
+    }
+
+    private Task PersistPreferencesAsync() =>
+        PreferencesStore.SaveAsync(new PlayerPreferences
+        {
+            Criteria = _criteria,
+            HeroPool = _heroPool,
+        });
 
     private void AssignHero(int heroId)
     {
@@ -175,6 +270,7 @@
             Matchups = Matchups,
             Board = _board,
             Criteria = _criteria,
+            HeroPool = _heroPool,
         });
     }
 
