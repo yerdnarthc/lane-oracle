@@ -1,4 +1,5 @@
 using System.Security.Cryptography;
+using System.Text;
 using LaneOracle.Core.Snapshots;
 
 namespace LaneOracle.Core.Tests;
@@ -18,7 +19,7 @@ public sealed class SnapshotManifestTests
         using var heroesStream = File.OpenRead(heroesPath);
         var snapshot = MetaSnapshotJson.Load(heroesStream);
 
-        var expectedHash = ComputeHash(File.ReadAllBytes(heroesPath), File.ReadAllBytes(matchupsPath));
+        var expectedHash = ComputeHash(ReadNormalizedBytes(heroesPath), ReadNormalizedBytes(matchupsPath));
 
         Assert.Equal(1, manifest.SchemaVersion);
         Assert.Equal(snapshot.Patch, manifest.Patch);
@@ -75,6 +76,9 @@ public sealed class SnapshotManifestTests
 
         Assert.Throws<InvalidDataException>(() => manifest.GetHeroesUri());
     }
+
+    private static byte[] ReadNormalizedBytes(string path) =>
+        Encoding.UTF8.GetBytes(File.ReadAllText(path).Replace("\r\n", "\n", StringComparison.Ordinal));
 
     private static string ComputeHash(byte[] heroesBytes, byte[] matchupsBytes)
     {

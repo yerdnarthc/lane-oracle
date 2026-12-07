@@ -51,7 +51,7 @@ public sealed record SnapshotManifest
 
         var trimmed = fileName.Trim();
         if (trimmed.StartsWith("//", StringComparison.Ordinal)
-            || Uri.TryCreate(trimmed, UriKind.Absolute, out _)
+            || trimmed.Contains(':', StringComparison.Ordinal)
             || trimmed.Contains("..", StringComparison.Ordinal)
             || trimmed.Contains('\\', StringComparison.Ordinal))
         {
