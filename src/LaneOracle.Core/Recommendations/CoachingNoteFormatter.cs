@@ -61,6 +61,11 @@ public static class CoachingNoteFormatter
             : PatchMetaFit(hero);
     }
 
+    public static string WithNearMatchPrefix(string note, string? relaxedFilterLabel) =>
+        string.IsNullOrWhiteSpace(relaxedFilterLabel)
+            ? note
+            : $"[Near-match: relaxed {relaxedFilterLabel}] \u00b7 {note}";
+
     public static string WinRateDeltaLabel(HeroSnapshot hero)
     {
         ArgumentNullException.ThrowIfNull(hero);

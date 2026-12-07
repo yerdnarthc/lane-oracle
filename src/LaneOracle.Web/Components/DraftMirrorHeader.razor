@@ -23,9 +23,9 @@
                 }
                 <li class="flex h-14 flex-col items-center justify-center rounded border-2 border-gb-gold/70 bg-gb-gold/10 text-center"
                     data-testid="you-slot"
-                    aria-label="Your pick slot, empty">
+                    aria-label="@($"Your pick slot, {DesiredPosition?.ToDisplayName() ?? "empty"}")">
                     <span class="text-[10px] font-black tracking-wide text-gb-gold">YOU</span>
-                    <span class="text-[9px] uppercase tracking-wide text-gb-fg2">Your pick</span>
+                    <span class="text-[9px] uppercase tracking-wide text-gb-fg2">@(DesiredPosition?.ToShortName() ?? "Your pick")</span>
                 </li>
             </ol>
         </div>
@@ -77,7 +77,7 @@
                                 var isTopMatch = i == 0;
                                 <button type="button"
                                         role="option"
-                                        aria-selected="@isTopMatch"
+                                        aria-selected="@(isTopMatch ? "true" : "false")"
                                         class="flex w-full items-center gap-2 rounded px-2 py-1 text-left text-xs transition-colors @(isTopMatch ? "bg-gb-hover text-gb-fg" : "text-gb-fg2 hover:bg-gb-hover/70")"
                                         data-testid="@($"quick-pick-option-{hero.Slug}")"
                                         @onclick="() => AssignHeroAsync(hero.Id)">
@@ -101,7 +101,7 @@
                     <button type="button"
                             class="rounded border px-1.5 py-0.5 text-[10px] font-bold transition-colors @(ActiveTarget.Kind == CaptureTargetKind.Ban ? "border-gb-gold bg-gb-gold/20 text-gb-gold" : "border-gb-border bg-gb-canvas/60 text-gb-fg2 hover:border-gb-border-strong")"
                             data-testid="ban-target"
-                            aria-pressed="@(ActiveTarget.Kind == CaptureTargetKind.Ban)"
+                            aria-pressed="@(ActiveTarget.Kind == CaptureTargetKind.Ban ? "true" : "false")"
                             @onclick="() => SelectAndFocusAsync(DraftCaptureTarget.Ban)">
                         + Ban
                     </button>
@@ -173,6 +173,9 @@
 
     [Parameter]
     public DraftCaptureTarget ActiveTarget { get; set; } = DraftCaptureTarget.Enemy(0);
+
+    [Parameter]
+    public Position? DesiredPosition { get; set; }
 
     [Parameter]
     public EventCallback<DraftCaptureTarget> OnSelectTarget { get; set; }

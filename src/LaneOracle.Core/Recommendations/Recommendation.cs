@@ -19,6 +19,10 @@ public sealed record Recommendation
 
     public string CoachingNote { get; init; } = string.Empty;
 
+    public bool IsNearMatch { get; init; }
+
+    public string? RelaxedFilterLabel { get; init; }
+
     public Position PrimaryPosition => Hero.Positions.Primary;
 
     public string PositionLabel => PrimaryPosition.ToDisplayName();

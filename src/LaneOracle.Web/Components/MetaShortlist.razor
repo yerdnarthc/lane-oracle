@@ -11,6 +11,15 @@
         </span>
     </div>
 
+    @if (Result.UsedRelaxation)
+    {
+        <div role="status"
+             class="mb-3 rounded-lg border border-gb-orange/50 bg-gb-orange/10 px-3 py-2 text-xs text-gb-orange"
+             data-testid="near-match-banner">
+            Fewer than 3 strict Candidate Heroes (@Result.CandidateCount) — showing near-matches with relaxed @string.Join(", ", Result.RelaxedFilters).
+        </div>
+    }
+
     @if (Result.Recommendations.Count == 0)
     {
         <p class="rounded-xl border border-dashed border-gb-border bg-gb-surface/60 px-4 py-8 text-center text-sm text-gb-muted" data-testid="empty-shortlist">

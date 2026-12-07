@@ -157,4 +157,94 @@ test.describe("Draft-Mirror Arena", () => {
     await expect(arena.topPickNote).toContainText("Patch meta fit");
     await expect(arena.resetBoard).toBeDisabled();
   });
+
+  test("filters Candidate Heroes by Position and restores full shortlist with Any", async () => {
+    await expect(arena.filterRibbon).toBeVisible();
+    await expect(arena.positionTab("any")).toHaveAttribute("aria-pressed", "true");
+    await expect(arena.youSlot).toHaveAttribute("aria-label", "Your pick slot, empty");
+
+    await arena.positionTab(1).click();
+    await expect(arena.positionTab(1)).toHaveAttribute("aria-pressed", "true");
+    await expect(arena.youSlot).toContainText("Pos 1");
+    await expect(arena.youSlot).toHaveAttribute("aria-label", "Your pick slot, Pos 1 (Carry)");
+    await expect(arena.recommendationCount).toHaveText("5 recommendations");
+    await expect(arena.nearMatchBanner).toHaveCount(0);
+
+    await arena.positionTab("any").click();
+    await expect(arena.positionTab("any")).toHaveAttribute("aria-pressed", "true");
+    await expect(arena.youSlot).toHaveAttribute("aria-label", "Your pick slot, empty");
+    await expect(arena.recommendationCount).toHaveText("9 recommendations");
+  });
+
+  test("shows an inline Position overlap warning only for primary-Position Allied Picks while preserving the filter", async () => {
+    await arena.positionTab(1).click();
+    await expect(arena.positionOverlapWarning).toHaveCount(0);
+
+    // Legion Commander is Primary Pos 3 (flex Pos 1): must NOT trigger overlap warning
+    await arena.pickIntoAllySlot(1, "Legion Commander");
+    await expect(arena.allySlot(1)).toContainText("Legion Commander");
+    await expect(arena.positionOverlapWarning).toHaveCount(0);
+
+    // Spectre is Primary Pos 1: MUST trigger inline overlap warning inside the filter ribbon
+    await arena.pickIntoAllySlot(2, "Spectre");
+    await expect(arena.allySlot(2)).toContainText("Spectre");
+    await expect(arena.positionOverlapWarning).toBeVisible();
+    await expect(arena.filterRibbon.getByTestId("position-overlap-warning")).toContainText(
+      "Spectre",
+    );
+    await expect(arena.positionOverlapWarning).toContainText("Pos 1 (Carry)");
+    await expect(arena.positionTab(1)).toHaveAttribute("aria-pressed", "true");
+  });
+
+  test("applies AND Playstyle Traits and Complexity / No Micro inside the collapsible drawer", async () => {
+    await expect(arena.criteriaDrawer).toHaveCount(0);
+    await arena.toggleCriteriaDrawer.click();
+    await expect(arena.criteriaDrawer).toBeVisible();
+
+    await arena.traitButton("initiator").click();
+    await arena.traitButton("hardcc").click();
+    await arena.traitButton("frontline").click();
+
+    await expect(arena.recommendationCount).toHaveText("3 recommendations");
+    await expect(arena.nearMatchBanner).toHaveCount(0);
+
+    // Reset filters, then verify Intelligence + Complexity <= 2 + No Micro excludes Invoker
+    await arena.clearFilters.click();
+    await arena.attributeButton("intelligence").click();
+    await arena.complexityButton(2).click();
+    await arena.noMicroCheckbox.check();
+
+    await expect(arena.nearMatchBanner).toHaveCount(0);
+    await expect(arena.shortlist).not.toContainText("Invoker");
+  });
+
+  test("triggers <3 near-match fallback with strict match pinned at #1 and relaxed filter labels", async () => {
+    await arena.positionTab(5).click();
+    await arena.toggleCriteriaDrawer.click();
+    await arena.traitButton("hardcc").click();
+    await arena.traitButton("save").click();
+
+    // Only Vengeful Spirit strictly matches Pos 5 + Hard CC + Save
+    await expect(arena.nearMatchBanner).toBeVisible();
+    await expect(arena.nearMatchBanner).toContainText("Fewer than 3 strict Candidate Heroes (1)");
+    await expect(arena.nearMatchBanner).toContainText("Playstyle Traits (partial)");
+    await expect(arena.recommendationCount).toHaveText("5 recommendations");
+
+    await expect(arena.topPickName).toHaveText("Vengeful Spirit");
+    await expect(arena.topPickNote).not.toContainText("[Near-match:");
+
+    await expect(arena.runnerUp(2)).toContainText(
+      "[Near-match: relaxed Playstyle Traits (partial)]",
+    );
+    await expect(arena.runnerUp(3)).toContainText(
+      "[Near-match: relaxed Playstyle Traits (partial)]",
+    );
+    await expect(arena.recommendationRow(4)).toContainText(
+      "[Near-match: relaxed Playstyle Traits (partial)]",
+    );
+    await expect(arena.recommendationRow(5)).toContainText(
+      "[Near-match: relaxed Playstyle Traits (partial)]",
+    );
+    await expect(arena.recommendationRow(6)).toHaveCount(0);
+  });
 });

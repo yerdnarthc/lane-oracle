@@ -1,0 +1,208 @@
+<section aria-label="Hero criteria filters"
+         class="rounded-xl border border-gb-border bg-gb-surface/90 px-3 py-2 shadow-md shadow-black/20"
+         data-testid="filter-ribbon">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+        <div role="group"
+             aria-label="Position filter"
+             class="flex flex-wrap items-center gap-1"
+             data-testid="position-filter">
+            <button type="button"
+                    aria-pressed="@(Criteria.DesiredPosition is null ? "true" : "false")"
+                    class="rounded px-2.5 py-1 text-xs font-semibold transition-colors @(Criteria.DesiredPosition is null ? "bg-gb-gold text-gb-canvas" : "bg-gb-elevated text-gb-fg2 hover:bg-gb-hover")"
+                    data-testid="filter-pos-any"
+                    @onclick="() => SelectPosition(null)">
+                Any
+            </button>
+            @foreach (var position in Positions)
+            {
+                var pos = position;
+                var isSelected = Criteria.DesiredPosition == pos;
+                <button type="button"
+                        aria-pressed="@(isSelected ? "true" : "false")"
+                        title="@pos.ToDisplayName()"
+                        class="rounded px-2.5 py-1 text-xs font-semibold transition-colors @(isSelected ? "bg-gb-gold text-gb-canvas" : "bg-gb-elevated text-gb-fg2 hover:bg-gb-hover")"
+                        data-testid="@($"filter-pos-{(int)pos + 1}")"
+                        @onclick="() => SelectPosition(pos)">
+                    @pos.ToShortName()
+                </button>
+            }
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5">
+            <div role="group"
+                 aria-label="Primary Attribute filter"
+                 class="flex flex-wrap items-center gap-1"
+                 data-testid="attribute-filter">
+                @foreach (var attribute in Attributes)
+                {
+                    var attr = attribute;
+                    var isSelected = Criteria.DesiredAttribute == attr;
+                    <button type="button"
+                            aria-pressed="@(isSelected ? "true" : "false")"
+                            aria-label="@attr.ToDisplayName()"
+                            title="@attr.ToDisplayName()"
+                            class="rounded border px-2 py-0.5 text-[11px] font-bold transition-colors @(isSelected ? "border-gb-gold bg-gb-gold/15 text-gb-gold" : "border-gb-border bg-gb-elevated text-gb-muted hover:text-gb-fg")"
+                            data-testid="@($"filter-attr-{attr.ToString().ToLowerInvariant()}")"
+                            @onclick="() => ToggleAttribute(attr)">
+                        @attr.ToShortName()
+                    </button>
+                }
+            </div>
+
+            <button type="button"
+                    aria-expanded="@(_drawerOpen ? "true" : "false")"
+                    aria-controls="secondary-criteria-drawer"
+                    class="rounded border px-2 py-0.5 text-[11px] font-semibold transition-colors @(_drawerOpen || ActiveSecondaryCount > 0 ? "border-gb-blue bg-gb-blue/15 text-gb-blue" : "border-gb-border bg-gb-elevated text-gb-fg2 hover:border-gb-blue hover:text-gb-blue")"
+                    data-testid="toggle-criteria-drawer"
+                    @onclick="ToggleDrawer">
+                @DrawerToggleLabel
+            </button>
+
+            @if (HasActiveFilters)
+            {
+                <button type="button"
+                        class="rounded border border-gb-border px-2 py-0.5 text-[11px] text-gb-muted transition-colors hover:border-gb-red hover:text-gb-red"
+                        data-testid="clear-filters"
+                        @onclick="ClearFilters">
+                    Reset filters
+                </button>
+            }
+        </div>
+    </div>
+
+    @if (_drawerOpen)
+    {
+        <div id="secondary-criteria-drawer"
+             class="mt-2 flex flex-wrap items-center justify-between gap-3 border-t border-gb-border pt-2"
+             data-testid="criteria-drawer">
+            <div role="group"
+                 aria-label="Playstyle Traits filter"
+                 class="flex flex-wrap items-center gap-1"
+                 data-testid="traits-filter">
+                <span class="mr-1 text-[10px] font-semibold uppercase tracking-wider text-gb-muted">Traits (AND)</span>
+                @foreach (var trait in Traits)
+                {
+                    var currentTrait = trait;
+                    var isActive = Criteria.RequiredTraits.Contains(currentTrait);
+                    <button type="button"
+                            aria-pressed="@(isActive ? "true" : "false")"
+                            class="rounded border px-2 py-0.5 text-[11px] transition-colors @(isActive ? "border-gb-blue bg-gb-blue/20 font-semibold text-gb-blue" : "border-gb-border bg-gb-canvas text-gb-muted hover:text-gb-fg")"
+                            data-testid="@($"filter-trait-{currentTrait.ToString().ToLowerInvariant()}")"
+                            @onclick="() => ToggleTrait(currentTrait)">
+                        @currentTrait.ToDisplayName()
+                    </button>
+                }
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 text-xs text-gb-muted">
+                <div role="group"
+                     aria-label="Max Complexity filter"
+                     class="flex items-center gap-1"
+                     data-testid="complexity-filter">
+                    <span>Complexity ≤</span>
+                    @for (var level = 1; level <= 3; level++)
+                    {
+                        var cap = level;
+                        var isSelected = EffectiveMaxComplexity == cap;
+                        <button type="button"
+                                aria-pressed="@(isSelected ? "true" : "false")"
+                                class="rounded border px-1.5 py-0.5 text-[11px] font-semibold transition-colors @(isSelected ? "border-gb-gold bg-gb-gold/15 text-gb-gold" : "border-gb-border bg-gb-canvas text-gb-muted hover:text-gb-fg")"
+                                data-testid="@($"filter-complexity-{cap}")"
+                                @onclick="() => SelectMaxComplexity(cap)">
+                            @cap
+                        </button>
+                    }
+                </div>
+
+                <label class="inline-flex cursor-pointer items-center gap-1.5 text-xs text-gb-fg2">
+                    <input type="checkbox"
+                           checked="@Criteria.NoMicroOnly"
+                           class="accent-gb-gold"
+                           data-testid="filter-no-micro"
+                           @onchange="ToggleNoMicro" />
+                    <span>No Micro</span>
+                </label>
+            </div>
+        </div>
+    }
+
+    @if (PositionOverlap is { } overlap)
+    {
+        <div role="status"
+             class="mt-2 rounded border border-gb-orange/50 bg-gb-orange/10 px-2.5 py-1.5 text-xs text-gb-orange"
+             data-testid="position-overlap-warning">
+            Allied Pick (@string.Join(", ", overlap.OverlappingAllies.Select(hero => hero.Name))) already occupies @overlap.Position.ToDisplayName(). Your filter is unchanged.
+        </div>
+    }
+</section>
+
+@code {
+    private static readonly Position[] Positions = Enum.GetValues<Position>();
+    private static readonly PrimaryAttribute[] Attributes = Enum.GetValues<PrimaryAttribute>();
+    private static readonly PlaystyleTrait[] Traits = Enum.GetValues<PlaystyleTrait>();
+
+    [Parameter, EditorRequired]
+    public HeroCriteria Criteria { get; set; } = HeroCriteria.Default;
+
+    [Parameter]
+    public PositionOverlapWarning? PositionOverlap { get; set; }
+
+    [Parameter]
+    public EventCallback<HeroCriteria> OnCriteriaChanged { get; set; }
+
+    private bool _drawerOpen;
+
+    private int EffectiveMaxComplexity => Criteria.MaxComplexity >= 3 ? 3 : Criteria.MaxComplexity;
+
+    private int ActiveSecondaryCount =>
+        Criteria.RequiredTraits.Count
+        + (Criteria.MaxComplexity < 3 ? 1 : 0)
+        + (Criteria.NoMicroOnly ? 1 : 0);
+
+    private bool HasActiveFilters =>
+        Criteria.DesiredPosition is not null
+        || Criteria.DesiredAttribute is not null
+        || ActiveSecondaryCount > 0;
+
+    private string DrawerToggleLabel =>
+        _drawerOpen
+            ? "Hide Traits / Complexity ▲"
+            : ActiveSecondaryCount > 0
+                ? $"+ Traits / Complexity ({ActiveSecondaryCount}) ▼"
+                : "+ Traits / Complexity / No Micro ▼";
+
+    private void ToggleDrawer() => _drawerOpen = !_drawerOpen;
+
+    private Task SelectPosition(Position? position) =>
+        OnCriteriaChanged.InvokeAsync(Criteria with { DesiredPosition = position });
+
+    private Task ToggleAttribute(PrimaryAttribute attribute)
+    {
+        PrimaryAttribute? next = Criteria.DesiredAttribute == attribute ? null : attribute;
+        return OnCriteriaChanged.InvokeAsync(Criteria with { DesiredAttribute = next });
+    }
+
+    private Task ToggleTrait(PlaystyleTrait trait)
+    {
+        var next = Criteria.RequiredTraits.Contains(trait)
+            ? Criteria.RequiredTraits.Where(existing => existing != trait).ToArray()
+            : Criteria.RequiredTraits.Append(trait).ToArray();
+
+        return OnCriteriaChanged.InvokeAsync(Criteria with { RequiredTraits = next });
+    }
+
+    private Task SelectMaxComplexity(int level)
+    {
+        var maxComplexity = level >= 3 ? int.MaxValue : level;
+        return OnCriteriaChanged.InvokeAsync(Criteria with { MaxComplexity = maxComplexity });
+    }
+
+    private Task ToggleNoMicro(ChangeEventArgs args)
+    {
+        var noMicroOnly = args.Value is bool value && value;
+        return OnCriteriaChanged.InvokeAsync(Criteria with { NoMicroOnly = noMicroOnly });
+    }
+
+    private Task ClearFilters() =>
+        OnCriteriaChanged.InvokeAsync(HeroCriteria.Default);
+}
