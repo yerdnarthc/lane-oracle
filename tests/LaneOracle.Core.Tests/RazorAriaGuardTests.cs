@@ -4,7 +4,7 @@ namespace LaneOracle.Core.Tests;
 
 public sealed partial class RazorAriaGuardTests
 {
-    [GeneratedRegex("""aria-(?:pressed|expanded|selected|checked|hidden|disabled)\s*=\s*"@(?:\((?<expr>[^)]+)\)|(?<expr>[A-Za-z0-9_.]+))" """, RegexOptions.IgnoreCase | RegexOptions.IgnorePatternWhitespace)]
+    [GeneratedRegex("""aria-(?:pressed|expanded|selected|checked|hidden|disabled)\s*=\s*"@(?:\((?<expr>(?:[^()]+|\((?<open>)|\)(?<-open>))+(?(open)(?!)))\)|(?<expr>[A-Za-z0-9_.]+))" """, RegexOptions.IgnoreCase | RegexOptions.IgnorePatternWhitespace)]
     private static partial Regex BooleanAriaBindingRegex();
 
     [Fact]
@@ -12,7 +12,9 @@ public sealed partial class RazorAriaGuardTests
     {
         Assert.False(IsValidAriaBinding("""aria-pressed="@isSelected" """));
         Assert.False(IsValidAriaBinding("""aria-pressed="@(ActiveTarget.Kind == CaptureTargetKind.Ban)" """));
+        Assert.False(IsValidAriaBinding("""aria-pressed="@(HasTrait(trait))" """));
         Assert.True(IsValidAriaBinding("""aria-pressed="@(isSelected ? "true" : "false")" """));
+        Assert.True(IsValidAriaBinding("""aria-pressed="@(HasTrait(trait) ? "true" : "false")" """));
     }
 
     [Fact]

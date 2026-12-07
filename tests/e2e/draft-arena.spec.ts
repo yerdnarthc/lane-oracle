@@ -161,15 +161,18 @@ test.describe("Draft-Mirror Arena", () => {
   test("filters Candidate Heroes by Position and restores full shortlist with Any", async () => {
     await expect(arena.filterRibbon).toBeVisible();
     await expect(arena.positionTab("any")).toHaveAttribute("aria-pressed", "true");
+    await expect(arena.youSlot).toHaveAttribute("aria-label", "Your pick slot, empty");
 
     await arena.positionTab(1).click();
     await expect(arena.positionTab(1)).toHaveAttribute("aria-pressed", "true");
     await expect(arena.youSlot).toContainText("Pos 1");
+    await expect(arena.youSlot).toHaveAttribute("aria-label", "Your pick slot, Pos 1 (Carry)");
     await expect(arena.recommendationCount).toHaveText("5 recommendations");
     await expect(arena.nearMatchBanner).toHaveCount(0);
 
     await arena.positionTab("any").click();
     await expect(arena.positionTab("any")).toHaveAttribute("aria-pressed", "true");
+    await expect(arena.youSlot).toHaveAttribute("aria-label", "Your pick slot, empty");
     await expect(arena.recommendationCount).toHaveText("9 recommendations");
   });
 

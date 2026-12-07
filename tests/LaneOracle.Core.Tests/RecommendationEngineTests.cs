@@ -654,4 +654,34 @@ public sealed class RecommendationEngineTests
         Assert.StartsWith("[Near-match: relaxed Position] \u00b7 ", relaxesPositionLastResort.Recommendations[2].CoachingNote, StringComparison.Ordinal);
         Assert.DoesNotContain(relaxesPositionLastResort.Recommendations, r => r.Hero.Id == 3);
     }
+
+    [Fact]
+    public void NearMatchRelaxation_Step4_LabelsNoMicroAndComplexityIndividuallyAndTreatsComplexityThreeAsUncapped()
+    {
+        var snapshot = HeroFactory.Snapshot(
+            HeroFactory.Hero(1, "SimpleNoMicro", winRate: 51.0, complexity: 1, noMicro: true),
+            HeroFactory.Hero(2, "SimpleWithMicro", winRate: 52.0, complexity: 1, noMicro: false),
+            HeroFactory.Hero(3, "ComplexNoMicro", winRate: 53.0, complexity: 3, noMicro: true),
+            HeroFactory.Hero(4, "ComplexWithMicro", winRate: 54.0, complexity: 3, noMicro: false));
+
+        // MaxComplexity = 3 (laneoracle.prefs.v1 default) + NoMicroOnly = true -> must label "No Micro", not "Complexity / No Micro"
+        var noMicroOnly = _engine.Evaluate(new EvaluationRequest(snapshot)
+        {
+            Criteria = new HeroCriteria { MaxComplexity = 3, NoMicroOnly = true },
+        });
+
+        Assert.True(noMicroOnly.UsedRelaxation);
+        Assert.Equal(new[] { "No Micro" }, noMicroOnly.RelaxedFilters);
+        Assert.Contains(noMicroOnly.Recommendations, r => r.RelaxedFilterLabel == "No Micro");
+
+        // MaxComplexity = 1 + NoMicroOnly = false -> must label "Complexity"
+        var complexityOnly = _engine.Evaluate(new EvaluationRequest(snapshot)
+        {
+            Criteria = new HeroCriteria { MaxComplexity = 1, NoMicroOnly = false },
+        });
+
+        Assert.True(complexityOnly.UsedRelaxation);
+        Assert.Equal(new[] { "Complexity" }, complexityOnly.RelaxedFilters);
+        Assert.Contains(complexityOnly.Recommendations, r => r.RelaxedFilterLabel == "Complexity");
+    }
 }

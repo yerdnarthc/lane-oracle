@@ -16,6 +16,8 @@ public sealed class RecommendationEngine
 
     public const int NearMatchShortlistLimit = 5;
 
+    public const int MaxHeroComplexity = 3;
+
     public const int DefaultShrinkageK = 200;
 
     public const double VsWeight = 1.5;
@@ -300,9 +302,10 @@ public sealed class RecommendationEngine
         }
 
         // Step 4: Complexity / No Micro
-        if (selected.Count < MinStrictCandidates && (effectiveCriteria.MaxComplexity < int.MaxValue || effectiveCriteria.NoMicroOnly))
+        var hasComplexityCap = effectiveCriteria.MaxComplexity < MaxHeroComplexity;
+        if (selected.Count < MinStrictCandidates && (hasComplexityCap || effectiveCriteria.NoMicroOnly))
         {
-            var label = (effectiveCriteria.MaxComplexity < int.MaxValue, effectiveCriteria.NoMicroOnly) switch
+            var label = (hasComplexityCap, effectiveCriteria.NoMicroOnly) switch
             {
                 (true, true) => "Complexity / No Micro",
                 (false, true) => "No Micro",

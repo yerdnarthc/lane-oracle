@@ -23,7 +23,7 @@
                 }
                 <li class="flex h-14 flex-col items-center justify-center rounded border-2 border-gb-gold/70 bg-gb-gold/10 text-center"
                     data-testid="you-slot"
-                    aria-label="Your pick slot, empty">
+                    aria-label="@($"Your pick slot, {DesiredPosition?.ToDisplayName() ?? "empty"}")">
                     <span class="text-[10px] font-black tracking-wide text-gb-gold">YOU</span>
                     <span class="text-[9px] uppercase tracking-wide text-gb-fg2">@(DesiredPosition?.ToShortName() ?? "Your pick")</span>
                 </li>
