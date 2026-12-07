@@ -96,6 +96,19 @@ test.describe("Gruvbox UI/UX polish, motion & responsive ergonomics", () => {
     await expect(arena.quickPickInput).toBeVisible();
     await expect(arena.filterRibbon).toBeVisible();
     await expect(arena.topPick).toBeVisible();
+
+    await arena.toggleCriteriaDrawer.click();
+    await expect(arena.criteriaDrawer).toBeVisible();
+
+    for (const target of [
+      page.getByTestId("filter-trait-initiator"),
+      page.getByTestId("filter-complexity-1"),
+      page.locator('label:has([data-testid="filter-no-micro"])'),
+    ]) {
+      const box = await target.boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.height).toBeGreaterThanOrEqual(44);
+    }
   });
 
   test("keyboard-first ergonomics: / focuses quick-pick, Escape clears search and closes criteria drawer, Arrow+Enter assigns hero", async ({
@@ -138,6 +151,10 @@ test.describe("Gruvbox UI/UX polish, motion & responsive ergonomics", () => {
     await page.setViewportSize({ width: 960, height: 900 });
     const arena = new DraftArenaPage(page);
     await arena.goto();
+
+    await expect(page.locator("main")).toHaveCount(1);
+    await expect(page.locator("main")).toBeVisible();
+    await expect(arena.topPick.locator('[tabindex="0"]')).toHaveCount(0);
 
     await expect(arena.topPickInnate).toBeVisible();
     await expect(arena.topPickInnateIcon).toBeVisible();

@@ -25,3 +25,7 @@ src/LaneOracle.Web/wwwroot/css/app.css
 # .NET source files (use `dotnet format` instead of Prettier)
 **/*.cs
 **/*.razor
+
+# Saved Impeccable reports
+.impeccable/audit/
+.impeccable/critique/

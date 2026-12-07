@@ -6,5 +6,10 @@
       "maxFindings": 5,
       "maxChars": 8000
     }
+  },
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": ["src/LaneOracle.Web/wwwroot/css/app.css"],
+    "ignoreValues": []
   }
 }
