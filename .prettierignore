@@ -16,6 +16,9 @@ TestResults/
 # Generated CSS
 src/LaneOracle.Web/wwwroot/css/app.css
 
+# Generated snapshots (content-hashed by LaneOracle.SnapshotSync)
+src/LaneOracle.Web/wwwroot/data/
+
 # Vendored agent skills, local scratch & index dirs
 .agents/
 .ai/

@@ -16,15 +16,19 @@ public sealed record SnapshotSyncOptions
 
     public int FallbackWindowDays { get; init; } = 14;
 
-    public int MaxPairwiseWindowDays { get; init; } = 3;
+    public int MaxPairwiseWindowDays { get; init; } = 1;
 
     public TimeSpan SmartSkipMaxAge { get; init; } = TimeSpan.FromHours(24);
 
     public TimeSpan ExplorerChunkDuration { get; init; } = TimeSpan.FromHours(6);
 
-    public int MaxRetries { get; init; } = 3;
+    public int MaxRetries { get; init; } = 4;
 
     public TimeSpan RetryDelay { get; init; } = TimeSpan.FromMilliseconds(250);
+
+    public TimeSpan RateLimitRetryDelay { get; init; } = TimeSpan.FromSeconds(20);
+
+    public TimeSpan RateLimitCooldown { get; init; } = TimeSpan.FromSeconds(61);
 
     public string PatchNotesListUrl { get; init; } = "https://www.dota2.com/datafeed/patchnoteslist";
 

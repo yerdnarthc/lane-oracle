@@ -418,6 +418,64 @@ public sealed class SnapshotSyncPipelineTests : IDisposable
         Assert.Contains($"start_time >= {now.AddHours(-12).ToUnixTimeSeconds()} AND start_time < {now.AddHours(-6).ToUnixTimeSeconds()}", seenSql[1]);
     }
 
+    [Fact]
+    public async Task MissingInnateIcon_FallsBackToGenericInnateIcon()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        var now = new DateTimeOffset(2026, 12, 6, 12, 0, 0, TimeSpan.Zero);
+        var clock = new FixedTimeProvider(now);
+        var handler = new StubUpstreamHandler(
+            postPatchMatches: 60_000,
+            patchNumber: "7.42a",
+            patchTimestamp: now.AddHours(-6).ToUnixTimeSeconds());
+        handler.RemoveAsset("/apps/dota2/images/dota_react/abilities/axe_one_man_army.png");
+        handler.OverrideAsset("/apps/dota2/images/dota_react/icons/innate_icon.png", Encoding.UTF8.GetBytes("generic-innate"), "\"innate-fallback-v1\"");
+
+        using var http = new HttpClient(handler);
+        var result = await new SnapshotSyncPipeline(http, CreateOptions(), clock, TextWriter.Null).RunAsync(ct);
+
+        Assert.True(File.Exists(Path.Combine(_assetsDir, "innates", "innate_icon.png")));
+        await using var stream = File.OpenRead(result.HeroesPath!);
+        var snapshot = await MetaSnapshotJson.LoadAsync(stream, ct);
+        var axe = snapshot.Heroes.Single(h => h.Id == 2);
+        Assert.Equal("assets/innates/innate_icon.png", axe.InnateAbility.Icon);
+    }
+
+    [Fact]
+    public async Task SendWithRetryAsync_RetriesHttp429WithoutRetryAfterAndParsesRemainingHeader()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        var attempts = 0;
+        var handler = new StubRateLimitHandler(() =>
+        {
+            attempts++;
+            var msg = attempts == 1
+                ? new HttpResponseMessage(HttpStatusCode.TooManyRequests)
+                : new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent("{}") };
+            msg.Headers.TryAddWithoutValidation("X-Rate-Limit-Remaining-Minute", attempts == 1 ? "0" : "50");
+            return msg;
+        });
+
+        var client = new UpstreamSnapshotClient(new HttpClient(handler), CreateOptions());
+        using var response = await client.SendWithRetryAsync(
+            () => new HttpRequestMessage(HttpMethod.Get, "https://api.opendota.com/api/heroStats"),
+            ct);
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Equal(2, attempts);
+    }
+
+    [Fact]
+    public void ComputeRetryDelay_UsesRateLimitBaseDelayWhenRetryAfterAbsent()
+    {
+        var now = new DateTimeOffset(2026, 12, 6, 12, 0, 0, TimeSpan.Zero);
+        var rateLimitBase = new SnapshotSyncOptions().RateLimitRetryDelay;
+
+        Assert.Equal(TimeSpan.FromSeconds(20), UpstreamSnapshotClient.ComputeRetryDelay(1, rateLimitBase, null, now));
+        Assert.Equal(TimeSpan.FromSeconds(40), UpstreamSnapshotClient.ComputeRetryDelay(2, rateLimitBase, null, now));
+        Assert.Equal(TimeSpan.FromSeconds(60), UpstreamSnapshotClient.ComputeRetryDelay(3, rateLimitBase, null, now));
+    }
+
     private SnapshotSyncOptions CreateOptions(bool force = false) => new()
     {
         DataOutputDirectory = _dataDir,
@@ -480,6 +538,12 @@ public sealed class SnapshotSyncPipelineTests : IDisposable
         }
     }
 
+    private sealed class StubRateLimitHandler(Func<HttpResponseMessage> responder) : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) =>
+            Task.FromResult(responder());
+    }
+
     private sealed class StubUpstreamHandler : HttpMessageHandler
     {
         private readonly Dictionary<string, (byte[] Bytes, string? ETag)> _assets = new(StringComparer.OrdinalIgnoreCase);
@@ -519,6 +583,8 @@ public sealed class SnapshotSyncPipelineTests : IDisposable
         public void ResetRequestLog() => RequestedUrls.Clear();
 
         public void OverrideAsset(string path, byte[] bytes, string? etag) => _assets[path] = (bytes, etag);
+
+        public void RemoveAsset(string path) => _assets.Remove(path);
 
         private void SeedDefaultAsset(string path, string content) =>
             _assets[path] = (Encoding.UTF8.GetBytes(content), $"\"{content}-v1\"");

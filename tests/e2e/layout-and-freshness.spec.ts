@@ -28,6 +28,7 @@ test.describe("Layout, snapshot freshness & cache-busting", () => {
       readFileSync(join(PUBLISH_WWWROOT, "data", "manifest.json"), "utf8"),
     ) as {
       patch: string;
+      statsWindow: string;
       snapshotHash: string;
       heroesFile: string;
       matchupsFile: string;
@@ -59,7 +60,11 @@ test.describe("Layout, snapshot freshness & cache-busting", () => {
     );
 
     await expect(arena.patchBadge).toContainText(`Patch ${manifest.patch}`);
-    await expect(arena.earlyMetaBadge).toHaveCount(0);
+    if (manifest.statsWindow.toLowerCase() === "trailing-14d-fallback") {
+      await expect(arena.earlyMetaBadge).toBeVisible();
+    } else {
+      await expect(arena.earlyMetaBadge).toHaveCount(0);
+    }
   });
 
   test("displays Early meta (14d fallback) badge for trailing-14d-fallback manifest and keeps desktop layout clean", async ({

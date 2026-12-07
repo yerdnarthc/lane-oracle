@@ -4,14 +4,18 @@ using LaneOracle.Core.Snapshots;
 
 namespace LaneOracle.SnapshotSync;
 
-public sealed record AssetMirrorTarget(string RelativePath, string SourceUrl);
+public sealed record AssetMirrorTarget(
+    string RelativePath,
+    string SourceUrl,
+    bool AllowMissingOnNotFound = false);
 
 public sealed record AssetMirrorPlan(
     IReadOnlyDictionary<string, AssetManifestEntry> Entries,
     IReadOnlyList<(string StagedFilePath, string DestinationPath)> StagedMoves,
     string StagingDirectory,
     int DownloadedCount,
-    int SkippedCount) : IDisposable
+    int SkippedCount,
+    IReadOnlySet<string>? MissingRelativePaths = null) : IDisposable
 {
     public void Commit()
     {
@@ -56,7 +60,8 @@ public sealed class AssetMirror(UpstreamSnapshotClient client, SnapshotSyncOptio
         IReadOnlyList<AssetMirrorTarget> targets,
         string assetsRootDirectory,
         IReadOnlyDictionary<string, AssetManifestEntry>? previousEntries,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default,
+        AssetMirrorTarget? fallbackOnMissing = null)
     {
         if (targets.Count >= MaxCloudflarePagesFileCount)
         {
@@ -98,9 +103,16 @@ public sealed class AssetMirror(UpstreamSnapshotClient client, SnapshotSyncOptio
             });
 
             var results = await Task.WhenAll(tasks).ConfigureAwait(false);
+            var missingPaths = new HashSet<string>(StringComparer.Ordinal);
             foreach (var result in results)
             {
-                entries[result.NormalizedRelativePath] = result.Entry;
+                if (result.IsMissing)
+                {
+                    missingPaths.Add(result.NormalizedRelativePath);
+                    continue;
+                }
+
+                entries[result.NormalizedRelativePath] = result.Entry!;
                 if (result.StagedMove is { } move)
                 {
                     stagedMoves.Add(move);
@@ -112,7 +124,31 @@ public sealed class AssetMirror(UpstreamSnapshotClient client, SnapshotSyncOptio
                 }
             }
 
-            return new AssetMirrorPlan(entries, stagedMoves, stagingDir, downloaded, skipped);
+            if (missingPaths.Count > 0 && fallbackOnMissing is not null)
+            {
+                var fallbackResult = await StageSingleAsync(
+                        fallbackOnMissing,
+                        assetsRootDirectory,
+                        stagingDir,
+                        previousEntries,
+                        cancellationToken)
+                    .ConfigureAwait(false);
+                if (!fallbackResult.IsMissing && fallbackResult.Entry is not null)
+                {
+                    entries[fallbackResult.NormalizedRelativePath] = fallbackResult.Entry;
+                    if (fallbackResult.StagedMove is { } move)
+                    {
+                        stagedMoves.Add(move);
+                        downloaded++;
+                    }
+                    else
+                    {
+                        skipped++;
+                    }
+                }
+            }
+
+            return new AssetMirrorPlan(entries, stagedMoves, stagingDir, downloaded, skipped, missingPaths);
         }
         catch
         {
@@ -134,8 +170,9 @@ public sealed class AssetMirror(UpstreamSnapshotClient client, SnapshotSyncOptio
 
     private sealed record StagedAssetResult(
         string NormalizedRelativePath,
-        AssetManifestEntry Entry,
-        (string StagedFilePath, string DestinationPath)? StagedMove);
+        AssetManifestEntry? Entry,
+        (string StagedFilePath, string DestinationPath)? StagedMove,
+        bool IsMissing = false);
 
     private async Task<StagedAssetResult> StageSingleAsync(
         AssetMirrorTarget target,
@@ -174,7 +211,12 @@ public sealed class AssetMirror(UpstreamSnapshotClient client, SnapshotSyncOptio
             }
 
             return req;
-        }, cancellationToken).ConfigureAwait(false);
+        }, cancellationToken, allowNotFound: target.AllowMissingOnNotFound).ConfigureAwait(false);
+
+        if (target.AllowMissingOnNotFound && response.StatusCode == HttpStatusCode.NotFound)
+        {
+            return new StagedAssetResult(normalizedRel, null, null, IsMissing: true);
+        }
 
         if (response.StatusCode == HttpStatusCode.NotModified && fileExists && previous is not null)
         {

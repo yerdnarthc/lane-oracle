@@ -12,6 +12,10 @@ public sealed class UpstreamSnapshotClient(HttpClient httpClient, SnapshotSyncOp
         NumberHandling = System.Text.Json.Serialization.JsonNumberHandling.AllowReadingFromString,
     };
 
+    private readonly object _rateLimitLock = new();
+    private int? _remainingMinuteCredits;
+    private DateTimeOffset _remainingMinuteObservedAt;
+
     public async Task<PatchNoteEntry> GetLatestPatchAsync(CancellationToken cancellationToken = default)
     {
         var response = await GetJsonAsync<PatchNotesListResponse>(options.PatchNotesListUrl, cancellationToken)
@@ -132,6 +136,7 @@ public sealed class UpstreamSnapshotClient(HttpClient httpClient, SnapshotSyncOp
         long chunkEndUnix,
         CancellationToken cancellationToken)
     {
+        await WaitForOpenDotaBudgetAsync(requiredCredits: 10, cancellationToken).ConfigureAwait(false);
         var sql =
             $"SELECT COUNT(*)::bigint AS match_count FROM public_matches " +
             $"WHERE lobby_type = 7 AND avg_rank_tier BETWEEN 10 AND 69 AND start_time >= {chunkStartUnix} AND start_time < {chunkEndUnix}";
@@ -148,6 +153,7 @@ public sealed class UpstreamSnapshotClient(HttpClient httpClient, SnapshotSyncOp
         long chunkEndUnix,
         CancellationToken cancellationToken = default)
     {
+        await WaitForOpenDotaBudgetAsync(requiredCredits: 10, cancellationToken).ConfigureAwait(false);
         var sql =
             "WITH m AS (" +
             "  SELECT radiant_win, radiant_team, dire_team FROM public_matches " +
@@ -177,7 +183,8 @@ public sealed class UpstreamSnapshotClient(HttpClient httpClient, SnapshotSyncOp
 
     public async Task<HttpResponseMessage> SendWithRetryAsync(
         Func<HttpRequestMessage> requestFactory,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default,
+        bool allowNotFound = false)
     {
         var maxAttempts = Math.Max(1, options.MaxRetries + 1);
         Exception? lastException = null;
@@ -186,17 +193,23 @@ public sealed class UpstreamSnapshotClient(HttpClient httpClient, SnapshotSyncOp
         {
             using var request = requestFactory();
             RetryConditionHeaderValue? retryAfter = null;
+            var isRateLimited = false;
             try
             {
                 var response = await httpClient.SendAsync(request, cancellationToken).ConfigureAwait(false);
-                if (response.IsSuccessStatusCode || response.StatusCode == HttpStatusCode.NotModified)
+                RecordRateLimitHeaders(response);
+                if (response.IsSuccessStatusCode
+                    || response.StatusCode == HttpStatusCode.NotModified
+                    || (allowNotFound && response.StatusCode == HttpStatusCode.NotFound))
                 {
                     return response;
                 }
 
                 var statusCode = (int)response.StatusCode;
                 string? errorSnippet = null;
-                if (statusCode == (int)HttpStatusCode.BadRequest || statusCode >= 500)
+                if (statusCode == (int)HttpStatusCode.BadRequest
+                    || statusCode == (int)HttpStatusCode.TooManyRequests
+                    || statusCode >= 500)
                 {
                     var body = await response.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
                     if (!string.IsNullOrWhiteSpace(body))
@@ -209,10 +222,11 @@ public sealed class UpstreamSnapshotClient(HttpClient httpClient, SnapshotSyncOp
                 var isTimeoutBadRequest = response.StatusCode == HttpStatusCode.BadRequest
                     && errorSnippet is not null
                     && errorSnippet.Contains("timeout", StringComparison.OrdinalIgnoreCase);
-                var isTransient = response.StatusCode == HttpStatusCode.TooManyRequests
+                isRateLimited = response.StatusCode == HttpStatusCode.TooManyRequests;
+                var isTransient = isRateLimited
                     || statusCode >= 500
                     || isTimeoutBadRequest;
-                if (response.StatusCode == HttpStatusCode.TooManyRequests)
+                if (isRateLimited)
                 {
                     retryAfter = response.Headers.RetryAfter;
                 }
@@ -238,7 +252,10 @@ public sealed class UpstreamSnapshotClient(HttpClient httpClient, SnapshotSyncOp
                 }
             }
 
-            var delay = ComputeRetryDelay(attempt, options.RetryDelay, retryAfter, DateTimeOffset.UtcNow);
+            var baseDelay = isRateLimited && options.RetryDelay > TimeSpan.Zero
+                ? options.RateLimitRetryDelay
+                : options.RetryDelay;
+            var delay = ComputeRetryDelay(attempt, baseDelay, retryAfter, DateTimeOffset.UtcNow);
             if (delay > TimeSpan.Zero)
             {
                 await Task.Delay(delay, cancellationToken).ConfigureAwait(false);
@@ -246,6 +263,55 @@ public sealed class UpstreamSnapshotClient(HttpClient httpClient, SnapshotSyncOp
         }
 
         throw lastException ?? new UpstreamFetchException("Upstream request failed after retries.");
+    }
+
+    private async Task WaitForOpenDotaBudgetAsync(int requiredCredits, CancellationToken cancellationToken)
+    {
+        if (options.RetryDelay <= TimeSpan.Zero || options.RateLimitCooldown <= TimeSpan.Zero)
+        {
+            return;
+        }
+
+        TimeSpan? waitDuration = null;
+        var now = DateTimeOffset.UtcNow;
+        lock (_rateLimitLock)
+        {
+            if (_remainingMinuteCredits is int remaining && remaining < requiredCredits)
+            {
+                var elapsed = now - _remainingMinuteObservedAt;
+                if (elapsed < options.RateLimitCooldown)
+                {
+                    waitDuration = options.RateLimitCooldown - elapsed;
+                }
+            }
+        }
+
+        if (waitDuration is { } delay && delay > TimeSpan.Zero)
+        {
+            await Task.Delay(delay, cancellationToken).ConfigureAwait(false);
+        }
+    }
+
+    private void RecordRateLimitHeaders(HttpResponseMessage response)
+    {
+        if (!response.Headers.TryGetValues("X-Rate-Limit-Remaining-Minute", out var values))
+        {
+            return;
+        }
+
+        foreach (var raw in values)
+        {
+            if (int.TryParse(raw, out var remaining))
+            {
+                lock (_rateLimitLock)
+                {
+                    _remainingMinuteCredits = remaining;
+                    _remainingMinuteObservedAt = DateTimeOffset.UtcNow;
+                }
+
+                break;
+            }
+        }
     }
 
     public static TimeSpan ComputeRetryDelay(

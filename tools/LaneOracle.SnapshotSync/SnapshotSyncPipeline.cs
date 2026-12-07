@@ -167,7 +167,7 @@ public sealed class SnapshotSyncPipeline(
                 innateIconRel = $"assets/innates/{slug}_{innate.Name}.png";
                 var innateUrl = assetMirror.ResolveSteamCdnUrl(
                     $"/apps/dota2/images/dota_react/abilities/{innate.Name}.png");
-                assetTargets.Add(new AssetMirrorTarget(innateIconRel, innateUrl));
+                assetTargets.Add(new AssetMirrorTarget(innateIconRel, innateUrl, AllowMissingOnNotFound: true));
             }
 
             heroes.Add(new HeroSnapshot
@@ -200,12 +200,34 @@ public sealed class SnapshotSyncPipeline(
         var matchupEntries = MatchupAggregator.Aggregate(pairwiseRows, baselineWinRates);
 
         // 8. Stage incremental asset downloads before committing anything.
+        const string fallbackInnateIconRel = "assets/innates/innate_icon.png";
+        var fallbackInnateTarget = new AssetMirrorTarget(
+            fallbackInnateIconRel,
+            assetMirror.ResolveSteamCdnUrl("/apps/dota2/images/dota_react/icons/innate_icon.png"));
+
         using var assetPlan = await assetMirror.StageAsync(
                 assetTargets,
                 options.AssetsOutputDirectory,
                 existingManifest?.Assets,
-                cancellationToken)
+                cancellationToken,
+                fallbackOnMissing: fallbackInnateTarget)
             .ConfigureAwait(false);
+
+        if (assetPlan.MissingRelativePaths is { Count: > 0 } missingPaths)
+        {
+            for (var i = 0; i < heroes.Count; i++)
+            {
+                if (missingPaths.Contains(heroes[i].InnateAbility.Icon))
+                {
+                    heroes[i] = heroes[i] with
+                    {
+                        InnateAbility = heroes[i].InnateAbility with { Icon = fallbackInnateIconRel },
+                    };
+                }
+            }
+
+            _log.WriteLine($"INFO: {missingPaths.Count} hero innate icons returned 404; mapped to fallback '{fallbackInnateIconRel}'.");
+        }
 
         // 9. Serialize snapshots and compute content hash.
         var metaSnapshot = new MetaSnapshot
