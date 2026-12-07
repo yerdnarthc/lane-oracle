@@ -17,13 +17,20 @@
                      aria-hidden="true" />
                 <h1 class="font-display text-2xl font-bold uppercase tracking-[0.1em] text-gb-fg lg:text-[28px]">LaneOracle</h1>
             </div>
-            <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5 font-mono text-xs tabular-nums lg:text-[13px]">
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs tabular-nums lg:text-[13px]">
                 <span class="inline-flex items-center gap-2 font-semibold text-gb-fg" data-testid="arena-patch">
                     <span class="lo-active-pip inline-block h-1.5 w-1.5 bg-gb-ally" aria-hidden="true"></span>
-                    Patch @Snapshot.Patch
+                    Patch @ActivePatch
                 </span>
+                @if (IsEarlyMetaFallback)
+                {
+                    <span class="inline-flex items-center border border-gb-orange/60 bg-gb-orange/15 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-gb-orange"
+                          data-testid="early-meta-badge">
+                        Early meta (14d fallback)
+                    </span>
+                }
                 <span class="text-gb-muted" data-testid="stats-window">
-                    Herald–Ancient / @Snapshot.StatsWindow / @FormatSampleSize(Snapshot.SampleSize)
+                    Herald–Ancient / @ActiveStatsWindow / @FormatSampleSize(ActiveSampleSize)
                 </span>
             </div>
         </div>
@@ -81,7 +88,22 @@
     public MatchupSnapshot? Matchups { get; set; }
 
     [Parameter]
+    public SnapshotManifest? Manifest { get; set; }
+
+    [Parameter]
     public PlayerPreferences InitialPreferences { get; set; } = PlayerPreferences.Default;
+
+    private string ActivePatch =>
+        !string.IsNullOrWhiteSpace(Manifest?.Patch) ? Manifest.Patch : Snapshot.Patch;
+
+    private string ActiveStatsWindow =>
+        !string.IsNullOrWhiteSpace(Manifest?.StatsWindow) ? Manifest.StatsWindow : Snapshot.StatsWindow;
+
+    private long ActiveSampleSize =>
+        Manifest is { SampleSize: > 0 } ? Manifest.SampleSize : Snapshot.SampleSize;
+
+    private bool IsEarlyMetaFallback =>
+        SnapshotManifest.IsEarlyMetaFallbackWindow(ActiveStatsWindow);
 
     private readonly int?[] _allySlots = new int?[4];
     private readonly int?[] _enemySlots = new int?[5];

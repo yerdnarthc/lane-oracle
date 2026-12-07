@@ -25,10 +25,14 @@ else if (_error is not null)
 }
 else
 {
-    <DraftArena Snapshot="_snapshot!" Matchups="_matchups!" InitialPreferences="_initialPreferences" />
+    <DraftArena Snapshot="_snapshot!"
+                Matchups="_matchups!"
+                Manifest="_manifest"
+                InitialPreferences="_initialPreferences" />
 }
 
 @code {
+    private SnapshotManifest? _manifest;
     private MetaSnapshot? _snapshot;
     private MatchupSnapshot? _matchups;
     private PlayerPreferences _initialPreferences = PlayerPreferences.Default;
@@ -38,11 +42,10 @@ else
     {
         try
         {
-            var metaTask = SnapshotClient.GetAsync();
-            var matchupsTask = SnapshotClient.GetMatchupsAsync();
-            await Task.WhenAll(metaTask, matchupsTask);
-            _snapshot = await metaTask;
-            _matchups = await matchupsTask;
+            var bundle = await SnapshotClient.LoadAsync();
+            _manifest = bundle.Manifest;
+            _snapshot = bundle.Snapshot;
+            _matchups = bundle.Matchups;
 
             var validHeroIds = _snapshot.Heroes.Select(hero => hero.Id).ToHashSet();
             _initialPreferences = await PreferencesStore.LoadAsync(validHeroIds);

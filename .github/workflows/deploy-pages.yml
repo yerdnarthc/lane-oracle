@@ -1,0 +1,77 @@
+name: Deploy to Cloudflare Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+  workflow_run:
+    workflows:
+      - Snapshot Sync
+    types:
+      - completed
+
+permissions:
+  contents: read
+  deployments: write
+
+concurrency:
+  group: deploy-pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build, verify, and deploy
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Build Tailwind CSS
+        run: npm run build:css
+
+      - name: Build solution
+        run: dotnet build LaneOracle.slnx
+
+      - name: Validate curated hero metadata
+        run: dotnet run --no-build --project tools/LaneOracle.SnapshotSync/LaneOracle.SnapshotSync.csproj -- --validate-only
+
+      - name: Test solution
+        run: dotnet test --no-build --solution LaneOracle.slnx
+
+      - name: Publish Release web bundle
+        run: npm run publish:web
+
+      - name: Format check
+        run: npm run format:check
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Run Playwright E2E against published bundle
+        run: npm run test:e2e
+
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy artifacts/publish/wwwroot --project-name=${{ vars.CLOUDFLARE_PAGES_PROJECT || 'lane-oracle' }} --branch=main

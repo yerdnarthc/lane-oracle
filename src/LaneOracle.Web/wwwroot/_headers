@@ -1,0 +1,14 @@
+/
+  Cache-Control: no-cache
+
+/index.html
+  Cache-Control: no-cache
+
+/data/manifest.json
+  Cache-Control: no-cache
+
+/data/heroes.*.json
+  Cache-Control: public, max-age=31536000, immutable
+
+/data/matchups.*.json
+  Cache-Control: public, max-age=31536000, immutable
