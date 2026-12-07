@@ -1,13 +1,1729 @@
 {
   "schemaVersion": 1,
   "patch": "7.42a",
-  "patchTimestamp": 1764938051,
-  "statsWindow": "7 days",
-  "sampleSize": 25696284,
-  "generatedAt": "2026-12-05T12:34:11.141Z",
-  "snapshotHash": "90c4f9db9544",
-  "heroesFile": "meta-snapshot.json",
-  "matchupsFile": "matchups-snapshot.json",
-  "assetCount": 0,
-  "assets": {}
+  "patchTimestamp": 1795507200,
+  "statsWindow": "patch",
+  "sampleSize": 101093,
+  "generatedAt": "2026-12-07T20:39:50.8333042+00:00",
+  "snapshotHash": "b2821dc6d980",
+  "heroesFile": "heroes.b2821dc6d980.json",
+  "matchupsFile": "matchups.b2821dc6d980.json",
+  "assetCount": 343,
+  "assets": {
+    "assets/heroes/antimage.png": {
+      "sha256": "7e47a9f52f7f1cdcb77b38e1f3e26ce967a3ed0eceb4b0d808f5ea14d347ce39",
+      "eTag": "\u0022674fb560-f5ad\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/antimage.png": {
+      "sha256": "efe7590ff6cc7b953f61d47ea6268c28d63b9f5e2194f30e5144d9fb47faaa08",
+      "eTag": "\u0022674fb560-12a7\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/heroes/axe.png": {
+      "sha256": "9bf3a200b8d4ff797718a1615c3b3f3fa61c3bb4fb7abb0f51ee0597ae3f4138",
+      "eTag": "\u0022674fb560-104de\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/axe.png": {
+      "sha256": "797f7fee904ce7dbf805700986237232b8752cf0eaa0188658b03fd15f0eedd2",
+      "eTag": "\u0022674fb560-f61\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/axe_axe_one_man_army.png": {
+      "sha256": "b877fda7270044c36ef20686d8d7b286c192a49ff65cbd439512e4d4899b8be6",
+      "eTag": "\u00226afe022e-81dd\u0022",
+      "lastModified": "Wed, 18 Nov 2026 19:53:18 GMT"
+    },
+    "assets/heroes/bane.png": {
+      "sha256": "f00d1e4d4354da7f3c5bfd199642e4219de09c30e60adedd393ae1140eacdc6d",
+      "eTag": "\u0022674fb560-10fc2\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/bane.png": {
+      "sha256": "c71208470620961b953f648d7d8f151ade5d58d1816b77cc5400e39166f17a6b",
+      "eTag": "\u0022674fb560-11c8\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/bane_bane_ichor_of_nyctasha.png": {
+      "sha256": "ac0193e69a761ea5f668e5c50410cb0540d7acc8b3274475b9e420312caae412",
+      "eTag": "\u002269c7063c-737d\u0022",
+      "lastModified": "Fri, 27 Mar 2026 22:35:40 GMT"
+    },
+    "assets/heroes/bloodseeker.png": {
+      "sha256": "3cc0b22a1f24219c4017703d78418f792a49a60e5d8c414971f1c495a52c4de5",
+      "eTag": "\u0022674fb560-12100\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/bloodseeker.png": {
+      "sha256": "1be1d561af8362abec86cffed279eb94562a42eb39b4732ce09afb1628aac46c",
+      "eTag": "\u0022674fb560-1138\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/bloodseeker_bloodseeker_sanguivore.png": {
+      "sha256": "e37fd446dd62a217ba4a4c60278468914046c8afbc753ef744569929bc9dfde2",
+      "eTag": "\u002269c322bf-5b45\u0022",
+      "lastModified": "Tue, 24 Mar 2026 23:48:15 GMT"
+    },
+    "assets/heroes/crystal_maiden.png": {
+      "sha256": "8ca577cff8dd8567b3c0a6fa185a83f4a2580a8b2c8fceff617720e894f5b5d5",
+      "eTag": "\u0022674fb560-1122e\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/crystal_maiden.png": {
+      "sha256": "94803d5967bb4a90d3fd526d23a7ab6d09a9b86b163a5f7ace5eae7d24ee29f2",
+      "eTag": "\u0022674fb560-1504\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/crystal_maiden_crystal_maiden_glacial_guard.png": {
+      "sha256": "d9f86f97b5aee416e25346187b71e5576d746a5e7121251598dc4e38a65deb15",
+      "eTag": "\u002269c7063c-70d9\u0022",
+      "lastModified": "Fri, 27 Mar 2026 22:35:40 GMT"
+    },
+    "assets/heroes/drow_ranger.png": {
+      "sha256": "a8f905bc5d1e7d4cea6977d705f443e8b99918793c025608a2564532f816ce6f",
+      "eTag": "\u0022674fb561-62e6\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:25 GMT"
+    },
+    "assets/minimap/drow_ranger.png": {
+      "sha256": "42b554c1cab2ae294cf69244c9c3fc36aef217a9dfd207c1a0f7fe26a883572d",
+      "eTag": "\u0022674fb560-12b7\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/drow_ranger_drow_ranger_trueshot.png": {
+      "sha256": "e177380ebd16db2f27971266fc5eacca8e890973d011d6d8b70aef8fc4065e55",
+      "eTag": "\u0022674fb55f-61ef\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:23 GMT"
+    },
+    "assets/heroes/earthshaker.png": {
+      "sha256": "6866d114db50a5e6e7766ef0f6f2bddda0394c9c6f05dbd9576a2160a8b0a213",
+      "eTag": "\u0022674fb560-139e8\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/earthshaker.png": {
+      "sha256": "4764184eed4199469385a359d53bb4d1cdcec474a951213532a42c0baaa7b817",
+      "eTag": "\u0022674fb561-1215\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:25 GMT"
+    },
+    "assets/heroes/juggernaut.png": {
+      "sha256": "d7df25261e20c8ef9f58f296b980e9eab89659d33b245f6b168114f9f52f8763",
+      "eTag": "\u0022674fb560-ee9f\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/juggernaut.png": {
+      "sha256": "02b4b81f3a4d1e150fd06b3a7b417aa1b9480a4789a8ef7c04a94fadb4aa5a76",
+      "eTag": "\u0022674fb560-103d\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/heroes/mirana.png": {
+      "sha256": "a6c8805cfe11bbdfcefd8ef991a757c82bdffc622c902bf06a739e28d4fb1d45",
+      "eTag": "\u0022674fb560-f9bd\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/mirana.png": {
+      "sha256": "a3db155178eec34328e861dc6b13cb32006e11752f1717585e44afc52091f178",
+      "eTag": "\u0022674fb560-1410\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/mirana_mirana_celestial_quiver.png": {
+      "sha256": "a3222e04b90bf7779231e3235bc3208b524b53884ad29d4248672bb21ceda6c6",
+      "eTag": "\u002269c322bf-6152\u0022",
+      "lastModified": "Tue, 24 Mar 2026 23:48:15 GMT"
+    },
+    "assets/heroes/morphling.png": {
+      "sha256": "6090ada2f9eb0c08a0ced1b1074f28f8c246149cb53575057f317e41ee0353a3",
+      "eTag": "\u0022674fb561-118cc\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:25 GMT"
+    },
+    "assets/minimap/morphling.png": {
+      "sha256": "e671326b1198b066a5a5a74123695942caab2bc9c7fa6a8bbc834b7335110bf8",
+      "eTag": "\u0022674fb560-1351\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/morphling_morphling_ebb_and_flow.png": {
+      "sha256": "5b3cc033c0a59014c458330104822673e7ea8d135d69e49f390344e3e017045a",
+      "eTag": "\u002269c322bf-7a2b\u0022",
+      "lastModified": "Tue, 24 Mar 2026 23:48:15 GMT"
+    },
+    "assets/heroes/nevermore.png": {
+      "sha256": "cbdca84af28f2c904c16079f13483fe13c707dfa38e4994b578b5dfa624b6ec3",
+      "eTag": "\u0022674fb561-e69f\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:25 GMT"
+    },
+    "assets/minimap/nevermore.png": {
+      "sha256": "84b65f9f3c08da2bcfe7d7617d256747020db62cd85d572ab5d03fb3fd48bff7",
+      "eTag": "\u0022674fb560-1b05\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/nevermore_nevermore_necromastery.png": {
+      "sha256": "8ee098fe547af6b4aa6b6cc25fe9d78059a5de36b5ed40297d4cd0ac239098c4",
+      "eTag": "\u002269c322bf-5898\u0022",
+      "lastModified": "Tue, 24 Mar 2026 23:48:15 GMT"
+    },
+    "assets/heroes/phantom_lancer.png": {
+      "sha256": "5448f992f83d91033573caf183cbe7df592d094bf76783f77f7cbcab06c56005",
+      "eTag": "\u0022674fb560-13186\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/phantom_lancer.png": {
+      "sha256": "940e38b1f1f2d5e703f35f7771c4a8d6e6c87e5d2a40cae086fe81808dce5372",
+      "eTag": "\u0022674fb561-13fc\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:25 GMT"
+    },
+    "assets/innates/phantom_lancer_phantom_lancer_illusory_armaments.png": {
+      "sha256": "86701ddb9802ff68d8ac5bbaac35632826c73c1592e2534fa9993f73a680b2e7",
+      "eTag": "\u002269c322bf-7480\u0022",
+      "lastModified": "Tue, 24 Mar 2026 23:48:15 GMT"
+    },
+    "assets/heroes/puck.png": {
+      "sha256": "af3a26d62974d37f415d9c4e01913dd8f78f08b55a5d958e382b907dcb406cf8",
+      "eTag": "\u0022674fb560-f6e9\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/puck.png": {
+      "sha256": "f6f470ce1de55053dc0f2af2ddfc27e7e2e1d135eb63174c163390fdc73369b0",
+      "eTag": "\u0022674fb560-1b05\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/heroes/pudge.png": {
+      "sha256": "a610c206ddabc1391d99050f8e07079a11bc7c589ad70930f7f371c96782e82b",
+      "eTag": "\u0022674fb560-1141a\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/pudge.png": {
+      "sha256": "3fbe689de4e8d70bc4b0a4bb200801c5c7510310c636a3f5477982b7957f2599",
+      "eTag": "\u0022674fb560-1504\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/pudge_pudge_innate_graft_flesh.png": {
+      "sha256": "f595ae22c0873ff4718183ce0cc471f532e8318c13ac5b611b8bc2d5cc09d6ef",
+      "eTag": "\u002269c322bf-7a07\u0022",
+      "lastModified": "Tue, 24 Mar 2026 23:48:15 GMT"
+    },
+    "assets/heroes/razor.png": {
+      "sha256": "d63138e3662c29f9482b2f80eccc29626aad74bde5aef1ca7097d43e31bf72f5",
+      "eTag": "\u0022674fb560-ecbb\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/razor.png": {
+      "sha256": "7a385292560d4091be04115379b2e27797d62719db833f879baa72f24e3c30a0",
+      "eTag": "\u0022674fb560-12e6\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/razor_razor_unstable_current.png": {
+      "sha256": "63eee574c8c781148b66ffd3d363df2c25e1558d27e438941e12db2949e018e9",
+      "eTag": "\u0022674fb55f-86fd\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:23 GMT"
+    },
+    "assets/heroes/sand_king.png": {
+      "sha256": "d67efbea63013943f7ba436d2bb61c126429947198f22d8794afc5ae6758341f",
+      "eTag": "\u0022674fb560-f137\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/sand_king.png": {
+      "sha256": "cb1f110e6e84c1d4ce5b015ea5022838d071c8d4bce109b7f9127abfdd8c5d0e",
+      "eTag": "\u0022674fb560-1305\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/sand_king_sandking_caustic_finale.png": {
+      "sha256": "6d9308191965203e6f22e54071768b1b5480ed7eccc621bd14c0d923880f1428",
+      "eTag": "\u0022674fb55f-58f9\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:23 GMT"
+    },
+    "assets/heroes/storm_spirit.png": {
+      "sha256": "da021d1d76290db5bee62a653dc8eb249017c35a71cf610d8400fb487f4b9630",
+      "eTag": "\u0022674fb560-1289a\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/storm_spirit.png": {
+      "sha256": "a0e93b32de2aeeb441fc290bdc7de04433bfa8c61683d0345d47858c1a422fc3",
+      "eTag": "\u0022674fb560-1b05\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/heroes/sven.png": {
+      "sha256": "2ef4911b24269feaa1d8e49fb2af64ad48e3d3146863b20d692b17a81d207214",
+      "eTag": "\u0022674fb560-f56a\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/sven.png": {
+      "sha256": "b84df7179120352558502da5ec1d81700f3da91ac90d144606ef6fb6104d8f50",
+      "eTag": "\u0022674fb560-85f\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/sven_sven_wrath_of_god.png": {
+      "sha256": "e54f14e2f5ea9c733d40e474946f20d374f2836175dd64b0528f62da59410821",
+      "eTag": "\u002269c322bf-6d9b\u0022",
+      "lastModified": "Tue, 24 Mar 2026 23:48:15 GMT"
+    },
+    "assets/heroes/tiny.png": {
+      "sha256": "35a3ad5489430bc533603290c08be163ffa159fe270b575544a787d3d1dcf634",
+      "eTag": "\u0022674fb560-11688\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/tiny.png": {
+      "sha256": "0bc87e40f1a1a1745ffd3576daad2b79f352de3d61b63d8766e63951966cf604",
+      "eTag": "\u0022674fb560-14bc\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/tiny_tiny_insurmountable.png": {
+      "sha256": "2be9fb36454553964a597e048d5fee6282e969c24837ab53ea72d5152fb7bdec",
+      "eTag": "\u002269c322bf-8904\u0022",
+      "lastModified": "Tue, 24 Mar 2026 23:48:15 GMT"
+    },
+    "assets/heroes/vengefulspirit.png": {
+      "sha256": "495e903868656801ecdd115af2ef902bdfda51f8607371f251c3ac9c922d199a",
+      "eTag": "\u0022674fb560-14879\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/vengefulspirit.png": {
+      "sha256": "bba1a7607f3c2a236e8833c3ff94799c36b682e3935ee7fa20584ae093bd99b1",
+      "eTag": "\u0022674fb561-1497\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:25 GMT"
+    },
+    "assets/innates/vengefulspirit_vengefulspirit_retribution.png": {
+      "sha256": "939bcfd61929b2bd4a8b86e78e8a52902dbf21df3fa94202cfb840f28470b52b",
+      "eTag": "\u002269c322bf-7dd5\u0022",
+      "lastModified": "Tue, 24 Mar 2026 23:48:15 GMT"
+    },
+    "assets/heroes/windrunner.png": {
+      "sha256": "930289266abff95335896a3cd9fb61242e039068182b8e16848e9850b7911fa6",
+      "eTag": "\u0022674fb560-11159\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/windrunner.png": {
+      "sha256": "dc08859b6e38230fabb8a941a4ce860e80d6c4e5d0390891cd4dcfad72795bf8",
+      "eTag": "\u0022674fb560-f02\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/windrunner_windrunner_tailwind.png": {
+      "sha256": "8d31a918530999e6908d6a08b6290c310a8a19f273260cb097a29649bb146657",
+      "eTag": "\u002269c322bf-6afb\u0022",
+      "lastModified": "Tue, 24 Mar 2026 23:48:15 GMT"
+    },
+    "assets/heroes/zuus.png": {
+      "sha256": "b0979a371efe7c708040dacfda52e14130d7816b09be89ac302d85bfd64cc6e1",
+      "eTag": "\u0022674fb560-13497\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/zuus.png": {
+      "sha256": "6cf5d5bfa3e7089a346a845d166c3bce408d07daa42cb81f35d8d07b605c3ad6",
+      "eTag": "\u0022674fb560-135f\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/zuus_zuus_static_field.png": {
+      "sha256": "b9d08d61f8afba49c380aa07e0eee371ae5000b188f564854b3cf1c44c723446",
+      "eTag": "\u0022674fb55f-8034\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:23 GMT"
+    },
+    "assets/heroes/kunkka.png": {
+      "sha256": "0dbd3b33d2d425bf87f8a4639ebe752d4dbe862148451ef1170975c4f188e8fd",
+      "eTag": "\u0022674fb560-ff17\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/kunkka.png": {
+      "sha256": "d8368664a07cefa063bd4686c1e51f5535e01195c98cc2cc920c6a2ab420c985",
+      "eTag": "\u0022674fb560-127f\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/kunkka_kunkka_admirals_rum.png": {
+      "sha256": "78fdf96aab51546be106ab53c99515dd4c7b8fdaa6d2f5922fdb8a60c81365be",
+      "eTag": "\u0022674fb55f-8bad\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:23 GMT"
+    },
+    "assets/heroes/lina.png": {
+      "sha256": "0e2576fc4fbe428b73cf802b79a39ce2ba997881a8b0690e60cb78c630b4ec7e",
+      "eTag": "\u0022674fb560-ffde\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/lina.png": {
+      "sha256": "8ee8b8d7f9a369f7051f7cd9f53a8b5f34f22081f1c54cdf57a35a0f249c342c",
+      "eTag": "\u0022674fb560-131d\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/lina_lina_slow_burn.png": {
+      "sha256": "afdb06b866ee0b28227438915319369377e97a0b6e0a9bcce61f05c12a528d92",
+      "eTag": "\u00226afe022e-60a4\u0022",
+      "lastModified": "Wed, 18 Nov 2026 19:53:18 GMT"
+    },
+    "assets/heroes/lion.png": {
+      "sha256": "339fdf43e15257a004e9a15c83a05eabcc9f86c08f2f9e02aecc2c7e5e45114a",
+      "eTag": "\u0022674fb560-10121\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/lion.png": {
+      "sha256": "721edccb3701f35953578376ab5247a9293b7154b3d0ee3d65a4108ac640f10d",
+      "eTag": "\u0022674fb560-1b05\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/heroes/shadow_shaman.png": {
+      "sha256": "a0b56b8d329d9cc7683d3919689b9f00bfc82cf21f1370448fe97fa585037154",
+      "eTag": "\u0022674fb560-112b5\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/shadow_shaman.png": {
+      "sha256": "c51112d700f38bdb08479f9f240d96616f526f29b485e9d1a052bb1e6b372215",
+      "eTag": "\u0022674fb560-128d\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/shadow_shaman_shadow_shaman_fowl_play.png": {
+      "sha256": "fb115dc550ceff105fcc706a2ff14cd898a81ee3226daec4422140fe067a2341",
+      "eTag": "\u0022674fb55f-77fe\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:23 GMT"
+    },
+    "assets/heroes/slardar.png": {
+      "sha256": "13c577aa1344964aa26a6f2dbb6e4fade97247ee9bca0699a8117858cbe4250e",
+      "eTag": "\u0022674fb560-f93c\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/slardar.png": {
+      "sha256": "8e0d9525ba3b83feaa2f97a5ac7b77d49f901886d289c1aa27422d102960c623",
+      "eTag": "\u0022674fb560-13c7\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/heroes/tidehunter.png": {
+      "sha256": "db353ba7aff9c25191a39eec3d4c32271a2b9b97d95cd47e1725f48ae8bed468",
+      "eTag": "\u0022674fb560-10d95\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/tidehunter.png": {
+      "sha256": "0599e8ce73f7293f00508ff252338df0653e1dca240c8ac1e44ed9c7f4d1b356",
+      "eTag": "\u0022674fb560-1381\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/tidehunter_tidehunter_leviathans_catch.png": {
+      "sha256": "793a6b8a143ec0e865f512879a9997294ca6e3fdb3d99aedd663676e5bf748b0",
+      "eTag": "\u002269c7063c-6e23\u0022",
+      "lastModified": "Fri, 27 Mar 2026 22:35:40 GMT"
+    },
+    "assets/heroes/witch_doctor.png": {
+      "sha256": "fc5a6260b7028be27532d7f83cb7119948ad7cc4be83f6d4d9c79bff4b552364",
+      "eTag": "\u0022674fb560-fc69\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/witch_doctor.png": {
+      "sha256": "f28ea520d164fb09cf5b30b8d47e846cd4e2da1b3fe1fb422aa49eae1acd679e",
+      "eTag": "\u0022674fb560-12ec\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/heroes/lich.png": {
+      "sha256": "5fafd024c9be71e001345ede119450d92f708e16abfcb6dafcb49ddd7622a688",
+      "eTag": "\u0022674fb560-11d9c\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/lich.png": {
+      "sha256": "a2483c7630a45635e426e2d9fc50715037a96ab26a79fce4645bf2d25cccf1e9",
+      "eTag": "\u0022674fb560-12ab\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/lich_lich_death_charge.png": {
+      "sha256": "8102f1506a9d3635c4cc396de7c99d0fe60d2a497bdc5afb91755aa656ed429a",
+      "eTag": "\u002269c322bf-67b8\u0022",
+      "lastModified": "Tue, 24 Mar 2026 23:48:15 GMT"
+    },
+    "assets/heroes/riki.png": {
+      "sha256": "66cc88ac6b77b496e9ad4809d235c8adbd76ecb7a12acd45429b8f9cc7e1951e",
+      "eTag": "\u0022674fb560-120f8\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/riki.png": {
+      "sha256": "5aab0d0a54216f5e8e341884ab518f0c2d9619959b8c12a1f9fb11a089eb881d",
+      "eTag": "\u0022674fb560-139c\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/riki_riki_innate_backstab.png": {
+      "sha256": "60ffd828e4d690ae2d83c507d1322369918b5b13da410697a567f4eee1e93ab3",
+      "eTag": "\u002269c322bf-5456\u0022",
+      "lastModified": "Tue, 24 Mar 2026 23:48:15 GMT"
+    },
+    "assets/heroes/enigma.png": {
+      "sha256": "247f8afc1af16d47889160428ae6605bc41bce182e86007785f0ccfddc5ba774",
+      "eTag": "\u0022674fb560-111e2\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/enigma.png": {
+      "sha256": "38971e3019d2c6a1e7422cd0adf59633e2548ed0e309fe8b77ed709c05beffeb",
+      "eTag": "\u0022674fb561-1047\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:25 GMT"
+    },
+    "assets/heroes/tinker.png": {
+      "sha256": "df6b29f39dd3f15dce2d4124b96108827b86a3d8a20601fd1beb1ac6cf8034e8",
+      "eTag": "\u0022674fb560-10ea2\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/tinker.png": {
+      "sha256": "a7fbe1e6280fd210031ee49857bfc8afbff60f646cf9941d55d34f2f52688ef0",
+      "eTag": "\u0022674fb560-1195\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/heroes/sniper.png": {
+      "sha256": "d3af282eeb1f3e6e64d233b0829f002a023defb9e9dcc66a2ae066c4a187e329",
+      "eTag": "\u0022674fb560-f62a\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/sniper.png": {
+      "sha256": "a61831204d23139f22b75e274854a94001839cd63cd0b59c8892127a3337f350",
+      "eTag": "\u0022674fb560-14bc\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/sniper_sniper_keen_scope.png": {
+      "sha256": "cd732ab6a04740c2cad3d6ba7a5e0701e3f37e0d5e1a6cc09721b10500359d57",
+      "eTag": "\u00226afe022e-69a4\u0022",
+      "lastModified": "Wed, 18 Nov 2026 19:53:18 GMT"
+    },
+    "assets/heroes/necrolyte.png": {
+      "sha256": "11852e2d8a155bd728beb3e4675be3e9ff5594cd536b92106eab5247791538be",
+      "eTag": "\u0022674fb561-11791\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:25 GMT"
+    },
+    "assets/minimap/necrolyte.png": {
+      "sha256": "70f4ce296b4557df9baf6ddcbba7ff624ea566cfca369be47717ccc41fcac7eb",
+      "eTag": "\u0022674fb560-1236\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/necrolyte_necrolyte_sadist.png": {
+      "sha256": "e69075418edc2a69acfb5ca40e9b9f734d5f605898233abb234e2f40209dfc38",
+      "eTag": "\u002269c322bf-861a\u0022",
+      "lastModified": "Tue, 24 Mar 2026 23:48:15 GMT"
+    },
+    "assets/heroes/warlock.png": {
+      "sha256": "3506327d6355935de965a9ddb52790f46d9b5602fc10e0c05ee59b83687a56c1",
+      "eTag": "\u0022674fb560-ef92\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/warlock.png": {
+      "sha256": "cf66606d0b75ea52840842cdcc31013348606f636fbbf3f6cafd4599c14ae9eb",
+      "eTag": "\u0022674fb560-1338\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/heroes/beastmaster.png": {
+      "sha256": "753b50e8897ffb4c9899ed81a49fef18aa57f3196031de8c41ed6c00c1b5b6c8",
+      "eTag": "\u0022674fb560-123bf\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/beastmaster.png": {
+      "sha256": "2c0cd1b3c0802a15cc936b6dfdc440aea373b7db4af5cf64b46d3620daf29f77",
+      "eTag": "\u0022674fb560-126e\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/beastmaster_beastmaster_inner_beast.png": {
+      "sha256": "dca3d1a9fa99b12a23e1ede58b96e4353966082dc15e3f814bc009b69ccd3819",
+      "eTag": "\u0022674fb55f-6f87\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:23 GMT"
+    },
+    "assets/heroes/queenofpain.png": {
+      "sha256": "b4641bdbe20bd22cefedab127fd4a8a6848383dd406ca9bd6b59529bcb9af6e8",
+      "eTag": "\u0022674fb560-ef6b\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/queenofpain.png": {
+      "sha256": "d65652df33a2fa0d1f32eca6a8ec8a5b23912d067e1d8ae774c3327095a65e95",
+      "eTag": "\u0022674fb560-1187\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/heroes/venomancer.png": {
+      "sha256": "38784d74379d7a4eaab2dd484a860b6b3b87b9521ae6f7d40cb0adde50ddc60f",
+      "eTag": "\u0022674fb560-11299\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/venomancer.png": {
+      "sha256": "daa5408029213ca5e5df11506101a4782c66a887c4adc635bf347991ac10aa8a",
+      "eTag": "\u0022674fb561-1b05\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:25 GMT"
+    },
+    "assets/innates/venomancer_venomancer_poison_sting.png": {
+      "sha256": "006902d8f963a775247a181a24fa9e43cc380d3058f784b0cce9c47598f518be",
+      "eTag": "\u0022674fb55f-6dc2\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:23 GMT"
+    },
+    "assets/heroes/faceless_void.png": {
+      "sha256": "9aa7cb89cfc089d35bbefec78ce14afb16566f833b133c381a9b9c68466761ec",
+      "eTag": "\u0022674fb560-f202\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/faceless_void.png": {
+      "sha256": "163f44596ccd17ec8bc957d6269bdff2a74b8a2bcd3674ba240ed0ff067aee0e",
+      "eTag": "\u0022674fb561-1b05\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:25 GMT"
+    },
+    "assets/heroes/skeleton_king.png": {
+      "sha256": "c43241daa9d212e0c0d94d3fc1c09ff55fc6fe92bf83d800ca5007426d5ae630",
+      "eTag": "\u0022674fb560-1458a\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/skeleton_king.png": {
+      "sha256": "cf56bcd676be208f27f52384bf128eccdb523fcbab82795612f608813571ec52",
+      "eTag": "\u0022674fb560-1b05\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/skeleton_king_skeleton_king_vampiric_spirit.png": {
+      "sha256": "2b45bc6ed1ab58836987dd92f5fc816d8fe79390da1047c9681fcd384d55c6ed",
+      "eTag": "\u0022674fb55f-7ed7\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:23 GMT"
+    },
+    "assets/heroes/death_prophet.png": {
+      "sha256": "32298900b2c34664a9f79d94628915e1d292a7c2aa7161c388f25a9b8431f40d",
+      "eTag": "\u0022674fb561-edc7\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:25 GMT"
+    },
+    "assets/minimap/death_prophet.png": {
+      "sha256": "221a50f25bba10a9df6180a827856777a668074909621fb6ec00cfe29e435443",
+      "eTag": "\u0022674fb560-1311\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/death_prophet_death_prophet_witchcraft.png": {
+      "sha256": "0ff630cdd4f22963b7c2ac0ec7996bb0f661c77ac8bacc81425ca0c6d0d234c7",
+      "eTag": "\u0022674fb55f-775c\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:23 GMT"
+    },
+    "assets/heroes/phantom_assassin.png": {
+      "sha256": "e018eebb0ff95cf17aeae9ea8184f5b6b95c2238bd1de1fe59d83072f0808d49",
+      "eTag": "\u0022674fb560-dd1e\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/phantom_assassin.png": {
+      "sha256": "29df096e3a2e2043e58c9dd8b4229d43cb3ed3971a9ae6dfaee07dea7809db7f",
+      "eTag": "\u0022674fb561-13f1\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:25 GMT"
+    },
+    "assets/innates/phantom_assassin_phantom_assassin_blur.png": {
+      "sha256": "e32d7b883af8aabedd8f81ddeeb5a45f67e83e907ae077d72caae5cf23776277",
+      "eTag": "\u0022674fb55f-10b6a\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:23 GMT"
+    },
+    "assets/heroes/pugna.png": {
+      "sha256": "fd785e0d2a64584de7679d057e22002ba6091c06869e07c7f33916640ed2d42e",
+      "eTag": "\u0022674fb560-11d82\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/pugna.png": {
+      "sha256": "3a1203c503b4fd42d4d6c778ae4249a7c2596fd88c82446ff9d295edf1e20b02",
+      "eTag": "\u0022674fb560-11dc\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/pugna_pugna_oblivion_savant.png": {
+      "sha256": "5a0ec0d42c123ce565605397dcfa79c42f6ab920e706d0699b82e0b6c832cbf9",
+      "eTag": "\u00226afe022e-7459\u0022",
+      "lastModified": "Wed, 18 Nov 2026 19:53:18 GMT"
+    },
+    "assets/heroes/templar_assassin.png": {
+      "sha256": "5a1018d53998d80ec821f8d5d38db95e59fcba666fae882ed476e024d08d0fe3",
+      "eTag": "\u0022674fb560-10852\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/templar_assassin.png": {
+      "sha256": "9825f32803e311c9532343b5b60e1fb35ddd7f5768986741f05d4f69e66e2901",
+      "eTag": "\u0022674fb560-13d7\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/templar_assassin_templar_assassin_inner_peace.png": {
+      "sha256": "4e1f73fb94546c3035d37ea5656ef2dd6f960a5de9497531cc80b992d6d46928",
+      "eTag": "\u002269c322bf-81c0\u0022",
+      "lastModified": "Tue, 24 Mar 2026 23:48:15 GMT"
+    },
+    "assets/heroes/viper.png": {
+      "sha256": "8cd994aaf58120ee367305d06448a370f7f3b2713a80ef1c2e90c3578b33a4f9",
+      "eTag": "\u0022674fb560-eef8\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/viper.png": {
+      "sha256": "bbb78db4c25f9bde2852d5eb2a23830c080b2b7c0760d12b89c7a73cf6741d68",
+      "eTag": "\u0022674fb560-1153\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/heroes/luna.png": {
+      "sha256": "8dc76ddc710ea0098a2c44b023aa19806ef7a35ec197a06fb6d82f7c9711b50a",
+      "eTag": "\u0022674fb560-12d34\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/luna.png": {
+      "sha256": "2b1bb063713d35d7656e017e21753ef7d0f4244c3bb7defe0967877f37b9e51b",
+      "eTag": "\u0022674fb560-13cc\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/luna_luna_lunar_blessing.png": {
+      "sha256": "2d7eb324ad447bfa178dd528be3cdaf3d3a96528ac246f968630767930302d86",
+      "eTag": "\u0022674fb55f-6c1a\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:23 GMT"
+    },
+    "assets/heroes/dragon_knight.png": {
+      "sha256": "152b92cbb49c548941baa2643c5e9b27a9ea211a75630edf072cc2c8131f6f28",
+      "eTag": "\u0022674fb561-11046\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:25 GMT"
+    },
+    "assets/minimap/dragon_knight.png": {
+      "sha256": "7367772b9dd53bcc9f3586b38da4e7abeca54c42815cadab089636238a67171d",
+      "eTag": "\u0022674fb560-1395\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/dragon_knight_dragon_knight_dragon_blood.png": {
+      "sha256": "513f9d0d2c7b8d49f9548774877d7e619509399524b7e14acbeec8e37e2c042b",
+      "eTag": "\u0022674fb55f-7f1c\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:23 GMT"
+    },
+    "assets/heroes/dazzle.png": {
+      "sha256": "8de9659c0db1e1c29f13ee83e658b80b5d98eae4949b122fd083503baa0e2a2c",
+      "eTag": "\u0022674fb561-12ab7\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:25 GMT"
+    },
+    "assets/minimap/dazzle.png": {
+      "sha256": "1de4c45a7c2c671585ca907422fdaf7f02d9a4ba93f6cebd4f0ad10531b1f4fe",
+      "eTag": "\u0022674fb560-1221\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/dazzle_dazzle_innate_weave.png": {
+      "sha256": "116ed8c34f69c148b7e152f128ad52fd3b4e88a128778e04d39159d5996ce975",
+      "eTag": "\u002269c322bf-726c\u0022",
+      "lastModified": "Tue, 24 Mar 2026 23:48:15 GMT"
+    },
+    "assets/heroes/rattletrap.png": {
+      "sha256": "41531f32f068e739612941655859f51c40ce652fddbed4f3d0a8a2ee5015f125",
+      "eTag": "\u0022674fb560-11be7\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/rattletrap.png": {
+      "sha256": "97ef73dc4e6038bcc72713f623b69afe5dc25ec6544ba97ebb23ae1a41b18771",
+      "eTag": "\u0022674fb560-1398\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/heroes/leshrac.png": {
+      "sha256": "3db4abaebd148d916279f8ad1d5af5340757e7408d79395a90a046de5fee3831",
+      "eTag": "\u0022674fb560-10d3f\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/leshrac.png": {
+      "sha256": "db20e7374354b46a1b4b1735458e10dd6ebdf20fcdc1d3f3958ea61d1c2e2462",
+      "eTag": "\u0022674fb560-128b\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/heroes/furion.png": {
+      "sha256": "3fd8bb517361fa41656da44c35784055ed66856546cd85a67d72a5ce56c117c7",
+      "eTag": "\u0022674fb560-1126d\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/furion.png": {
+      "sha256": "2a43d15a637568687e4125768d362c6097ad4eb8297bb54417e8cee6c2008379",
+      "eTag": "\u0022674fb561-1475\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:25 GMT"
+    },
+    "assets/innates/furion_furion_spirit_of_the_forest.png": {
+      "sha256": "11f5d9f539a50d460426f0bdc3126c4cff712f094345ecb5e1a4363c24f754ff",
+      "eTag": "\u002269c322bf-7d5c\u0022",
+      "lastModified": "Tue, 24 Mar 2026 23:48:15 GMT"
+    },
+    "assets/heroes/life_stealer.png": {
+      "sha256": "473bd4a7e2dfabd69a5bec516769ba78327825bc61caacfb0e9c5a519ff1fdce",
+      "eTag": "\u0022674fb560-1173b\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/life_stealer.png": {
+      "sha256": "be34313085fc58641715b5baacebdc32898c9a48cf7ad0fdf9c575e677eea826",
+      "eTag": "\u0022674fb560-12df\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/life_stealer_life_stealer_ghoul_frenzy.png": {
+      "sha256": "bdef3517bbec231ba0f3603d3e6d91501c62dc55e837606b8c7eae8eab66b341",
+      "eTag": "\u0022674fb55f-8819\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:23 GMT"
+    },
+    "assets/heroes/dark_seer.png": {
+      "sha256": "ed63a948339e546971970efc73ceda46d5c189d9c30f9689487475cdadfe2a8b",
+      "eTag": "\u0022674fb560-13b39\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/dark_seer.png": {
+      "sha256": "78d4273a5dfe01014662d6c1a2b5bc84f3c3d2cf3deac2b2a3c05eba8c380efb",
+      "eTag": "\u0022674fb560-12b2\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/dark_seer_dark_seer_aggrandize.png": {
+      "sha256": "f9e6aeb51e2699d53cbe1314ed42127e403afc2354ddd1ef06ea2f8e9b6127a5",
+      "eTag": "\u00226afe022e-7347\u0022",
+      "lastModified": "Wed, 18 Nov 2026 19:53:18 GMT"
+    },
+    "assets/heroes/clinkz.png": {
+      "sha256": "05877e115c2f9cf96fe8a9d205c3b32a10c9fa500a47109f75de1572e1eb310b",
+      "eTag": "\u0022674fb560-1440b\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/clinkz.png": {
+      "sha256": "79a24e392a0b3b5293a742d9501f9d673b145774b3fcaaa6271b1114e4876fc2",
+      "eTag": "\u0022674fb560-125a\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/clinkz_clinkz_infernal_shred.png": {
+      "sha256": "4ee3a96ef40459f4ee284868bd8dd8a8ee277d7271ac218a609e8fb93c49b357",
+      "eTag": "\u002269c322bf-6a4e\u0022",
+      "lastModified": "Tue, 24 Mar 2026 23:48:15 GMT"
+    },
+    "assets/heroes/omniknight.png": {
+      "sha256": "e86bf600ca3e75c7ad9be9cc1620e9610885e930b91b282886ede65ce1d048e2",
+      "eTag": "\u0022674fb560-12850\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/omniknight.png": {
+      "sha256": "7ed6957add641f098e2855fb6d39ec4952bc79f427619ded188755f116f97e54",
+      "eTag": "\u0022674fb561-1460\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:25 GMT"
+    },
+    "assets/innates/omniknight_omniknight_degen_aura.png": {
+      "sha256": "dbdf263848f13d3b4da43efe46e45dc225429e3c574f7071ed581c66789d7235",
+      "eTag": "\u0022674fb55f-6200\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:23 GMT"
+    },
+    "assets/heroes/enchantress.png": {
+      "sha256": "6d003bb1cdb9b8d6f03ba7d18ed95325c230420f7d06571c76869a5159c2b2e1",
+      "eTag": "\u0022674fb560-10e41\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/enchantress.png": {
+      "sha256": "f3c828d5040cc0e9be782b88c757363d2dd218e233e3a01ee0b096781af01672",
+      "eTag": "\u0022674fb561-13ce\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:25 GMT"
+    },
+    "assets/heroes/huskar.png": {
+      "sha256": "63ac198d255bc6cf24d5dbe91eeac9d6cc9305d97e1f7ea7d57b00bd3a328d7a",
+      "eTag": "\u0022674fb560-10a6d\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/huskar.png": {
+      "sha256": "e606d891b0c4b1c675d2091c7911c5334dabe8c92a1decb0618d6c45038168fd",
+      "eTag": "\u0022674fb560-1367\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/heroes/night_stalker.png": {
+      "sha256": "09cfe6b46970a42f7c1105cb465ec51b9131642101c501836e21c6f33b49d461",
+      "eTag": "\u0022674fb561-100a7\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:25 GMT"
+    },
+    "assets/minimap/night_stalker.png": {
+      "sha256": "a947638a1021e66cb4961a3c10b101491e31d9d2cd1a207fb0dc36928d215289",
+      "eTag": "\u0022674fb560-12ae\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/night_stalker_night_stalker_hunter_in_the_night.png": {
+      "sha256": "60a7dab47bdb66eeedf81ad416d71f1b2eb7049283a23bc3561c39e0277167d6",
+      "eTag": "\u0022674fb55f-72fb\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:23 GMT"
+    },
+    "assets/heroes/broodmother.png": {
+      "sha256": "7e193beebadf7118ece47d40614623bf5fd01a5b1b10f6da910d3d868678899a",
+      "eTag": "\u0022674fb560-14015\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/broodmother.png": {
+      "sha256": "574f876ad3507bc2259501f21839b3c2731566116a2c30650ac232c432595ea1",
+      "eTag": "\u0022674fb560-13c5\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/broodmother_broodmother_spiders_milk.png": {
+      "sha256": "f4e4787c8ae9bc14d34409c20c6033b5ccc16b7a959a05f22b1c9989b7b162c6",
+      "eTag": "\u002269c322bf-64b5\u0022",
+      "lastModified": "Tue, 24 Mar 2026 23:48:15 GMT"
+    },
+    "assets/heroes/bounty_hunter.png": {
+      "sha256": "7aa3e94c6151618fb2226f43d21adc3828704f886e5d1885a44b375eb7c536bb",
+      "eTag": "\u0022674fb560-12f11\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/bounty_hunter.png": {
+      "sha256": "0d1ea0eb766104f4c6e576a9dcabc6b0d34adc870212879a6c59705ccd1e91c2",
+      "eTag": "\u0022674fb560-13bc\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/heroes/weaver.png": {
+      "sha256": "0dbe15dcaee8ce9aed3dec9d664a0c0a6b49e7b16bdd66786252ac01d4e50dcd",
+      "eTag": "\u0022674fb560-f73b\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/weaver.png": {
+      "sha256": "c263bdd3145e7504f2dc9b03d32764d1d9d30997c4886dd9e894066815461979",
+      "eTag": "\u0022674fb560-13af\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/heroes/jakiro.png": {
+      "sha256": "ac5932d6a4f56c1903415c1786ecde06c905e7e24817eefa70d286c885e4d8d3",
+      "eTag": "\u0022674fb560-13636\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/jakiro.png": {
+      "sha256": "2d6abe8011b791199a8c1242801ff901df6e52cba6cb353d3a0a68ea47233cd8",
+      "eTag": "\u0022674fb560-13b3\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/heroes/batrider.png": {
+      "sha256": "159b8b553506dd5181a3d3e03ae9b1b300308031d00d2f6d61f0655ad89b8e62",
+      "eTag": "\u0022674fb560-10d29\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/batrider.png": {
+      "sha256": "571ef5110758e0e5c6085fcaf34e761b62a9dde5d5ea1321fb894163a6c0251e",
+      "eTag": "\u0022674fb560-f9a\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/heroes/chen.png": {
+      "sha256": "3ed9ceaf4062e6702db3c95ec31d3234124b2f17dd2314e0bfc5494360cff06f",
+      "eTag": "\u0022674fb560-10fa6\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/chen.png": {
+      "sha256": "3f4aa3da3b2f57637127cc8af57719667b8e8271da4d2d97d58de367611859f6",
+      "eTag": "\u0022674fb560-134b\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/chen_chen_zealot.png": {
+      "sha256": "17c2d8e510d02c1183ccf2f197b0c118173479ebe950d5dab491cff135760d16",
+      "eTag": "\u002269c322bf-759c\u0022",
+      "lastModified": "Tue, 24 Mar 2026 23:48:15 GMT"
+    },
+    "assets/heroes/spectre.png": {
+      "sha256": "0cadee22da010ca8ec382b66b006a2860e08547c0c5c81223856118d5c01e444",
+      "eTag": "\u0022674fb560-ddef\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/spectre.png": {
+      "sha256": "e2bf2d20f5e5871d606a3935e5e7b663c11888c7274876c73dcc40200853d42d",
+      "eTag": "\u0022674fb560-1331\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/spectre_spectre_desolate.png": {
+      "sha256": "e88c7934c0414a3fefd8b94b97f0c56edf88b7cf63732e6a99233b850e9fc741",
+      "eTag": "\u0022674fb55f-9645\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:23 GMT"
+    },
+    "assets/heroes/ancient_apparition.png": {
+      "sha256": "0fc47a8be78e738b42381f6b8e0daf1467299bd65075b065d848f2ced18d7f25",
+      "eTag": "\u0022674fb560-106af\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/ancient_apparition.png": {
+      "sha256": "fa45870954cfa12651bc19ee13d4f976a0eded45ce6309b2ba3320e97610d378",
+      "eTag": "\u0022674fb560-12be\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/ancient_apparition_ancient_apparition_bone_chill.png": {
+      "sha256": "cfc17f424d27e4e3931800ffef103f32579433aa7d433366a050b3fd9610106c",
+      "eTag": "\u002269c7063c-70e6\u0022",
+      "lastModified": "Fri, 27 Mar 2026 22:35:40 GMT"
+    },
+    "assets/heroes/doom_bringer.png": {
+      "sha256": "8ebcd074d6f7704f8374adbc6fefe0a3d517c9524e13997c73e3b8a76f2d0182",
+      "eTag": "\u0022674fb561-f570\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:25 GMT"
+    },
+    "assets/minimap/doom_bringer.png": {
+      "sha256": "c32b3898924b03a8ad5ce8cdc4e408143f63e61bae43588f8ad4c21efc72da83",
+      "eTag": "\u0022674fb560-13fd\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/doom_bringer_doom_bringer_lvl_pain.png": {
+      "sha256": "50b01dbc75cd3447a3a2693bafd5f3f5fcc16101ada957bb7216afdc8faeb3d3",
+      "eTag": "\u002269c322bf-64f3\u0022",
+      "lastModified": "Tue, 24 Mar 2026 23:48:15 GMT"
+    },
+    "assets/heroes/ursa.png": {
+      "sha256": "1c8cf5cd41cb1021c8b71fe46d0dbae3d454c74677900ec4e0170e7b95a30d09",
+      "eTag": "\u0022674fb560-ea5d\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/ursa.png": {
+      "sha256": "94d31de7ca8d8f0781b1c4c5328435f260f744a26b32d0552e89cdcb715909ec",
+      "eTag": "\u0022674fb561-1421\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:25 GMT"
+    },
+    "assets/heroes/spirit_breaker.png": {
+      "sha256": "9445bef6712904450335d0dd51c19fcbb5237554338f9f3d1880567bb5f496b0",
+      "eTag": "\u0022674fb560-10453\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/spirit_breaker.png": {
+      "sha256": "ebc16bd4fee52df7cc62d051989e81ff9f93abd3422c112e6c9689eda0b07784",
+      "eTag": "\u0022674fb560-151e\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/spirit_breaker_spirit_breaker_bull_rush.png": {
+      "sha256": "30a144cacfb2a3e1650d882e2e511291c03d3403e002b69ce20dd0b38f549e72",
+      "eTag": "\u002269c322bf-76b7\u0022",
+      "lastModified": "Tue, 24 Mar 2026 23:48:15 GMT"
+    },
+    "assets/heroes/gyrocopter.png": {
+      "sha256": "822c92ce056289df3aef7f25ce03b2576dd7dd8e39b4018290444155f2f21ef1",
+      "eTag": "\u0022674fb560-103ab\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/gyrocopter.png": {
+      "sha256": "130f5be519ecb8b57dda92267e98dbe6cf3fd3aa4c82cab26d9ffb18818b06c2",
+      "eTag": "\u0022674fb560-12f5\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/gyrocopter_gyrocopter_afterburner.png": {
+      "sha256": "a062216ffee53f5b87bc1ebb74ff0a635109800fda5c65fc5fa9b8104661acbb",
+      "eTag": "\u002269c322bf-863e\u0022",
+      "lastModified": "Tue, 24 Mar 2026 23:48:15 GMT"
+    },
+    "assets/heroes/alchemist.png": {
+      "sha256": "b16ba3595c2fb9fa981224f233563a34645a0c83aae8c0dddd72bdeefa3287bc",
+      "eTag": "\u0022674fb560-143fc\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/alchemist.png": {
+      "sha256": "03bcf5cd2712ebfe565b152bf7fcb90cd8c89c1b55ba2b29ec06bcf75cc5d3b8",
+      "eTag": "\u0022674fb560-1395\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/alchemist_alchemist_goblins_greed.png": {
+      "sha256": "9378e871d64bf87eda21327727b495676b08dd29af7e99f49e26f2c2421c2253",
+      "eTag": "\u0022674fb55f-5600\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:23 GMT"
+    },
+    "assets/heroes/invoker.png": {
+      "sha256": "b302dd999a0bad1c0295d98b02242a7530f27d5d449ee183d516d2cf79a31da6",
+      "eTag": "\u0022674fb560-d1bc\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/invoker.png": {
+      "sha256": "93dc4329fee6e461aa4a9fac029e815fb5db5402790f6cf2d81bd37a39024dd4",
+      "eTag": "\u0022674fb560-1411\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/invoker_invoker_invoke.png": {
+      "sha256": "f18420bcda2fb3f97b8f54fbe576d1af342424fe3f42d5e6b7f4ab6371956e8a",
+      "eTag": "\u0022674fb55f-8ce4\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:23 GMT"
+    },
+    "assets/heroes/silencer.png": {
+      "sha256": "f92c54a017103a38ddab75bd11d9ca20afccdf278abf0915e29949330518c5a7",
+      "eTag": "\u0022674fb560-11523\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/silencer.png": {
+      "sha256": "16bae513c75c54e51eaaeed4279d1b164724461a3a267e84d1a36a2f908e2101",
+      "eTag": "\u0022674fb560-1b05\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/heroes/obsidian_destroyer.png": {
+      "sha256": "3be45497050944ea086b27705a81b37d9422f4265866519848220ba4334a2e97",
+      "eTag": "\u0022674fb561-13b7f\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:25 GMT"
+    },
+    "assets/minimap/obsidian_destroyer.png": {
+      "sha256": "18081d3886b342dc20d532fefedf1ef9dd03dcdbab586955e8a8c8ae584c22c1",
+      "eTag": "\u0022674fb561-1314\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:25 GMT"
+    },
+    "assets/innates/obsidian_destroyer_obsidian_destroyer_equilibrium.png": {
+      "sha256": "e0487b1f7df9cc759c6b8c5ff558d7a16f78ebcee1ca8ce05fed4b5ba71ec27f",
+      "eTag": "\u0022674fb55f-85a4\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:23 GMT"
+    },
+    "assets/heroes/lycan.png": {
+      "sha256": "306ba85032e7254996630c4a9157285cd23cdc2cf746dd9a3059f05a4952e064",
+      "eTag": "\u0022674fb560-f23f\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/lycan.png": {
+      "sha256": "58299bdd9299cccccda109b3ae40abd87c028bd4a0edde013cd812040c4405cd",
+      "eTag": "\u0022674fb560-1407\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/heroes/brewmaster.png": {
+      "sha256": "649a12973e00edc5b1fba842596ed77ffbbe8cbe2b6ee3c377e66faa8ba73965",
+      "eTag": "\u0022674fb560-10209\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/brewmaster.png": {
+      "sha256": "6b539641eef3dbedf55c89c9a4e7584a27001e05b280be5f3f257a96038f6ff9",
+      "eTag": "\u0022674fb560-1521\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/brewmaster_brewmaster_liquid_courage.png": {
+      "sha256": "002f064e5afad6a8b5009cc53b184837964a96791131f3e17c1b7fab15023a53",
+      "eTag": "\u00226940a2da-64a8\u0022",
+      "lastModified": "Tue, 16 Dec 2025 00:07:54 GMT"
+    },
+    "assets/heroes/shadow_demon.png": {
+      "sha256": "322ab51dd6ebf87b90083578d1472020b52fa3991fccaeb4f7aff07b6ec868c4",
+      "eTag": "\u0022674fb560-e504\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/shadow_demon.png": {
+      "sha256": "2541924ee0f1dfd3e58c41540ff2df2bd17549dd6d871520ba159b75e3c4b167",
+      "eTag": "\u0022674fb560-1296\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/shadow_demon_shadow_demon_menace.png": {
+      "sha256": "afaf9bd9520c505d1485fa0230ca3e5817ed482736263708873b345787c4b02a",
+      "eTag": "\u002269c322bf-576d\u0022",
+      "lastModified": "Tue, 24 Mar 2026 23:48:15 GMT"
+    },
+    "assets/heroes/lone_druid.png": {
+      "sha256": "2da2f60e208495db8c671778c5d2025d80589ae63efb8ded7edb3de1baf698e1",
+      "eTag": "\u0022674fb560-1127b\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/lone_druid.png": {
+      "sha256": "3395e4054c6774104a822009c48056878ca2d083f0557f4b7fb33b82345f2038",
+      "eTag": "\u0022685b1237-175e\u0022",
+      "lastModified": "Tue, 24 Jun 2025 21:01:43 GMT"
+    },
+    "assets/innates/lone_druid_lone_druid_spirit_bear.png": {
+      "sha256": "e3239ca7731bfeac13e3c1041214b5787f365650d43c36404206195989feb7c9",
+      "eTag": "\u0022674fb55f-83bb\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:23 GMT"
+    },
+    "assets/heroes/chaos_knight.png": {
+      "sha256": "0ac22c4ce747c8286e8b1f597a6f1907b4b7284eec1b98b4b4f87b9020665246",
+      "eTag": "\u0022674fb560-f28b\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/chaos_knight.png": {
+      "sha256": "868edd9f0809764f454e8500ae4d94d05cbd4330aabef4dccc181e87242742a5",
+      "eTag": "\u0022674fb560-1346\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/heroes/meepo.png": {
+      "sha256": "d3376b2bd54763ce708cd5e14de941c1d5b93f052e9921aa802b9b9a1015313a",
+      "eTag": "\u0022674fb560-11bee\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/meepo.png": {
+      "sha256": "7588ca64dd8dc837f79c32bb001d69f98ad47137305b01198d1e64e4fee66e9a",
+      "eTag": "\u0022674fb560-13a5\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/heroes/treant.png": {
+      "sha256": "ff7e4940cd749f34d39d0428ea7b69855630685d879ebf106b6041a7fddc05f1",
+      "eTag": "\u0022674fb560-1335b\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/treant.png": {
+      "sha256": "e5c45b1cffc5b632a752ee30e8d0d86c61f32527df57e96b7af1dd750ed73f65",
+      "eTag": "\u0022674fb561-13a9\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:25 GMT"
+    },
+    "assets/innates/treant_treant_natures_guise.png": {
+      "sha256": "23a0ba26a37e91e5f647eda7c4590e5cba18da33df836917cbb7ff3dc7316e4a",
+      "eTag": "\u0022674fb55f-90cd\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:23 GMT"
+    },
+    "assets/heroes/ogre_magi.png": {
+      "sha256": "b58b7b36fb47afb576a32754fc07ffd3e38e3630dde54f538c30d140bbfc5e5e",
+      "eTag": "\u0022674fb560-fa0b\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/ogre_magi.png": {
+      "sha256": "866e1a54081572e3e4e38d66f26b6376a777b0d2891e97cc5276382c54918fd1",
+      "eTag": "\u0022674fb561-133b\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:25 GMT"
+    },
+    "assets/innates/ogre_magi_ogre_magi_dumb_luck.png": {
+      "sha256": "134b6340110af1b584a97e131f98912fafd6e114136a470206f42eac07790b0d",
+      "eTag": "\u0022674fb55f-6e68\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:23 GMT"
+    },
+    "assets/heroes/undying.png": {
+      "sha256": "be60e6a9681eb8b1503a69bbef481e02e921f5595903804f5b9416289629eb11",
+      "eTag": "\u0022674fb560-1021b\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/undying.png": {
+      "sha256": "8fb4c6fcd665037fc1865c6d6c9f43a93bab3fab87dca665d23a8a343c7726dd",
+      "eTag": "\u0022674fb561-1345\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:25 GMT"
+    },
+    "assets/innates/undying_undying_ceaseless_dirge.png": {
+      "sha256": "58f761c4a4aab1e58741ce8c3977d4a2a84915e165e6b6ec456829356cb0c479",
+      "eTag": "\u0022674fb55f-49d8\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:23 GMT"
+    },
+    "assets/heroes/rubick.png": {
+      "sha256": "60cd3552d44584b1d2e73c0d10e1e567d918ef94846adfb83d3ab22b0cf37522",
+      "eTag": "\u0022674fb560-10b03\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/rubick.png": {
+      "sha256": "c72cf683ad040ed9490c760ac82ed907d1783ba5c664ae376c73bfed758ea802",
+      "eTag": "\u0022674fb560-1463\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/rubick_rubick_curiosity.png": {
+      "sha256": "bb8c961a4feb452523d8a28d65a43984529e7db819c8e51c83a0e37100cc2553",
+      "eTag": "\u002269c322bf-5850\u0022",
+      "lastModified": "Tue, 24 Mar 2026 23:48:15 GMT"
+    },
+    "assets/heroes/disruptor.png": {
+      "sha256": "3327e579d60e9ea23c9c8694d9a1f8c2139ed17001c9c0e09cbfffc873cdb5cc",
+      "eTag": "\u0022674fb561-122a6\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:25 GMT"
+    },
+    "assets/minimap/disruptor.png": {
+      "sha256": "6e06cf39a402857edd89baea87b91048842ab636314e1ab96e1caa8699de82e1",
+      "eTag": "\u0022674fb560-12e6\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/disruptor_disruptor_electromagnetic_repulsion.png": {
+      "sha256": "acf0a4fe94af97931efe466ac81e9e2cd4faf873fd7dea35d1731e736a3d736d",
+      "eTag": "\u0022674fb55f-856c\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:23 GMT"
+    },
+    "assets/heroes/nyx_assassin.png": {
+      "sha256": "2a2e875062eddcfbe93e9a342a02a23c20bb033d05cf2b36b1bc376b09ad2e76",
+      "eTag": "\u0022674fb561-fb57\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:25 GMT"
+    },
+    "assets/minimap/nyx_assassin.png": {
+      "sha256": "a1d821e847d635ea3218786e715849100b98deed086fe21696f0bf1b16848235",
+      "eTag": "\u0022674fb561-1472\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:25 GMT"
+    },
+    "assets/innates/nyx_assassin_nyx_assassin_scarab_metabolism.png": {
+      "sha256": "b1140ddca2bf1606b6f2a0d4835d2d70b4eb782aff33704c67dd1ca170142110",
+      "eTag": "\u00226afe022e-878d\u0022",
+      "lastModified": "Wed, 18 Nov 2026 19:53:18 GMT"
+    },
+    "assets/heroes/naga_siren.png": {
+      "sha256": "50b612f6c5a27096d3ba463583a636ce7f2a8bcb6e12cf68350c23b47f38beef",
+      "eTag": "\u0022674fb561-10225\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:25 GMT"
+    },
+    "assets/minimap/naga_siren.png": {
+      "sha256": "54b36ac2278b1572596b8a061c14dab8a1dd35dcdd79d88f5f30c51b60bd2e35",
+      "eTag": "\u0022674fb560-12e0\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/heroes/keeper_of_the_light.png": {
+      "sha256": "e590490ea0cca45a6d5b2009c44781d930301434d46f0d58b4011bdbc94f3f22",
+      "eTag": "\u0022674fb560-f5c7\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/keeper_of_the_light.png": {
+      "sha256": "1c1d7e0fc46ae2367d13f5aa93b7549051f2a5cf63be8e440db2d3bb7f970a8f",
+      "eTag": "\u0022674fb560-12d6\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/keeper_of_the_light_keeper_of_the_light_bright_speed.png": {
+      "sha256": "ca8de7d99841b97ebcd66ab5b6324398fa3e4215fc918b05f61c778956f5b8a3",
+      "eTag": "\u002269c322bf-806c\u0022",
+      "lastModified": "Tue, 24 Mar 2026 23:48:15 GMT"
+    },
+    "assets/heroes/wisp.png": {
+      "sha256": "2b7a2edc56d448ce03a90d340febe227a6d1371ea00b3536996344d0f844d23c",
+      "eTag": "\u0022674fb560-d2f0\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/wisp.png": {
+      "sha256": "06be70690e952c4890f19c31cfb36162bb68268fa81f5f1300b5509423322475",
+      "eTag": "\u0022674fb560-14b8\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/wisp_wisp_equilibrium.png": {
+      "sha256": "35114f6079d98fb8440886bc0fc7a56c693b8cc3c09bb09adc6fce30e323cd84",
+      "eTag": "\u002269c322bf-6898\u0022",
+      "lastModified": "Tue, 24 Mar 2026 23:48:15 GMT"
+    },
+    "assets/heroes/visage.png": {
+      "sha256": "be5ad4e6e9f91007486ae00c3568111f4c9df6d377e394f1ea5a798a85ef47ef",
+      "eTag": "\u0022674fb560-10d47\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/visage.png": {
+      "sha256": "d8f720a417f1c48d67702361c316b2c88af2c0e07209335563133c237d095b13",
+      "eTag": "\u0022674fb560-1445\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/visage_visage_silent_as_the_grave.png": {
+      "sha256": "be66ddd934701f84645875c8d26e12ae73c915cf40a53b753d455f9845e734cd",
+      "eTag": "\u0022674fb55f-6910\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:23 GMT"
+    },
+    "assets/heroes/slark.png": {
+      "sha256": "3bc8eaeef1348281cad6d80ef7c54171548f8d1e37cd6cd6c807102268a4dc37",
+      "eTag": "\u0022674fb560-14c9b\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/slark.png": {
+      "sha256": "e134649bab294d038720a5996d2236135be3b3809edda6fafb9eaafd924b1c02",
+      "eTag": "\u0022674fb560-14a7\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/slark_slark_essence_shift.png": {
+      "sha256": "0e7310c870b22df8cd4dd79947567b0144d4f07a6c71af8edeb84fbcdf12e985",
+      "eTag": "\u0022674fb55f-8799\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:23 GMT"
+    },
+    "assets/heroes/medusa.png": {
+      "sha256": "e4e6888611b72bf2d5c309dcf1ba09409740ba87972327ea20a5e157dd341bf0",
+      "eTag": "\u0022674fb560-13765\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/medusa.png": {
+      "sha256": "8f0bee6e3045b2a277887d0457dbab371bbf30b0d3e52fd13499bf3f040e97b5",
+      "eTag": "\u0022674fb560-159c\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/medusa_medusa_mana_shield.png": {
+      "sha256": "daa396a522a02f027927d36a76b3bd53f33dbe22990ea7b5fc3baa495e966ce3",
+      "eTag": "\u0022674fb55f-65ac\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:23 GMT"
+    },
+    "assets/heroes/troll_warlord.png": {
+      "sha256": "aba5a7ce1c0f043d20d726ae87cb5e9b88921a9f4ab14b1267cb2d3802cb58f5",
+      "eTag": "\u0022674fb560-11a48\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/troll_warlord.png": {
+      "sha256": "54530db05cdee1fc9509becfb220886d40bc830e8e9ce7856647c0988b020d89",
+      "eTag": "\u0022674fb561-130e\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:25 GMT"
+    },
+    "assets/innates/troll_warlord_troll_warlord_switch_stance.png": {
+      "sha256": "769bd6b7852d76a4720ec7a1e5c5e7c00c3d226e14ebcef95a24d78a1f560a22",
+      "eTag": "\u0022674fb55f-86fb\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:23 GMT"
+    },
+    "assets/heroes/centaur.png": {
+      "sha256": "f9c3217cf10c0d56fd9666c90e46aada91b11c058d2fa201286c2cc4e96de484",
+      "eTag": "\u0022674fb560-fec0\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/centaur.png": {
+      "sha256": "cbe2085ebd1d48c38a5bded20cc95a2be68598c02c83cca2ec5c6ec483c556c9",
+      "eTag": "\u0022674fb560-1441\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/heroes/magnataur.png": {
+      "sha256": "5fc60017a6b6f22884fa1ea7bd29e231e41a677c8403056a6185bae26116befd",
+      "eTag": "\u0022674fb560-10d2e\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/magnataur.png": {
+      "sha256": "0d2da0fa3bb9c140c609322c0816fcec89c6e75687672aafd048b723568b2af2",
+      "eTag": "\u0022674fb560-1513\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/magnataur_magnataur_solid_core.png": {
+      "sha256": "cdeddc0e0e884951d78bbb4311520abf524408359ef079f7fe7d060adeac6544",
+      "eTag": "\u002269c322bf-90bd\u0022",
+      "lastModified": "Tue, 24 Mar 2026 23:48:15 GMT"
+    },
+    "assets/heroes/shredder.png": {
+      "sha256": "eb575910042e55ade7bbd825a89b71e62a67fe1d8f656371975a617f3ae8b871",
+      "eTag": "\u0022674fb560-11c37\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/shredder.png": {
+      "sha256": "d453bd3198bfaa29e24d2dd731c3678b8c22346d37a9d5076dd9f36ce1883b55",
+      "eTag": "\u0022674fb560-1424\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/shredder_shredder_exposure_therapy.png": {
+      "sha256": "d0665cb896b8c529e792e116d7d6d9a1de44a8448c5b2c9d7c71cb1069faf856",
+      "eTag": "\u00226afe022e-8283\u0022",
+      "lastModified": "Wed, 18 Nov 2026 19:53:18 GMT"
+    },
+    "assets/heroes/bristleback.png": {
+      "sha256": "59ed8e52bc5bb4cde02fb1b82175c0d468e9b042edc808ee0ea02652dce76bbf",
+      "eTag": "\u0022674fb560-112a7\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/bristleback.png": {
+      "sha256": "ecc9c8356c5c3ca3de3ce4ff7a2827fd03e9719adb311c7d68583065b8d354b0",
+      "eTag": "\u0022674fb560-14dd\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/heroes/tusk.png": {
+      "sha256": "e88a2928724d94ea343b6131a4faa2455cc703eac70e7815489009f3aac07845",
+      "eTag": "\u0022674fb560-1106d\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/tusk.png": {
+      "sha256": "7b705b5020b041a106f8a561a1e37d7695356b4e2220e48705f35b856fa20b17",
+      "eTag": "\u0022674fb561-14f4\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:25 GMT"
+    },
+    "assets/innates/tusk_tusk_bitter_chill.png": {
+      "sha256": "39385595658c40c64496d70ff9c16bbe6cf4f2d6f2e0390ccad22740e140b599",
+      "eTag": "\u002269c322bf-7e46\u0022",
+      "lastModified": "Tue, 24 Mar 2026 23:48:15 GMT"
+    },
+    "assets/heroes/skywrath_mage.png": {
+      "sha256": "960fe5690d10301dd962c949bf9c0d912a13fa9fe72e0d8d4a38c4ce201cf1dd",
+      "eTag": "\u0022674fb560-12b81\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/skywrath_mage.png": {
+      "sha256": "3c613f26f33fd1c4a48698d31dd8a8e1a3fa12438e5b14eafbbac9b7dfa7a3ea",
+      "eTag": "\u0022674fb560-1b05\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/skywrath_mage_skywrath_mage_shield_of_the_scion.png": {
+      "sha256": "8c4d3707d7ec22335a02baa8d19edfd4f2525e80c9b5b63f443e3d531a10bb44",
+      "eTag": "\u0022674fb55f-7782\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:23 GMT"
+    },
+    "assets/heroes/abaddon.png": {
+      "sha256": "4282e105a2b665002d1e22cc97c27b175b5bfc9d387886d09ac8f273a054f20c",
+      "eTag": "\u0022674fb560-d1b3\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/abaddon.png": {
+      "sha256": "0273840ac02d8860e5210056b4229afe20c16a16b4abcc6f9f4b94165adf6989",
+      "eTag": "\u0022674fb560-1b05\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/abaddon_abaddon_withering_mist.png": {
+      "sha256": "e9a356c43e00dc653f65d5215d49e696e1b61681b3360358faeb41c927c1514c",
+      "eTag": "\u002269c322bf-64a8\u0022",
+      "lastModified": "Tue, 24 Mar 2026 23:48:15 GMT"
+    },
+    "assets/heroes/elder_titan.png": {
+      "sha256": "0bad343555f0dc362fb2f2fa44d495fd45e5d0eee72b9d1f6862a2156bbe28e8",
+      "eTag": "\u0022674fb560-1371b\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/elder_titan.png": {
+      "sha256": "cac7fda35d54c3a44f3f5c612a5937923e529293ea3ca65e1c9bae96d2c49150",
+      "eTag": "\u0022674fb561-1b05\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:25 GMT"
+    },
+    "assets/heroes/legion_commander.png": {
+      "sha256": "40dcaf69610d5c126fa57efd59a627883f8a7cdf6e57168a83ba0c778550ef1b",
+      "eTag": "\u0022674fb560-1084d\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/legion_commander.png": {
+      "sha256": "29c4e6492e48357b94658e17ad3a8e1573bf8d87a7ff60576be3b19b13b82257",
+      "eTag": "\u0022674fb560-1b05\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/legion_commander_legion_commander_outfight_them.png": {
+      "sha256": "cd9156b6f5d3d08bae65b507c048df927457968d95b3920acc866f6d61f03e61",
+      "eTag": "\u002269c7063c-9113\u0022",
+      "lastModified": "Fri, 27 Mar 2026 22:35:40 GMT"
+    },
+    "assets/heroes/techies.png": {
+      "sha256": "6f09a52f38c2681f0a1d6ce29750884726435455d9850c3ba582cf2c96747a42",
+      "eTag": "\u0022674fb560-1260d\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/techies.png": {
+      "sha256": "5564a9e91f80d59e4f374db13e796053e4759e9729552b5f972c00c847593823",
+      "eTag": "\u0022674fb560-1b05\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/techies_techies_mutually_assured_destruction.png": {
+      "sha256": "85170960717d3cf7620df5816159ee8eee4f4932dcdcb53712102a4c0f7a5ee5",
+      "eTag": "\u002269c322bf-69eb\u0022",
+      "lastModified": "Tue, 24 Mar 2026 23:48:15 GMT"
+    },
+    "assets/heroes/ember_spirit.png": {
+      "sha256": "f0d2a34608655f8a5c610e6a67e38748314d846f41d47e3a1ec34bc3ad6ea09d",
+      "eTag": "\u0022674fb560-db70\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/ember_spirit.png": {
+      "sha256": "ff043b3410d6413a309597dbdc21fbbeb1d620276a1f707dee3f4887636e85af",
+      "eTag": "\u0022674fb561-1b05\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:25 GMT"
+    },
+    "assets/heroes/earth_spirit.png": {
+      "sha256": "b94a84217ff937e617b9d8b21a1d5f56bbd8e0e26ae0dbac526eb5f2f66b6a46",
+      "eTag": "\u0022674fb561-d83c\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:25 GMT"
+    },
+    "assets/minimap/earth_spirit.png": {
+      "sha256": "28c21e76753816eb8c371328b81542f42489d3702191c8661fb7f35556df5c27",
+      "eTag": "\u0022674fb561-1b05\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:25 GMT"
+    },
+    "assets/innates/earth_spirit_earth_spirit_stone_caller.png": {
+      "sha256": "f7985e0aed63c0fba4ee8fcf7ee8196373599e4707fce1b45397e836177e8bc8",
+      "eTag": "\u0022674fb55f-79dd\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:23 GMT"
+    },
+    "assets/heroes/abyssal_underlord.png": {
+      "sha256": "167a0372ae5c431bf746b13d9e8e4234e25907f52072ebd58d357a3a77792b15",
+      "eTag": "\u0022674fb560-138c0\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/abyssal_underlord.png": {
+      "sha256": "16f78ccb723bc856b8a1a267298036dc73ac19375566445ae464658a6c82602e",
+      "eTag": "\u0022674fb560-141b\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/heroes/terrorblade.png": {
+      "sha256": "1dc33fba18eec4c735811400f98f56ca3d55f16160ad912c00d76f8bcb31d251",
+      "eTag": "\u0022674fb560-1039a\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/terrorblade.png": {
+      "sha256": "39f6b49cca3ae3670b627faadfe670d3776b43e8661f25db1322ca1ed3cbbdbe",
+      "eTag": "\u0022674fb560-1b05\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/heroes/phoenix.png": {
+      "sha256": "142aac171b38a581ddf5ad3805d6c04a4b05ada58023f8c1ffbfd380185b481d",
+      "eTag": "\u0022674fb560-10c29\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/phoenix.png": {
+      "sha256": "8ec5ba8259a3ceac9c8b3caa46723ee681989845795dda1526a7490e0ea72b7a",
+      "eTag": "\u0022674fb560-1b05\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/phoenix_phoenix_dying_light.png": {
+      "sha256": "fdc062c3933e1b0fd1f7efe3c1390c434d58a1b83a9298bc29337a550e72d884",
+      "eTag": "\u002269c322bf-6000\u0022",
+      "lastModified": "Tue, 24 Mar 2026 23:48:15 GMT"
+    },
+    "assets/heroes/oracle.png": {
+      "sha256": "9ded7e15e29dc6904d3da4820aee46cf4f8a901f6d78abfc95c6301c4adc078e",
+      "eTag": "\u0022674fb560-1bb7f\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/oracle.png": {
+      "sha256": "b3f2a409ebc6184f0b62edd0172e6143a8391c3f82faf8fa1d737d0d8766009c",
+      "eTag": "\u0022674fb561-1b05\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:25 GMT"
+    },
+    "assets/heroes/winter_wyvern.png": {
+      "sha256": "23ebf845f662ab7784884a74e4f503a07904b01461d7bbc8d4730e0449dc89d2",
+      "eTag": "\u0022674fb560-11f91\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/winter_wyvern.png": {
+      "sha256": "9ff7babedb53857f54f85f40000c92f11dc2ebccfb76c5f9d5a6e92ba645ffe3",
+      "eTag": "\u0022674fb560-14ba\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/winter_wyvern_winter_wyvern_eldwurms_edda.png": {
+      "sha256": "5f8487bc9768c218187a4640b22c4db73dc74c5e202edb88dc325f45581f24af",
+      "eTag": "\u002269c322bf-7f6c\u0022",
+      "lastModified": "Tue, 24 Mar 2026 23:48:15 GMT"
+    },
+    "assets/heroes/arc_warden.png": {
+      "sha256": "4df3b186bb0bac2f9a4a3eb9ea6ca6769c1d9397afe8cdab09b209fac9c0f228",
+      "eTag": "\u0022674fb560-1381f\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/arc_warden.png": {
+      "sha256": "34f33c7f9612362cc4ba0126ce972afd70a0485c4df68eb4a4fc1e630cebcf4d",
+      "eTag": "\u0022674fb560-1399\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/arc_warden_arc_warden_runic_infusion.png": {
+      "sha256": "851b175505d2c1ffc8bfac61ecbe5d8609171a8b282c0937dbd506b56ed1d097",
+      "eTag": "\u002269c322bf-7d22\u0022",
+      "lastModified": "Tue, 24 Mar 2026 23:48:15 GMT"
+    },
+    "assets/heroes/monkey_king.png": {
+      "sha256": "52befefec39cadb305fda0545ff9f76e85a0a1f33476392e108dafb6f6101527",
+      "eTag": "\u0022674fb560-1188c\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/monkey_king.png": {
+      "sha256": "5f0d1c7cf3708f0c9ecf63eea23de89f06c2d67e3a2e5c975f2db7f5eb1b6084",
+      "eTag": "\u0022674fb560-14f7\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/monkey_king_monkey_king_mischief.png": {
+      "sha256": "7b6755a32f5295b7c328956f3ff0dddce905371161cc5d3b83b76b0cc1e1e84c",
+      "eTag": "\u0022674fb55f-8232\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:23 GMT"
+    },
+    "assets/heroes/dark_willow.png": {
+      "sha256": "bd50b13cb5e43054313ee5ecc69d0ceb564f1b9a601f38652e53a9de2cd07a23",
+      "eTag": "\u0022674fb560-fe90\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/dark_willow.png": {
+      "sha256": "47bbbc8be4ce9aa026dfd1c691a8567d5aa429e2152cf5a4edd443c0b3abb833",
+      "eTag": "\u0022674fb560-e8a\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/heroes/pangolier.png": {
+      "sha256": "bcfd3da12516742fa225f47b269e9496f33f1563a60713609716d135c491b7b3",
+      "eTag": "\u0022674fb560-f3e5\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/pangolier.png": {
+      "sha256": "84b05956389dc96ff662751b077e7c0c722eebb5ce13e8a8181ef8cf65ef155c",
+      "eTag": "\u0022674fb561-1417\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:25 GMT"
+    },
+    "assets/innates/pangolier_pangolier_fortune_favors_the_bold.png": {
+      "sha256": "276c613b069733e2b58bcd67b57c26898940ebc2ae4ed118814e460d2e3b60f7",
+      "eTag": "\u002269c322bf-80ad\u0022",
+      "lastModified": "Tue, 24 Mar 2026 23:48:15 GMT"
+    },
+    "assets/heroes/grimstroke.png": {
+      "sha256": "eddcead554817fb54383bdeffc8387832073e39024992d9dcaa30898c710d10d",
+      "eTag": "\u0022674fb560-11395\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/grimstroke.png": {
+      "sha256": "0853c85502906f27f5bdcf449b914d79ca952e85af78b8cd54e1bbbaa7177191",
+      "eTag": "\u0022674fb560-ff9\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/grimstroke_grimstroke_ink_trail.png": {
+      "sha256": "2f4ec34b91845eaa9e17fde65a1e81192bac9c6f5e8adf89357cb04109d47ec4",
+      "eTag": "\u0022674fb55f-7801\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:23 GMT"
+    },
+    "assets/heroes/hoodwink.png": {
+      "sha256": "2ad15c1d2deb8e82ff69ee96166a5afd05885803f871c0da7cdcba99d0f0040f",
+      "eTag": "\u0022674fb560-106a5\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/hoodwink.png": {
+      "sha256": "54bf5ea6bb3802901eb963a94e9fb3ea0e103ac1bf5dc282118689de38bd4b77",
+      "eTag": "\u0022674fb560-1541\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/hoodwink_hoodwink_mistwoods_wayfarer.png": {
+      "sha256": "7c8a47319ea5891262eac5ebb5357f5a20aafec20e0564ae1405b64353f57061",
+      "eTag": "\u00226afe022e-7a27\u0022",
+      "lastModified": "Wed, 18 Nov 2026 19:53:18 GMT"
+    },
+    "assets/heroes/void_spirit.png": {
+      "sha256": "43cf7b1e5f4aa0d8b2e5bde747e927ef28b3d9b6c2e5df82d730237c6de0bd52",
+      "eTag": "\u0022674fb560-10580\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/void_spirit.png": {
+      "sha256": "af1ee4421e9578552f00335f068da71c0406369be5dc595260a1688a4da2bf45",
+      "eTag": "\u0022674fb560-16a7\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/void_spirit_void_spirit_intrinsic_edge.png": {
+      "sha256": "bdcbea83c3e226f3802097812a6d00af57ebf6791540c0b18d1bfc104fb52a8f",
+      "eTag": "\u00226afe022e-75c3\u0022",
+      "lastModified": "Wed, 18 Nov 2026 19:53:18 GMT"
+    },
+    "assets/heroes/snapfire.png": {
+      "sha256": "7f09114864aba65189d7e0ee3deef03ce58ae90614e81cbafb5bcc91cec48cd8",
+      "eTag": "\u0022674fb560-e44c\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/snapfire.png": {
+      "sha256": "3a5eb019956610635f8ee732fabdd1687bf01bc70e48d30cfe499833abadd54c",
+      "eTag": "\u0022674fb560-131e\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/snapfire_snapfire_boomstick.png": {
+      "sha256": "617ff3b949c1e2569bf74c01b888c05cb041c15ee5d77a6db343bb0e99f40349",
+      "eTag": "\u00226afe022e-69d3\u0022",
+      "lastModified": "Wed, 18 Nov 2026 19:53:18 GMT"
+    },
+    "assets/heroes/mars.png": {
+      "sha256": "35f0eba3f689d3946a4fd34b003b6c434ba19c54b95ffb907354c6d3a70f0ac0",
+      "eTag": "\u0022674fb560-e61a\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/mars.png": {
+      "sha256": "4d83401e2c8ccf19178c252a9ce22c895537b8b1b93fda0351841e5a0fc5b506",
+      "eTag": "\u0022674fb560-1b05\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/heroes/ringmaster.png": {
+      "sha256": "78dcf87ba363828f133f143836b02568daf0711a117f68b528a55ec3f8310f79",
+      "eTag": "\u0022674fb560-cb28\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/ringmaster.png": {
+      "sha256": "d2aecc93314e0bd09ecadb7acbc2e19cfd38d57a4ddafd67f18bf485977dbb23",
+      "eTag": "\u0022674fb560-1e27\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/ringmaster_ringmaster_dark_carnival_souvenirs.png": {
+      "sha256": "7d1bc170b1a92e05b1fc2e49ff4111b1a76d602614c1f00ae1d4363e91f757e4",
+      "eTag": "\u002269c322bf-75dc\u0022",
+      "lastModified": "Tue, 24 Mar 2026 23:48:15 GMT"
+    },
+    "assets/heroes/dawnbreaker.png": {
+      "sha256": "d7aefe3ffb966e40d5c1fe560dc8ec1cf272f74f53a3150d80c8e534edb06a02",
+      "eTag": "\u0022674fb561-110df\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:25 GMT"
+    },
+    "assets/minimap/dawnbreaker.png": {
+      "sha256": "89440401b89777512925ec724614e4da879c0e341ae644f57f1e5003b6a8b80e",
+      "eTag": "\u0022674fb560-14fa\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/heroes/marci.png": {
+      "sha256": "96116ad1b05b55f29f1dd2daa575dcd75edbb2bb6e71cead7cffbbc992392cdc",
+      "eTag": "\u0022674fb560-e85d\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/marci.png": {
+      "sha256": "0b10512dcc099675cca43e4a0e4803beb096c40443e31efe96d058c85244d97c",
+      "eTag": "\u0022674fb560-13ee\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/marci_marci_special_delivery.png": {
+      "sha256": "0d2658aa4f6cd9ef4738f82514ebb97c4c8771a5b90af87ee21e09b6bc6617ad",
+      "eTag": "\u002267b52ad2-9798\u0022",
+      "lastModified": "Wed, 19 Feb 2025 00:50:26 GMT"
+    },
+    "assets/heroes/primal_beast.png": {
+      "sha256": "f1b03b440349bbb9b5b7d0c88967d2584846137c2781775c23b6e6e74181c3af",
+      "eTag": "\u0022674fb560-1259c\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/minimap/primal_beast.png": {
+      "sha256": "74e3cbff72a6f625842ebe82878a458e24f06ef0b3897b501a2381badcbf895e",
+      "eTag": "\u0022674fb560-1cad\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/heroes/muerta.png": {
+      "sha256": "b4d66833aec595c586d6a15eb25ba35d7aa441b4b717ab79ae17ae801dbdabea",
+      "eTag": "\u0022674fb561-10eae\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:25 GMT"
+    },
+    "assets/minimap/muerta.png": {
+      "sha256": "a18f13d0c5e25fe2605cd97cb5d7e16260953c5e811a3bca1e3ba8e5c5051d5e",
+      "eTag": "\u0022674fb560-137e\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/muerta_muerta_supernatural.png": {
+      "sha256": "f2770a52cd9561b5b8c0b5966ed486856c1fff3878554c7b32d18787e1e54a47",
+      "eTag": "\u002269c322bf-83f6\u0022",
+      "lastModified": "Tue, 24 Mar 2026 23:48:15 GMT"
+    },
+    "assets/heroes/kez.png": {
+      "sha256": "7c816d8d306e7250fe125511c8e25018130118f39b99509196a1c0dff8dfd231",
+      "eTag": "\u002267b52ad2-f10a\u0022",
+      "lastModified": "Wed, 19 Feb 2025 00:50:26 GMT"
+    },
+    "assets/minimap/kez.png": {
+      "sha256": "b63c7814cfaec310faac91e237e0eeb99e46fef481b3ddd29d6a054b80fa201d",
+      "eTag": "\u0022674fb560-1609\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/kez_kez_switch_weapons.png": {
+      "sha256": "851bfe43fb9864511b6316310d9374483003b5c7b64aa0b2620a27141160b309",
+      "eTag": "\u002269c322bf-3da7\u0022",
+      "lastModified": "Tue, 24 Mar 2026 23:48:15 GMT"
+    },
+    "assets/heroes/largo.png": {
+      "sha256": "5fa1ff41035b6d84886275c88df4f446a376e742d744509488291181a845fa78",
+      "eTag": "\u00226940a2da-fd9d\u0022",
+      "lastModified": "Tue, 16 Dec 2025 00:07:54 GMT"
+    },
+    "assets/minimap/largo.png": {
+      "sha256": "e32ec67f376819a981c3e994fb2e26e1765fa5ba3c99be549f13b6aafa72988b",
+      "eTag": "\u00226940a2da-aff\u0022",
+      "lastModified": "Tue, 16 Dec 2025 00:07:54 GMT"
+    },
+    "assets/innates/largo_largo_encore.png": {
+      "sha256": "a7a71644f3b38475810240a115635faa08534cbee1f5e23e32a5ce9a222dd729",
+      "eTag": "\u00226afe022e-777a\u0022",
+      "lastModified": "Wed, 18 Nov 2026 19:53:18 GMT"
+    },
+    "assets/innates/innate_icon.png": {
+      "sha256": "9fac9c18a33c52b2f30b362d815d5fb8191d8b67a44bac901af8798d5d5c3e01",
+      "eTag": "\u0022674fb560-42fe\u0022",
+      "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    }
+  }
 }

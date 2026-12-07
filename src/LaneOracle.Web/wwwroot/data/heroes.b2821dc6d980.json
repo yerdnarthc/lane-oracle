@@ -1,0 +1,3922 @@
+{
+  "schemaVersion": 1,
+  "patch": "7.42a",
+  "statsWindow": "patch",
+  "sampleSize": 101093,
+  "generatedAt": "2026-12-07T20:39:50.8333042+00:00",
+  "source": "Valve datafeed \u002B dotaconstants \u002B OpenDota Herald-Ancient (avg_rank_tier 10-69, lobby_type 7)",
+  "heroes": [
+    {
+      "id": 1,
+      "slug": "antimage",
+      "name": "Anti-Mage",
+      "primaryAttribute": "Agility",
+      "positions": {
+        "primary": "Pos1",
+        "flex": []
+      },
+      "traits": [
+        "Escape",
+        "Pusher"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/antimage.png",
+      "minimapIcon": "assets/minimap/antimage.png",
+      "meta": {
+        "winRate": 48.02,
+        "matches": 355078
+      },
+      "innateAbility": {
+        "name": "Persecutor",
+        "icon": "assets/innates/innate_icon.png",
+        "description": "Attacks slow enemies based on how much mana they are missing. Min slow at %mana_threshold%%% mana, up to max slow at 0%% mana. No effect if enemy is above %mana_threshold%%% mana."
+      },
+      "coachingHook": "Punishes high-mana cores and splits the map until Battle Fury timings take over."
+    },
+    {
+      "id": 2,
+      "slug": "axe",
+      "name": "Axe",
+      "primaryAttribute": "Strength",
+      "positions": {
+        "primary": "Pos3",
+        "flex": []
+      },
+      "traits": [
+        "Initiator",
+        "Frontline",
+        "HardCC",
+        "Waveclear"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/axe.png",
+      "minimapIcon": "assets/minimap/axe.png",
+      "meta": {
+        "winRate": 49.75,
+        "matches": 408137
+      },
+      "innateAbility": {
+        "name": "One Man Army",
+        "icon": "assets/innates/axe_axe_one_man_army.png",
+        "description": "Axe gains Strength based on %armor_pct_as_strength%%% of his Armor as long as there are no allied heroes within %radius% distance from Axe.  The effect fades over %bonus_linger_duration%s after approaching an ally."
+      },
+      "coachingHook": "Blink Call pierces debuff immunity to lock down evasive cores and snowball lanes."
+    },
+    {
+      "id": 3,
+      "slug": "bane",
+      "name": "Bane",
+      "primaryAttribute": "Universal",
+      "positions": {
+        "primary": "Pos5",
+        "flex": [
+          "Pos4"
+        ]
+      },
+      "traits": [
+        "HardCC",
+        "Save"
+      ],
+      "complexity": 2,
+      "noMicro": true,
+      "portrait": "assets/heroes/bane.png",
+      "minimapIcon": "assets/minimap/bane.png",
+      "meta": {
+        "winRate": 48.99,
+        "matches": 73947
+      },
+      "innateAbility": {
+        "name": "Ichor of Nyctasha",
+        "icon": "assets/innates/bane_bane_ichor_of_nyctasha.png",
+        "description": "Every time Bane kills an enemy hero or they die under the effect of Bane\u0027s debuff, they receive a Terror for the rest of the game that decreases their status resistance to Bane\u0027s subsequent debuffs."
+      },
+      "coachingHook": "BKB-piercing Fiend\u0027s Grip and Nightmare neutralize one enemy core every fight."
+    },
+    {
+      "id": 4,
+      "slug": "bloodseeker",
+      "name": "Bloodseeker",
+      "primaryAttribute": "Agility",
+      "positions": {
+        "primary": "Pos1",
+        "flex": [
+          "Pos2",
+          "Pos3"
+        ]
+      },
+      "traits": [
+        "Burst",
+        "Frontline"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/bloodseeker.png",
+      "minimapIcon": "assets/minimap/bloodseeker.png",
+      "meta": {
+        "winRate": 52.41,
+        "matches": 117095
+      },
+      "innateAbility": {
+        "name": "Sanguivore",
+        "icon": "assets/innates/bloodseeker_bloodseeker_sanguivore.png",
+        "description": "Bloodseeker restores some life when he kills a unit, equal to %base_heal% health plus a percentage of the units max health.\u003Cbr\u003E\u003Cbr\u003ERestores for half values if an ally kills a nearby enemy hero."
+      },
+      "coachingHook": "Rupture halts high-mobility cores and fuels relentless mid-game skirmishes."
+    },
+    {
+      "id": 5,
+      "slug": "crystal_maiden",
+      "name": "Crystal Maiden",
+      "primaryAttribute": "Intelligence",
+      "positions": {
+        "primary": "Pos5",
+        "flex": [
+          "Pos4"
+        ]
+      },
+      "traits": [
+        "HardCC",
+        "Waveclear",
+        "Burst"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/crystal_maiden.png",
+      "minimapIcon": "assets/minimap/crystal_maiden.png",
+      "meta": {
+        "winRate": 52.69,
+        "matches": 399789
+      },
+      "innateAbility": {
+        "name": "Glacial Guard",
+        "icon": "assets/innates/crystal_maiden_crystal_maiden_glacial_guard.png",
+        "description": "A portion of the mana Crystal Maiden spends on her abilities is converted into a physical barrier."
+      },
+      "coachingHook": "Global mana aura accelerates spell-heavy lanes while Frostbite locks down mobile cores."
+    },
+    {
+      "id": 6,
+      "slug": "drow_ranger",
+      "name": "Drow Ranger",
+      "primaryAttribute": "Agility",
+      "positions": {
+        "primary": "Pos1",
+        "flex": []
+      },
+      "traits": [
+        "Burst",
+        "Pusher"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/drow_ranger.png",
+      "minimapIcon": "assets/minimap/drow_ranger.png",
+      "meta": {
+        "winRate": 48.62,
+        "matches": 312032
+      },
+      "innateAbility": {
+        "name": "Precision Aura",
+        "icon": "assets/innates/drow_ranger_drow_ranger_trueshot.png",
+        "description": "Grants Drow bonus agility based on Drow\u0027s current agility and level. Nearby ranged heroes received %trueshot_agi_bonus_allies_pct%%% of the bonus agility."
+      },
+      "coachingHook": "Shreds high-armor targets from long range when protected by a reliable frontline."
+    },
+    {
+      "id": 7,
+      "slug": "earthshaker",
+      "name": "Earthshaker",
+      "primaryAttribute": "Strength",
+      "positions": {
+        "primary": "Pos4",
+        "flex": [
+          "Pos2",
+          "Pos3"
+        ]
+      },
+      "traits": [
+        "Initiator",
+        "HardCC",
+        "Burst",
+        "Waveclear"
+      ],
+      "complexity": 2,
+      "noMicro": true,
+      "portrait": "assets/heroes/earthshaker.png",
+      "minimapIcon": "assets/minimap/earthshaker.png",
+      "meta": {
+        "winRate": 50.52,
+        "matches": 510418
+      },
+      "innateAbility": {
+        "name": "Slugger",
+        "icon": "assets/innates/innate_icon.png",
+        "description": "Enemies killed with Enchant Totem or Earthshaker\u0027s other abilities are sent flying, dealing damage to enemies they hit."
+      },
+      "coachingHook": "Punishes clumped drafts and summons with chain stuns and game-turning Echo Slams."
+    },
+    {
+      "id": 8,
+      "slug": "juggernaut",
+      "name": "Juggernaut",
+      "primaryAttribute": "Agility",
+      "positions": {
+        "primary": "Pos1",
+        "flex": []
+      },
+      "traits": [
+        "Pusher",
+        "Escape",
+        "Burst"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/juggernaut.png",
+      "minimapIcon": "assets/minimap/juggernaut.png",
+      "meta": {
+        "winRate": 50.02,
+        "matches": 345803
+      },
+      "innateAbility": {
+        "name": "Bladeform",
+        "icon": "assets/innates/innate_icon.png",
+        "description": "Juggernaut gains a stack of Bladeform every %stack_gain_time%s that Juggernaut does not take damage. Each stack grants bonus base Agility and Movement Speed. Stacks fade after %linger_duration%s upon taking any damage."
+      },
+      "coachingHook": "Built-in magic immunity and Healing Ward enable safe lane pressure and early pushes."
+    },
+    {
+      "id": 9,
+      "slug": "mirana",
+      "name": "Mirana",
+      "primaryAttribute": "Agility",
+      "positions": {
+        "primary": "Pos4",
+        "flex": [
+          "Pos2",
+          "Pos5"
+        ]
+      },
+      "traits": [
+        "Initiator",
+        "Escape",
+        "Burst"
+      ],
+      "complexity": 2,
+      "noMicro": true,
+      "portrait": "assets/heroes/mirana.png",
+      "minimapIcon": "assets/minimap/mirana.png",
+      "meta": {
+        "winRate": 50.29,
+        "matches": 228962
+      },
+      "innateAbility": {
+        "name": "Celestial Quiver",
+        "icon": "assets/innates/mirana_mirana_celestial_quiver.png",
+        "description": "When a charge is available, Mirana\u0027s next attack will have bonus item potency and magic damage."
+      },
+      "coachingHook": "Global Moonlight Shadow enables smoke-free pickoffs and disengages across the map."
+    },
+    {
+      "id": 10,
+      "slug": "morphling",
+      "name": "Morphling",
+      "primaryAttribute": "Agility",
+      "positions": {
+        "primary": "Pos1",
+        "flex": [
+          "Pos2"
+        ]
+      },
+      "traits": [
+        "Escape",
+        "Burst",
+        "Pusher"
+      ],
+      "complexity": 3,
+      "noMicro": true,
+      "portrait": "assets/heroes/morphling.png",
+      "minimapIcon": "assets/minimap/morphling.png",
+      "meta": {
+        "winRate": 47.4,
+        "matches": 113902
+      },
+      "innateAbility": {
+        "name": "Ebb and Flow",
+        "icon": "assets/innates/morphling_morphling_ebb_and_flow.png",
+        "description": "Morphling receives bonus cast range and slow resistance based on his current Strength, and attack range and movement speed based on his current Agility. These bonuses persist if he is morphed into another hero."
+      },
+      "coachingHook": "Outscales physical carries with Attribute Shift survivability and high-value Morph targets."
+    },
+    {
+      "id": 11,
+      "slug": "nevermore",
+      "name": "Shadow Fiend",
+      "primaryAttribute": "Agility",
+      "positions": {
+        "primary": "Pos2",
+        "flex": [
+          "Pos1"
+        ]
+      },
+      "traits": [
+        "Burst",
+        "Waveclear",
+        "Pusher"
+      ],
+      "complexity": 2,
+      "noMicro": true,
+      "portrait": "assets/heroes/nevermore.png",
+      "minimapIcon": "assets/minimap/nevermore.png",
+      "meta": {
+        "winRate": 47.51,
+        "matches": 277961
+      },
+      "innateAbility": {
+        "name": "Necromastery",
+        "icon": "assets/innates/nevermore_nevermore_necromastery.png",
+        "description": "Shadow Fiend steals the soul from units he kills, gaining %necromastery_damage_per_soul% bonus damage per soul. Hero kills grant %souls_per_hero_kill% souls. On death, he releases %soul_release_tooltip%%% of them from bondage."
+      },
+      "coachingHook": "Dominates lane tempo with Raze waveclear and converts early leads into fast towers."
+    },
+    {
+      "id": 12,
+      "slug": "phantom_lancer",
+      "name": "Phantom Lancer",
+      "primaryAttribute": "Agility",
+      "positions": {
+        "primary": "Pos1",
+        "flex": []
+      },
+      "traits": [
+        "Escape",
+        "Pusher"
+      ],
+      "complexity": 2,
+      "noMicro": false,
+      "portrait": "assets/heroes/phantom_lancer.png",
+      "minimapIcon": "assets/minimap/phantom_lancer.png",
+      "meta": {
+        "winRate": 51.32,
+        "matches": 291314
+      },
+      "innateAbility": {
+        "name": "Illusory Armaments",
+        "icon": "assets/innates/phantom_lancer_phantom_lancer_illusory_armaments.png",
+        "description": "Whenever an illusion of Phantom Lancer is created, its outgoing damage cannot go below a fixed value for %duration% seconds."
+      },
+      "coachingHook": "Overwhelms single-target lineups once Diffusal and Manta illusions flood fights."
+    },
+    {
+      "id": 13,
+      "slug": "puck",
+      "name": "Puck",
+      "primaryAttribute": "Intelligence",
+      "positions": {
+        "primary": "Pos2",
+        "flex": []
+      },
+      "traits": [
+        "Initiator",
+        "Escape",
+        "HardCC",
+        "Waveclear"
+      ],
+      "complexity": 2,
+      "noMicro": true,
+      "portrait": "assets/heroes/puck.png",
+      "minimapIcon": "assets/minimap/puck.png",
+      "meta": {
+        "winRate": 47.91,
+        "matches": 70778
+      },
+      "innateAbility": {
+        "name": "Puckish",
+        "icon": "assets/innates/innate_icon.png",
+        "description": "Whenever Puck disjoints an attack, it restores %mana_and_health_restore_pct%%% of its max health and mana. Dodging a targeted spell projectile restores %dodged_spell_multiplier%x that amount. Does not apply to attacks by Towers."
+      },
+      "coachingHook": "Elusive tempo mid who traps mobile heroes inside Dream Coil and shoves dangerous waves."
+    },
+    {
+      "id": 14,
+      "slug": "pudge",
+      "name": "Pudge",
+      "primaryAttribute": "Strength",
+      "positions": {
+        "primary": "Pos4",
+        "flex": [
+          "Pos3",
+          "Pos2"
+        ]
+      },
+      "traits": [
+        "Initiator",
+        "Frontline",
+        "HardCC",
+        "Save"
+      ],
+      "complexity": 2,
+      "noMicro": true,
+      "portrait": "assets/heroes/pudge.png",
+      "minimapIcon": "assets/minimap/pudge.png",
+      "meta": {
+        "winRate": 49.38,
+        "matches": 738004
+      },
+      "innateAbility": {
+        "name": "Flesh Heap",
+        "icon": "assets/innates/pudge_pudge_innate_graft_flesh.png",
+        "description": "Pudge\u0027s skin thickens permanently every time he kills an enemy Hero, gaining %flesh_heap_strength_buff_amount% bonus Strength for each stack."
+      },
+      "coachingHook": "Meat Hook punishes poor positioning and Dismember pierces BKB to isolate key targets."
+    },
+    {
+      "id": 15,
+      "slug": "razor",
+      "name": "Razor",
+      "primaryAttribute": "Agility",
+      "positions": {
+        "primary": "Pos3",
+        "flex": [
+          "Pos1",
+          "Pos2"
+        ]
+      },
+      "traits": [
+        "Frontline",
+        "Waveclear"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/razor.png",
+      "minimapIcon": "assets/minimap/razor.png",
+      "meta": {
+        "winRate": 50.04,
+        "matches": 162733
+      },
+      "innateAbility": {
+        "name": "Unstable Current",
+        "icon": "assets/innates/razor_razor_unstable_current.png",
+        "description": "Passively increases Razor\u0027s movement speed."
+      },
+      "coachingHook": "Static Link drains right-click carries and forces awkward disengages in lane and mid-game."
+    },
+    {
+      "id": 16,
+      "slug": "sand_king",
+      "name": "Sand King",
+      "primaryAttribute": "Universal",
+      "positions": {
+        "primary": "Pos3",
+        "flex": [
+          "Pos2",
+          "Pos4"
+        ]
+      },
+      "traits": [
+        "Initiator",
+        "HardCC",
+        "Waveclear",
+        "Escape"
+      ],
+      "complexity": 2,
+      "noMicro": true,
+      "portrait": "assets/heroes/sand_king.png",
+      "minimapIcon": "assets/minimap/sand_king.png",
+      "meta": {
+        "winRate": 52.15,
+        "matches": 350962
+      },
+      "innateAbility": {
+        "name": "Caustic Finale",
+        "icon": "assets/innates/sand_king_sandking_caustic_finale.png",
+        "description": "Sand King\u0027s attacks inject a venom that causes enemy units to violently explode when they die that does a flat amount of damage and an additional amount based on the dying units max health."
+      },
+      "coachingHook": "Controls teamfight zones with Burrowstrike into Epicenter and rapid waveclear."
+    },
+    {
+      "id": 17,
+      "slug": "storm_spirit",
+      "name": "Storm Spirit",
+      "primaryAttribute": "Intelligence",
+      "positions": {
+        "primary": "Pos2",
+        "flex": []
+      },
+      "traits": [
+        "Initiator",
+        "Escape",
+        "Burst",
+        "Waveclear"
+      ],
+      "complexity": 2,
+      "noMicro": true,
+      "portrait": "assets/heroes/storm_spirit.png",
+      "minimapIcon": "assets/minimap/storm_spirit.png",
+      "meta": {
+        "winRate": 48.98,
+        "matches": 164946
+      },
+      "innateAbility": {
+        "name": "Galvanized",
+        "icon": "assets/innates/innate_icon.png",
+        "description": "Storm Spirit gains a charge of %mp_per_kill% mana regeneration per kill, and a charge every %level_divisor% levels. Loses %charges_per_death% charges per death. Additionally every time he gains a charge he also gains %perma_mp_per_kill% Mana Regen permanently."
+      },
+      "coachingHook": "Cross-map Ball Lightning pickoffs punish fragile backliners who lack instant lockdown."
+    },
+    {
+      "id": 18,
+      "slug": "sven",
+      "name": "Sven",
+      "primaryAttribute": "Strength",
+      "positions": {
+        "primary": "Pos1",
+        "flex": [
+          "Pos3"
+        ]
+      },
+      "traits": [
+        "Initiator",
+        "HardCC",
+        "Burst",
+        "Waveclear"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/sven.png",
+      "minimapIcon": "assets/minimap/sven.png",
+      "meta": {
+        "winRate": 51.44,
+        "matches": 314995
+      },
+      "innateAbility": {
+        "name": "Wrath of God",
+        "icon": "assets/innates/sven_sven_wrath_of_god.png",
+        "description": "Sven gains additional attack damage from Strength."
+      },
+      "coachingHook": "Cleave farm speed and God\u0027s Strength burst punish drafts light on kiting."
+    },
+    {
+      "id": 19,
+      "slug": "tiny",
+      "name": "Tiny",
+      "primaryAttribute": "Strength",
+      "positions": {
+        "primary": "Pos2",
+        "flex": [
+          "Pos4",
+          "Pos1",
+          "Pos3"
+        ]
+      },
+      "traits": [
+        "Initiator",
+        "HardCC",
+        "Burst",
+        "Pusher"
+      ],
+      "complexity": 2,
+      "noMicro": true,
+      "portrait": "assets/heroes/tiny.png",
+      "minimapIcon": "assets/minimap/tiny.png",
+      "meta": {
+        "winRate": 45.51,
+        "matches": 130219
+      },
+      "innateAbility": {
+        "name": "Insurmountable",
+        "icon": "assets/innates/tiny_tiny_insurmountable.png",
+        "description": "Tiny gains Status and Slow Resistance from Strength. Slow Resistance also reduces the impact of Attack Speed slows."
+      },
+      "coachingHook": "Avalanche-Toss burst deletes squishies early and sieges high ground with Tree Grab."
+    },
+    {
+      "id": 20,
+      "slug": "vengefulspirit",
+      "name": "Vengeful Spirit",
+      "primaryAttribute": "Agility",
+      "positions": {
+        "primary": "Pos5",
+        "flex": [
+          "Pos4",
+          "Pos3"
+        ]
+      },
+      "traits": [
+        "Initiator",
+        "HardCC",
+        "Save"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/vengefulspirit.png",
+      "minimapIcon": "assets/minimap/vengefulspirit.png",
+      "meta": {
+        "winRate": 53.36,
+        "matches": 239648
+      },
+      "innateAbility": {
+        "name": "Retribution",
+        "icon": "assets/innates/vengefulspirit_vengefulspirit_retribution.png",
+        "description": "Vengeful Spirit is considered both a ranged and a melee attacker to gain the respective bonuses.\u003Cbr\u003E\u003Cbr\u003EWhen killed by an enemy hero, Vengeful Spirit deals %bonus_damage%%% bonus damage to her killer until their next death. Only one debuff can exist at a time."
+      },
+      "coachingHook": "Swap saves caught cores or drags key enemies out of position through BKB."
+    },
+    {
+      "id": 21,
+      "slug": "windrunner",
+      "name": "Windranger",
+      "primaryAttribute": "Universal",
+      "positions": {
+        "primary": "Pos4",
+        "flex": [
+          "Pos2",
+          "Pos3",
+          "Pos1"
+        ]
+      },
+      "traits": [
+        "HardCC",
+        "Burst",
+        "Escape",
+        "Pusher"
+      ],
+      "complexity": 2,
+      "noMicro": true,
+      "portrait": "assets/heroes/windrunner.png",
+      "minimapIcon": "assets/minimap/windrunner.png",
+      "meta": {
+        "winRate": 49.81,
+        "matches": 462153
+      },
+      "innateAbility": {
+        "name": "Tailwind",
+        "icon": "assets/innates/windrunner_windrunner_tailwind.png",
+        "description": "Using an ability conjures a stacking Tailwind that gives Windranger a brief burst of movement speed. Movement speed bonus gradually starts fading halfway through the Tailwind duration.\n\nPassively increases Windranger\u0027s max movement speed."
+      },
+      "coachingHook": "Shackleshot pickoffs and Focus Fire pressure punish isolated heroes and unprotected towers."
+    },
+    {
+      "id": 22,
+      "slug": "zuus",
+      "name": "Zeus",
+      "primaryAttribute": "Intelligence",
+      "positions": {
+        "primary": "Pos2",
+        "flex": [
+          "Pos4"
+        ]
+      },
+      "traits": [
+        "Burst",
+        "Waveclear"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/zuus.png",
+      "minimapIcon": "assets/minimap/zuus.png",
+      "meta": {
+        "winRate": 49.36,
+        "matches": 326539
+      },
+      "innateAbility": {
+        "name": "Static Field",
+        "icon": "assets/innates/zuus_zuus_static_field.png",
+        "description": "Zeus shocks any enemy that he attacks or is hit with his abilities, causing damage equal to a percentage of their current health."
+      },
+      "coachingHook": "Global damage and true sight dismantle low-HP supports and invisibility-reliant cores."
+    },
+    {
+      "id": 23,
+      "slug": "kunkka",
+      "name": "Kunkka",
+      "primaryAttribute": "Strength",
+      "positions": {
+        "primary": "Pos2",
+        "flex": [
+          "Pos3"
+        ]
+      },
+      "traits": [
+        "Initiator",
+        "Frontline",
+        "HardCC",
+        "Waveclear"
+      ],
+      "complexity": 2,
+      "noMicro": true,
+      "portrait": "assets/heroes/kunkka.png",
+      "minimapIcon": "assets/minimap/kunkka.png",
+      "meta": {
+        "winRate": 50.98,
+        "matches": 155313
+      },
+      "innateAbility": {
+        "name": "Admiral\u0027s Rum",
+        "icon": "assets/innates/kunkka_kunkka_admirals_rum.png",
+        "description": "Damage from enemy heroes, buildings, or Roshan that would reduce Kunkka below %damage_threshold%%% threshold causes him to douse himself with The Admiral\u0027s Rum, receiving bonus movement speed and a delayed reaction to %ghostship_absorb%%% of incoming damage for %buff_duration%s."
+      },
+      "coachingHook": "X-Marks setups and Ghostship rum let your team force favorable mid-game brawls."
+    },
+    {
+      "id": 25,
+      "slug": "lina",
+      "name": "Lina",
+      "primaryAttribute": "Intelligence",
+      "positions": {
+        "primary": "Pos2",
+        "flex": [
+          "Pos1",
+          "Pos4"
+        ]
+      },
+      "traits": [
+        "Burst",
+        "Waveclear",
+        "Pusher"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/lina.png",
+      "minimapIcon": "assets/minimap/lina.png",
+      "meta": {
+        "winRate": 44.62,
+        "matches": 235230
+      },
+      "innateAbility": {
+        "name": "Slow Burn",
+        "icon": "assets/innates/lina_lina_slow_burn.png",
+        "description": "Lina\u0027s abilities deal an additional %burn_damage_pct%%% damage as burn damage over %burn_duration%s."
+      },
+      "coachingHook": "Relentless lane harass and Fiery Soul scaling melt both heroes and objectives."
+    },
+    {
+      "id": 26,
+      "slug": "lion",
+      "name": "Lion",
+      "primaryAttribute": "Intelligence",
+      "positions": {
+        "primary": "Pos5",
+        "flex": [
+          "Pos4"
+        ]
+      },
+      "traits": [
+        "HardCC",
+        "Burst"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/lion.png",
+      "minimapIcon": "assets/minimap/lion.png",
+      "meta": {
+        "winRate": 49.08,
+        "matches": 614100
+      },
+      "innateAbility": {
+        "name": "To Hell and Back",
+        "icon": "assets/innates/innate_icon.png",
+        "description": "Lion gains %debuff_amp%%% debuff duration after killing or assisting in a Hero kill while that Hero is dead.\u003Cbr\u003E\u003Cbr\u003ELion gains %spell_amp%%% spell amplification for %duration%s after respawning or resurrecting or until he gets a kill or assist."
+      },
+      "coachingHook": "Instant Hex and Earth Spike shut down elusive cores before they can press BKB."
+    },
+    {
+      "id": 27,
+      "slug": "shadow_shaman",
+      "name": "Shadow Shaman",
+      "primaryAttribute": "Intelligence",
+      "positions": {
+        "primary": "Pos5",
+        "flex": [
+          "Pos4"
+        ]
+      },
+      "traits": [
+        "HardCC",
+        "Pusher",
+        "Initiator"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/shadow_shaman.png",
+      "minimapIcon": "assets/minimap/shadow_shaman.png",
+      "meta": {
+        "winRate": 53.03,
+        "matches": 413544
+      },
+      "innateAbility": {
+        "name": "Fowl Play",
+        "icon": "assets/innates/shadow_shaman_shadow_shaman_fowl_play.png",
+        "description": "When taking lethal damage, Shadow Shaman receives a strong dispel and survives as a 1 HP chicken with increased movement speed. Incoming damage is reduced to zero for a short duration and additional chickens are created to confuse the enemy. Cooldown resets when Shadow Shaman respawns.\n\nDISPEL TYPE: Strong Dispel"
+      },
+      "coachingHook": "Double disable guarantees pickoffs while Mass Serpent Wards punish every won fight with towers."
+    },
+    {
+      "id": 28,
+      "slug": "slardar",
+      "name": "Slardar",
+      "primaryAttribute": "Strength",
+      "positions": {
+        "primary": "Pos3",
+        "flex": [
+          "Pos1"
+        ]
+      },
+      "traits": [
+        "Initiator",
+        "Frontline",
+        "HardCC"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/slardar.png",
+      "minimapIcon": "assets/minimap/slardar.png",
+      "meta": {
+        "winRate": 50.21,
+        "matches": 161079
+      },
+      "innateAbility": {
+        "name": "Seaborn Sentinel",
+        "icon": "assets/innates/innate_icon.png",
+        "description": "Slardar gains bonus movement speed, health regeneration, attack damage, and armor while in a puddle, trail, or river."
+      },
+      "coachingHook": "Corrosive Haze shreds armor for Roshan takes and punishes invisibility and tanky cores."
+    },
+    {
+      "id": 29,
+      "slug": "tidehunter",
+      "name": "Tidehunter",
+      "primaryAttribute": "Strength",
+      "positions": {
+        "primary": "Pos3",
+        "flex": []
+      },
+      "traits": [
+        "Initiator",
+        "Frontline",
+        "HardCC",
+        "Waveclear"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/tidehunter.png",
+      "minimapIcon": "assets/minimap/tidehunter.png",
+      "meta": {
+        "winRate": 49.9,
+        "matches": 226214
+      },
+      "innateAbility": {
+        "name": "Leviathan\u0027s Catch",
+        "icon": "assets/innates/tidehunter_tidehunter_leviathans_catch.png",
+        "description": "Whenever an enemy hero is killed by Tidehunter or dies under his debuffs, a fish appears in their place; Tidehunter can eat the fish to permanently gain %fish_health_bonus% Health, %fish_attack_range% Attack Range, and %fish_damage_block% Bonus Damage Block.\u003Cbr\u003E\u003Cbr\u003ETidehunter eats a free fish every time he reaches an even hero level."
+      },
+      "coachingHook": "Kraken Shell shrugs off lane pressure and Ravage resets or wins every major teamfight."
+    },
+    {
+      "id": 30,
+      "slug": "witch_doctor",
+      "name": "Witch Doctor",
+      "primaryAttribute": "Intelligence",
+      "positions": {
+        "primary": "Pos5",
+        "flex": [
+          "Pos4"
+        ]
+      },
+      "traits": [
+        "HardCC",
+        "Burst"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/witch_doctor.png",
+      "minimapIcon": "assets/minimap/witch_doctor.png",
+      "meta": {
+        "winRate": 51.96,
+        "matches": 465086
+      },
+      "innateAbility": {
+        "name": "Gris-Gris",
+        "icon": "assets/innates/innate_icon.png",
+        "description": "Witch Doctor gets a Gris-Gris, an item that cannot be dropped or placed in the backpack. When the owner dies, %death_gold_lost_reduction_pct_tooltip%%% of the gold lost from death is added to the item, and will be refunded when the item is consumed. The value of the Gris-Gris is increased by 1 every %gold_tick_interval_tooltip%s. \u003Cbr\u003E\u003Cbr\u003E Right-click to consume and permanently remove the item."
+      },
+      "coachingHook": "Maledict and Death Ward punish low-interrupt lineups with massive teamfight damage."
+    },
+    {
+      "id": 31,
+      "slug": "lich",
+      "name": "Lich",
+      "primaryAttribute": "Intelligence",
+      "positions": {
+        "primary": "Pos5",
+        "flex": []
+      },
+      "traits": [
+        "Burst",
+        "Waveclear",
+        "Save"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/lich.png",
+      "minimapIcon": "assets/minimap/lich.png",
+      "meta": {
+        "winRate": 53.07,
+        "matches": 283517
+      },
+      "innateAbility": {
+        "name": "Sacrifice",
+        "icon": "assets/innates/lich_lich_death_charge.png",
+        "description": "Sacrifice an allied creep to convert its current health into mana for Lich and give Lich its experience bounty.\u003Cbr\u003E\u003Cbr\u003EBegins the game on cooldown and with no charges."
+      },
+      "coachingHook": "Frost Shield protects frontline cores while Chain Frost punishes grouped melee fights."
+    },
+    {
+      "id": 32,
+      "slug": "riki",
+      "name": "Riki",
+      "primaryAttribute": "Agility",
+      "positions": {
+        "primary": "Pos1",
+        "flex": [
+          "Pos4"
+        ]
+      },
+      "traits": [
+        "Escape",
+        "Burst"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/riki.png",
+      "minimapIcon": "assets/minimap/riki.png",
+      "meta": {
+        "winRate": 54.11,
+        "matches": 336359
+      },
+      "innateAbility": {
+        "name": "Backstab",
+        "icon": "assets/innates/riki_riki_innate_backstab.png",
+        "description": "Every time Riki strikes his enemy from behind, he deals additional bonus damage equal to a multiple of his Agility and his attack has increased Item Potency."
+      },
+      "coachingHook": "Smoke Screen silences spell-reliant backliners and forces constant enemy detection spend."
+    },
+    {
+      "id": 33,
+      "slug": "enigma",
+      "name": "Enigma",
+      "primaryAttribute": "Universal",
+      "positions": {
+        "primary": "Pos3",
+        "flex": [
+          "Pos4"
+        ]
+      },
+      "traits": [
+        "Initiator",
+        "HardCC",
+        "Pusher"
+      ],
+      "complexity": 2,
+      "noMicro": false,
+      "portrait": "assets/heroes/enigma.png",
+      "minimapIcon": "assets/minimap/enigma.png",
+      "meta": {
+        "winRate": 47.91,
+        "matches": 91023
+      },
+      "innateAbility": {
+        "name": "Event Horizon",
+        "icon": "assets/innates/innate_icon.png",
+        "description": "Units in a %radius% radius moving away from Enigma have a movespeed penalty."
+      },
+      "coachingHook": "Eidolon lane control accelerates Mek/Blink into BKB-piercing Black Hole win conditions."
+    },
+    {
+      "id": 34,
+      "slug": "tinker",
+      "name": "Tinker",
+      "primaryAttribute": "Intelligence",
+      "positions": {
+        "primary": "Pos2",
+        "flex": [
+          "Pos4"
+        ]
+      },
+      "traits": [
+        "Waveclear",
+        "Burst",
+        "Save"
+      ],
+      "complexity": 2,
+      "noMicro": true,
+      "portrait": "assets/heroes/tinker.png",
+      "minimapIcon": "assets/minimap/tinker.png",
+      "meta": {
+        "winRate": 46.47,
+        "matches": 100819
+      },
+      "innateAbility": {
+        "name": "Eureka!",
+        "icon": "assets/innates/innate_icon.png",
+        "description": "Tinker gains %one_percent_tooltip%%% item cooldown reduction per %int_per_one_cdr% Intelligence, up to a maximum of %max_cdr%%%."
+      },
+      "coachingHook": "Defense Matrix and relentless map presence stall pushes and wear down low-catch drafts."
+    },
+    {
+      "id": 35,
+      "slug": "sniper",
+      "name": "Sniper",
+      "primaryAttribute": "Agility",
+      "positions": {
+        "primary": "Pos2",
+        "flex": [
+          "Pos1"
+        ]
+      },
+      "traits": [
+        "Waveclear",
+        "Pusher",
+        "Burst"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/sniper.png",
+      "minimapIcon": "assets/minimap/sniper.png",
+      "meta": {
+        "winRate": 50.81,
+        "matches": 572464
+      },
+      "innateAbility": {
+        "name": "Keen Scope",
+        "icon": "assets/innates/sniper_sniper_keen_scope.png",
+        "description": "Sniper\u2019s attacks deal bonus damage for every %bonus_damage_distance% units of distance Sniper is from the target."
+      },
+      "coachingHook": "Long-range Shrapnel and right-clicks dominate fights whenever enemies lack gap close."
+    },
+    {
+      "id": 36,
+      "slug": "necrolyte",
+      "name": "Necrophos",
+      "primaryAttribute": "Intelligence",
+      "positions": {
+        "primary": "Pos2",
+        "flex": [
+          "Pos3"
+        ]
+      },
+      "traits": [
+        "Frontline",
+        "Waveclear",
+        "Burst"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/necrolyte.png",
+      "minimapIcon": "assets/minimap/necrolyte.png",
+      "meta": {
+        "winRate": 47.63,
+        "matches": 293673
+      },
+      "innateAbility": {
+        "name": "Sadist",
+        "icon": "assets/innates/necrolyte_necrolyte_sadist.png",
+        "description": "Necrophos gains stacking regen for %regen_duration% seconds for each unit he kills. Hero kills multiply the effect."
+      },
+      "coachingHook": "Heartstopper and Reaper\u0027s Scythe punish high-HP strength cores and extended brawls."
+    },
+    {
+      "id": 37,
+      "slug": "warlock",
+      "name": "Warlock",
+      "primaryAttribute": "Intelligence",
+      "positions": {
+        "primary": "Pos5",
+        "flex": []
+      },
+      "traits": [
+        "Initiator",
+        "HardCC",
+        "Waveclear",
+        "Pusher"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/warlock.png",
+      "minimapIcon": "assets/minimap/warlock.png",
+      "meta": {
+        "winRate": 50.3,
+        "matches": 180608
+      },
+      "innateAbility": {
+        "name": "Eldritch Summoning",
+        "icon": "assets/innates/innate_icon.png",
+        "description": "Whenever an enemy unit dies while afflicted by one or more of Warlock\u0027s abilities, a minor imp is summoned that lasts for %minor_imp_duration% seconds and explodes on death. Imps will automatically seek out nearby units, favoring fatally bonded heroes, and will explode when reaching their prey."
+      },
+      "coachingHook": "Fatal Bonds and Chaotic Offering turn cramped teamfights into unstoppable tower pushes."
+    },
+    {
+      "id": 38,
+      "slug": "beastmaster",
+      "name": "Beastmaster",
+      "primaryAttribute": "Universal",
+      "positions": {
+        "primary": "Pos3",
+        "flex": []
+      },
+      "traits": [
+        "Initiator",
+        "HardCC",
+        "Pusher"
+      ],
+      "complexity": 2,
+      "noMicro": false,
+      "portrait": "assets/heroes/beastmaster.png",
+      "minimapIcon": "assets/minimap/beastmaster.png",
+      "meta": {
+        "winRate": 50.14,
+        "matches": 101782
+      },
+      "innateAbility": {
+        "name": "Inner Beast",
+        "icon": "assets/innates/beastmaster_beastmaster_inner_beast.png",
+        "description": "Untaps the inner fury of Beastmaster and units he controls, passively increasing their attack speed."
+      },
+      "coachingHook": "BKB-piercing Primal Roar and Hawk vision drive fast aura-backed objective pushes."
+    },
+    {
+      "id": 39,
+      "slug": "queenofpain",
+      "name": "Queen of Pain",
+      "primaryAttribute": "Intelligence",
+      "positions": {
+        "primary": "Pos2",
+        "flex": [
+          "Pos3"
+        ]
+      },
+      "traits": [
+        "Burst",
+        "Waveclear",
+        "Escape"
+      ],
+      "complexity": 2,
+      "noMicro": true,
+      "portrait": "assets/heroes/queenofpain.png",
+      "minimapIcon": "assets/minimap/queenofpain.png",
+      "meta": {
+        "winRate": 48.29,
+        "matches": 277636
+      },
+      "innateAbility": {
+        "name": "Succubus",
+        "icon": "assets/innates/innate_icon.png",
+        "description": "All sources of Spell Lifesteal also apply to Pure Damage. Queen of Pain gains Spell Lifesteal that increases with proximity to her enemies. Lifesteal is at its maximum when the enemy is %close_radius% units or closer to her and at its minimum when the enemy is %max_radius% units or further from her."
+      },
+      "coachingHook": "Wins mid with Shadow Strike and snowballs side lanes with Blink and pure Sonic Wave."
+    },
+    {
+      "id": 40,
+      "slug": "venomancer",
+      "name": "Venomancer",
+      "primaryAttribute": "Universal",
+      "positions": {
+        "primary": "Pos4",
+        "flex": [
+          "Pos5",
+          "Pos3"
+        ]
+      },
+      "traits": [
+        "Waveclear",
+        "Pusher"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/venomancer.png",
+      "minimapIcon": "assets/minimap/venomancer.png",
+      "meta": {
+        "winRate": 49.03,
+        "matches": 246766
+      },
+      "innateAbility": {
+        "name": "Poison Sting",
+        "icon": "assets/innates/venomancer_venomancer_poison_sting.png",
+        "description": "Venomancer\u0027s attacks slow enemies and deal damage over time."
+      },
+      "coachingHook": "Plague Wards control vision and choke points while slows kite melee-heavy lineups."
+    },
+    {
+      "id": 41,
+      "slug": "faceless_void",
+      "name": "Faceless Void",
+      "primaryAttribute": "Agility",
+      "positions": {
+        "primary": "Pos1",
+        "flex": []
+      },
+      "traits": [
+        "Initiator",
+        "HardCC",
+        "Escape"
+      ],
+      "complexity": 2,
+      "noMicro": true,
+      "portrait": "assets/heroes/faceless_void.png",
+      "minimapIcon": "assets/minimap/faceless_void.png",
+      "meta": {
+        "winRate": 50.51,
+        "matches": 257439
+      },
+      "innateAbility": {
+        "name": "Distortion Field",
+        "icon": "assets/innates/innate_icon.png",
+        "description": "Enemy Attack Projectiles targetting Faceless Void or allied heroes within a %friendly_hero_distance% radius of him get slowed by %attack_projectile_slow%%%, when they get  within %slow_distance_max% distance of their target."
+      },
+      "coachingHook": "Chronosphere locks down key targets through BKB to anchor late-game teamfights."
+    },
+    {
+      "id": 42,
+      "slug": "skeleton_king",
+      "name": "Wraith King",
+      "primaryAttribute": "Strength",
+      "positions": {
+        "primary": "Pos1",
+        "flex": [
+          "Pos3"
+        ]
+      },
+      "traits": [
+        "Initiator",
+        "Frontline",
+        "HardCC",
+        "Pusher"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/skeleton_king.png",
+      "minimapIcon": "assets/minimap/skeleton_king.png",
+      "meta": {
+        "winRate": 55.24,
+        "matches": 353935
+      },
+      "innateAbility": {
+        "name": "Vampiric Spirit",
+        "icon": "assets/innates/skeleton_king_skeleton_king_vampiric_spirit.png",
+        "description": "Grants Wraith King Lifesteal. When slain Wraith King turns into a free pathing Wraith with Bonus Attack and Movement Speed for a short duration, delaying his death. Wraith King cannot reincarnate after being a Wraith."
+      },
+      "coachingHook": "Resilient frontliner who re-enters fights and closes games before enemy BKBs come online."
+    },
+    {
+      "id": 43,
+      "slug": "death_prophet",
+      "name": "Death Prophet",
+      "primaryAttribute": "Universal",
+      "positions": {
+        "primary": "Pos2",
+        "flex": [
+          "Pos3"
+        ]
+      },
+      "traits": [
+        "Frontline",
+        "Waveclear",
+        "Pusher"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/death_prophet.png",
+      "minimapIcon": "assets/minimap/death_prophet.png",
+      "meta": {
+        "winRate": 46.39,
+        "matches": 147071
+      },
+      "innateAbility": {
+        "name": "Witchcraft",
+        "icon": "assets/innates/death_prophet_death_prophet_witchcraft.png",
+        "description": "Whenever Death Prophet attacks an enemy, a ghost will fly out and hit the enemy and return to her with life. The spirit has a percentage of Death Prophet\u0027s attack damage and heals for %heal_percent%%% of the damage.\u003Cbr\u003E\u003Cbr\u003EDeath Prophet\u0027s occult knowledge deepens with experience, gaining movement speed and Witchcraft spirit damage."
+      },
+      "coachingHook": "Spirit Siphon wins lanes and Exorcism converts every cooldown window into towers."
+    },
+    {
+      "id": 44,
+      "slug": "phantom_assassin",
+      "name": "Phantom Assassin",
+      "primaryAttribute": "Agility",
+      "positions": {
+        "primary": "Pos1",
+        "flex": []
+      },
+      "traits": [
+        "Burst",
+        "Escape"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/phantom_assassin.png",
+      "minimapIcon": "assets/minimap/phantom_assassin.png",
+      "meta": {
+        "winRate": 50.54,
+        "matches": 444796
+      },
+      "innateAbility": {
+        "name": "Blur",
+        "icon": "assets/innates/phantom_assassin_phantom_assassin_blur.png",
+        "description": "Phantom Assassin blurs her body, disjointing incoming projectiles, increasing her movement speed, causing her to be impossible to see until she comes near enemy heroes or towers."
+      },
+      "coachingHook": "Blur map evasion and Coup de Grace crits delete fragile backliners once BKB arrives."
+    },
+    {
+      "id": 45,
+      "slug": "pugna",
+      "name": "Pugna",
+      "primaryAttribute": "Intelligence",
+      "positions": {
+        "primary": "Pos4",
+        "flex": [
+          "Pos5",
+          "Pos2"
+        ]
+      },
+      "traits": [
+        "Burst",
+        "Waveclear",
+        "Pusher",
+        "Save"
+      ],
+      "complexity": 2,
+      "noMicro": true,
+      "portrait": "assets/heroes/pugna.png",
+      "minimapIcon": "assets/minimap/pugna.png",
+      "meta": {
+        "winRate": 46.91,
+        "matches": 148717
+      },
+      "innateAbility": {
+        "name": "Oblivion Savant",
+        "icon": "assets/innates/pugna_pugna_oblivion_savant.png",
+        "description": "Pugna can cast spells and use items while channeling.\n\nPugna receives %tower_scale%%% spell amplification per destroyed tower."
+      },
+      "coachingHook": "Nether Ward punishes heavy spellcasters while Nether Blast and Life Drain siege towers."
+    },
+    {
+      "id": 46,
+      "slug": "templar_assassin",
+      "name": "Templar Assassin",
+      "primaryAttribute": "Agility",
+      "positions": {
+        "primary": "Pos2",
+        "flex": [
+          "Pos1"
+        ]
+      },
+      "traits": [
+        "Burst",
+        "Waveclear",
+        "Pusher"
+      ],
+      "complexity": 2,
+      "noMicro": true,
+      "portrait": "assets/heroes/templar_assassin.png",
+      "minimapIcon": "assets/minimap/templar_assassin.png",
+      "meta": {
+        "winRate": 45.85,
+        "matches": 119038
+      },
+      "innateAbility": {
+        "name": "Inner Peace",
+        "icon": "assets/innates/templar_assassin_templar_assassin_inner_peace.png",
+        "description": "When remaining stationary and not taking damage for %time_until_meditation%s, Templar Assassin begins meditating, gaining health and mana regeneration, reaching the maximum bonus after %time_until_max_bonus%s of meditating."
+      },
+      "coachingHook": "Refraction and Psi Blades accelerate Desolator-Blink timings for early Roshan control."
+    },
+    {
+      "id": 47,
+      "slug": "viper",
+      "name": "Viper",
+      "primaryAttribute": "Agility",
+      "positions": {
+        "primary": "Pos2",
+        "flex": [
+          "Pos3"
+        ]
+      },
+      "traits": [
+        "Frontline",
+        "Burst"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/viper.png",
+      "minimapIcon": "assets/minimap/viper.png",
+      "meta": {
+        "winRate": 48.49,
+        "matches": 225049
+      },
+      "innateAbility": {
+        "name": "Predator",
+        "icon": "assets/innates/innate_icon.png",
+        "description": "Viper\u0027s attacks deal an additional instance of physical damage per missing health percentage of the target hero."
+      },
+      "coachingHook": "Nethertoxin Break and lane slows crush passive-reliant cores and melee matchups."
+    },
+    {
+      "id": 48,
+      "slug": "luna",
+      "name": "Luna",
+      "primaryAttribute": "Agility",
+      "positions": {
+        "primary": "Pos1",
+        "flex": []
+      },
+      "traits": [
+        "Waveclear",
+        "Pusher",
+        "Burst"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/luna.png",
+      "minimapIcon": "assets/minimap/luna.png",
+      "meta": {
+        "winRate": 48.94,
+        "matches": 302217
+      },
+      "innateAbility": {
+        "name": "Lunar Blessing",
+        "icon": "assets/innates/luna_luna_lunar_blessing.png",
+        "description": "Grants attack damage to Luna and nearby allied heroes within %radius% range, with Luna receiving double the attack damage bonuses. At night, Lunar Blessing is global, and Luna is blessed with bonus night vision."
+      },
+      "coachingHook": "Glaives outfarm the map and turn a single won fight into instant barracks pressure."
+    },
+    {
+      "id": 49,
+      "slug": "dragon_knight",
+      "name": "Dragon Knight",
+      "primaryAttribute": "Strength",
+      "positions": {
+        "primary": "Pos3",
+        "flex": [
+          "Pos2",
+          "Pos1"
+        ]
+      },
+      "traits": [
+        "Initiator",
+        "Frontline",
+        "HardCC",
+        "Pusher"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/dragon_knight.png",
+      "minimapIcon": "assets/minimap/dragon_knight.png",
+      "meta": {
+        "winRate": 50.14,
+        "matches": 218687
+      },
+      "innateAbility": {
+        "name": "Dragon Blood",
+        "icon": "assets/innates/dragon_knight_dragon_knight_dragon_blood.png",
+        "description": "The life blood of the Dragon improves Dragon Knight\u0027s health regeneration and armor.  \u003Cbr\u003E\u003Cbr\u003ERegen and armor are increased by %regen_and_armor_multiplier_during_dragon_form%%% during Elder Dragon Form."
+      },
+      "coachingHook": "Reliable instant stun and Elder Dragon Form provide a sturdy frontline and tower siege."
+    },
+    {
+      "id": 50,
+      "slug": "dazzle",
+      "name": "Dazzle",
+      "primaryAttribute": "Universal",
+      "positions": {
+        "primary": "Pos5",
+        "flex": [
+          "Pos4",
+          "Pos2"
+        ]
+      },
+      "traits": [
+        "Save",
+        "Waveclear"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/dazzle.png",
+      "minimapIcon": "assets/minimap/dazzle.png",
+      "meta": {
+        "winRate": 53.24,
+        "matches": 257875
+      },
+      "innateAbility": {
+        "name": "Weave",
+        "icon": "assets/innates/dazzle_dazzle_innate_weave.png",
+        "description": "Dazzle\u0027s abilities apply Weave to both allies and enemies they affect, increasing allied armor and reducing enemy armor. Multiple instances of this effect stack."
+      },
+      "coachingHook": "Shallow Grave and Shadow Wave deny burst combos and keep frontline cores fighting."
+    },
+    {
+      "id": 51,
+      "slug": "rattletrap",
+      "name": "Clockwerk",
+      "primaryAttribute": "Strength",
+      "positions": {
+        "primary": "Pos4",
+        "flex": [
+          "Pos5",
+          "Pos3"
+        ]
+      },
+      "traits": [
+        "Initiator",
+        "Frontline",
+        "HardCC"
+      ],
+      "complexity": 2,
+      "noMicro": true,
+      "portrait": "assets/heroes/rattletrap.png",
+      "minimapIcon": "assets/minimap/rattletrap.png",
+      "meta": {
+        "winRate": 48.91,
+        "matches": 80551
+      },
+      "innateAbility": {
+        "name": "Armor Power",
+        "icon": "assets/innates/innate_icon.png",
+        "description": "Clockwerk\u0027s outgoing damage increases by %damage_per_armor%%% per point of armor.\n\nClockwerk can consume Chainmails to permanently gain \u002B%armor_per_chainmail% armor per Chainmail consumed. Can stack. Self-cast to consume."
+      },
+      "coachingHook": "Long-range Hookshot and Power Cogs disrupt channeled spells and isolate immobile cores."
+    },
+    {
+      "id": 52,
+      "slug": "leshrac",
+      "name": "Leshrac",
+      "primaryAttribute": "Intelligence",
+      "positions": {
+        "primary": "Pos2",
+        "flex": [
+          "Pos3"
+        ]
+      },
+      "traits": [
+        "Burst",
+        "Waveclear",
+        "Pusher"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/leshrac.png",
+      "minimapIcon": "assets/minimap/leshrac.png",
+      "meta": {
+        "winRate": 47.59,
+        "matches": 45886
+      },
+      "innateAbility": {
+        "name": "Defilement",
+        "icon": "assets/innates/innate_icon.png",
+        "description": "Leshrac gains %aoe_per_int% Area of Effect Bonus per Intelligence."
+      },
+      "coachingHook": "Relentless magic AoE melts illusions, waves, and towers whenever enemies lack BKB."
+    },
+    {
+      "id": 53,
+      "slug": "furion",
+      "name": "Nature\u0027s Prophet",
+      "primaryAttribute": "Universal",
+      "positions": {
+        "primary": "Pos4",
+        "flex": [
+          "Pos5",
+          "Pos3",
+          "Pos1"
+        ]
+      },
+      "traits": [
+        "Pusher",
+        "Initiator"
+      ],
+      "complexity": 2,
+      "noMicro": false,
+      "portrait": "assets/heroes/furion.png",
+      "minimapIcon": "assets/minimap/furion.png",
+      "meta": {
+        "winRate": 41.62,
+        "matches": 202574
+      },
+      "innateAbility": {
+        "name": "Spirit of the Forest",
+        "icon": "assets/innates/furion_furion_spirit_of_the_forest.png",
+        "description": "Nature\u0027s Prophet\u0027s attacks gain %damage_per_tree_pct%%% bonus base damage for each tree near the target, including Sprout trees. Treants near the target also provide this bonus with multiplied values. Treants also possess this ability."
+      },
+      "coachingHook": "Global Teleport turns every side-lane skirmish into a numbers advantage and tower push."
+    },
+    {
+      "id": 54,
+      "slug": "life_stealer",
+      "name": "Lifestealer",
+      "primaryAttribute": "Strength",
+      "positions": {
+        "primary": "Pos1",
+        "flex": []
+      },
+      "traits": [
+        "Frontline",
+        "Escape"
+      ],
+      "complexity": 2,
+      "noMicro": true,
+      "portrait": "assets/heroes/life_stealer.png",
+      "minimapIcon": "assets/minimap/life_stealer.png",
+      "meta": {
+        "winRate": 50.2,
+        "matches": 269509
+      },
+      "innateAbility": {
+        "name": "Ghoul Frenzy",
+        "icon": "assets/innates/life_stealer_life_stealer_ghoul_frenzy.png",
+        "description": "Passively grants Lifestealer Attack Speed."
+      },
+      "coachingHook": "Rage magic immunity and Feast shred high-HP strength frontliners in prolonged fights."
+    },
+    {
+      "id": 55,
+      "slug": "dark_seer",
+      "name": "Dark Seer",
+      "primaryAttribute": "Intelligence",
+      "positions": {
+        "primary": "Pos3",
+        "flex": []
+      },
+      "traits": [
+        "Initiator",
+        "Frontline",
+        "Waveclear",
+        "Escape"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/dark_seer.png",
+      "minimapIcon": "assets/minimap/dark_seer.png",
+      "meta": {
+        "winRate": 49.32,
+        "matches": 80264
+      },
+      "innateAbility": {
+        "name": "Quick Wit",
+        "icon": "assets/innates/dark_seer_dark_seer_aggrandize.png",
+        "description": "Dark Seer gains %int_to_atkspd% Attack Speed from each point of Intelligence.\n\nWhen Dark Seer levels up, he restores a percentage of his max health and mana."
+      },
+      "coachingHook": "Ion Shell pressures melee carries while Vacuum-Wall punishes stat-heavy agi cores."
+    },
+    {
+      "id": 56,
+      "slug": "clinkz",
+      "name": "Clinkz",
+      "primaryAttribute": "Agility",
+      "positions": {
+        "primary": "Pos1",
+        "flex": [
+          "Pos2",
+          "Pos4"
+        ]
+      },
+      "traits": [
+        "Burst",
+        "Pusher",
+        "Escape"
+      ],
+      "complexity": 2,
+      "noMicro": true,
+      "portrait": "assets/heroes/clinkz.png",
+      "minimapIcon": "assets/minimap/clinkz.png",
+      "meta": {
+        "winRate": 51.48,
+        "matches": 161833
+      },
+      "innateAbility": {
+        "name": "Infernal Shred",
+        "icon": "assets/innates/clinkz_clinkz_infernal_shred.png",
+        "description": "Clinkz and his skeletons apply a stacking debuff that causes their attacks to pierce up to %max_armor_piercing_pct%%% of the target\u0027s total physical armor (does not reduce their armor).  Clinkz applies %hero_stacks%%% per attack, and skeletons apply %skeleton_stacks%%%. \u003Cbr\u003E\u003Cbr\u003ELasts %duration% seconds."
+      },
+      "coachingHook": "Skeleton Walk pickoffs and Burning Barrage punish split farmers and unprotected towers."
+    },
+    {
+      "id": 57,
+      "slug": "omniknight",
+      "name": "Omniknight",
+      "primaryAttribute": "Strength",
+      "positions": {
+        "primary": "Pos3",
+        "flex": [
+          "Pos5"
+        ]
+      },
+      "traits": [
+        "Frontline",
+        "Save"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/omniknight.png",
+      "minimapIcon": "assets/minimap/omniknight.png",
+      "meta": {
+        "winRate": 54.08,
+        "matches": 214517
+      },
+      "innateAbility": {
+        "name": "Degen Aura",
+        "icon": "assets/innates/omniknight_omniknight_degen_aura.png",
+        "description": "Degenerates the movement capabilities of enemy units that stray too near, slowing their movement speed."
+      },
+      "coachingHook": "Repel and Guardian Angel nullify physical burst and debuff-heavy enemy initiations."
+    },
+    {
+      "id": 58,
+      "slug": "enchantress",
+      "name": "Enchantress",
+      "primaryAttribute": "Intelligence",
+      "positions": {
+        "primary": "Pos5",
+        "flex": [
+          "Pos4",
+          "Pos3"
+        ]
+      },
+      "traits": [
+        "Pusher",
+        "Frontline"
+      ],
+      "complexity": 2,
+      "noMicro": false,
+      "portrait": "assets/heroes/enchantress.png",
+      "minimapIcon": "assets/minimap/enchantress.png",
+      "meta": {
+        "winRate": 48.78,
+        "matches": 86474
+      },
+      "innateAbility": {
+        "name": "Rabble-Rouser",
+        "icon": "assets/innates/innate_icon.png",
+        "description": "Enchantress causes neutral creeps or any unit under her control to deal additional damage to enemy Heroes."
+      },
+      "coachingHook": "Enchanted neutrals dominate early lanes while Untouchable walls off right-click cores."
+    },
+    {
+      "id": 59,
+      "slug": "huskar",
+      "name": "Huskar",
+      "primaryAttribute": "Strength",
+      "positions": {
+        "primary": "Pos2",
+        "flex": [
+          "Pos3"
+        ]
+      },
+      "traits": [
+        "Frontline",
+        "Burst"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/huskar.png",
+      "minimapIcon": "assets/minimap/huskar.png",
+      "meta": {
+        "winRate": 44.49,
+        "matches": 122861
+      },
+      "innateAbility": {
+        "name": "Blood Magic",
+        "icon": "assets/innates/innate_icon.png",
+        "description": "Huskar does not have mana. Mana costs of items are converted into health costs.\u003Cbr/\u003E\u003Cbr/\u003EHuskar\u0027s Health Costs are Magical Damage and can be reduced by Magic Resist."
+      },
+      "coachingHook": "Armlet-driven Roshan control and lane dominance overwhelm drafts light on physical burst."
+    },
+    {
+      "id": 60,
+      "slug": "night_stalker",
+      "name": "Night Stalker",
+      "primaryAttribute": "Strength",
+      "positions": {
+        "primary": "Pos3",
+        "flex": []
+      },
+      "traits": [
+        "Initiator",
+        "Frontline",
+        "HardCC"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/night_stalker.png",
+      "minimapIcon": "assets/minimap/night_stalker.png",
+      "meta": {
+        "winRate": 51.45,
+        "matches": 166568
+      },
+      "innateAbility": {
+        "name": "Hunter in the Night",
+        "icon": "assets/innates/night_stalker_night_stalker_hunter_in_the_night.png",
+        "description": "Night Stalker is in his element at night, attacking and moving with great swiftness."
+      },
+      "coachingHook": "Dark Ascension flying vision and AoE silence choke out spell-reliant supports at night."
+    },
+    {
+      "id": 61,
+      "slug": "broodmother",
+      "name": "Broodmother",
+      "primaryAttribute": "Agility",
+      "positions": {
+        "primary": "Pos2",
+        "flex": [
+          "Pos3",
+          "Pos1"
+        ]
+      },
+      "traits": [
+        "Pusher",
+        "Escape"
+      ],
+      "complexity": 2,
+      "noMicro": false,
+      "portrait": "assets/heroes/broodmother.png",
+      "minimapIcon": "assets/minimap/broodmother.png",
+      "meta": {
+        "winRate": 51.44,
+        "matches": 105342
+      },
+      "innateAbility": {
+        "name": "Spider\u0027s Milk",
+        "icon": "assets/innates/broodmother_broodmother_spiders_milk.png",
+        "description": "Whenever Broodmother or a nearby unit under her control kills an enemy, Broodmother and her units close to the victim receive a buff for %kill_heal_duration%s that heals them for a percentage of the victim\u0027s health every %tick_rate% seconds. Healing from creeps is reduced by %kill_creeps_penalty%%%."
+      },
+      "coachingHook": "Spiderling lane takeover crushes drafts lacking AoE clear and forces early map collapse."
+    },
+    {
+      "id": 62,
+      "slug": "bounty_hunter",
+      "name": "Bounty Hunter",
+      "primaryAttribute": "Agility",
+      "positions": {
+        "primary": "Pos4",
+        "flex": [
+          "Pos3"
+        ]
+      },
+      "traits": [
+        "Escape",
+        "Burst"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/bounty_hunter.png",
+      "minimapIcon": "assets/minimap/bounty_hunter.png",
+      "meta": {
+        "winRate": 48.97,
+        "matches": 145522
+      },
+      "innateAbility": {
+        "name": "Big Game Hunter",
+        "icon": "assets/innates/innate_icon.png",
+        "description": "Bounty Hunter receives %kill_assist_gold_bonus_percent%%% more kill and assist gold if the dying enemy hero is Big Game. An enemy hero is considered Big Game if they are one of the top 3 net worth heroes on the enemy team."
+      },
+      "coachingHook": "Track vision and bonus gold snowball skirmish-heavy drafts and counter invisibility."
+    },
+    {
+      "id": 63,
+      "slug": "weaver",
+      "name": "Weaver",
+      "primaryAttribute": "Agility",
+      "positions": {
+        "primary": "Pos1",
+        "flex": [
+          "Pos4"
+        ]
+      },
+      "traits": [
+        "Escape",
+        "Burst"
+      ],
+      "complexity": 2,
+      "noMicro": true,
+      "portrait": "assets/heroes/weaver.png",
+      "minimapIcon": "assets/minimap/weaver.png",
+      "meta": {
+        "winRate": 50.17,
+        "matches": 213469
+      },
+      "innateAbility": {
+        "name": "Threads of Fate",
+        "icon": "assets/innates/innate_icon.png",
+        "description": "Whenever Weaver deals damage to an enemy hero with an attack or ability, if he remains within %thread_setup_distance% range of them for %thread_setup_time%s, he establishes a Thread of Fate that briefly slows the enemy and ties Weaver and the enemy together. While the thread holds, the enemy is slowed again every %established_thread_duration%s. Each established thread of fate grants bonus damage to Weaver."
+      },
+      "coachingHook": "Shukuchi and Time Lapse weave through fights against drafts lacking hard lockdown."
+    },
+    {
+      "id": 64,
+      "slug": "jakiro",
+      "name": "Jakiro",
+      "primaryAttribute": "Intelligence",
+      "positions": {
+        "primary": "Pos5",
+        "flex": [
+          "Pos4"
+        ]
+      },
+      "traits": [
+        "HardCC",
+        "Waveclear",
+        "Pusher"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/jakiro.png",
+      "minimapIcon": "assets/minimap/jakiro.png",
+      "meta": {
+        "winRate": 49.54,
+        "matches": 222359
+      },
+      "innateAbility": {
+        "name": "Double Trouble",
+        "icon": "assets/innates/innate_icon.png",
+        "description": "Jakiro\u0027s attacks launch an attack from each head, but deal less damage each."
+      },
+      "coachingHook": "Dual Breath and Liquid Fire win lanes, clear waves safely, and chip down every tower."
+    },
+    {
+      "id": 65,
+      "slug": "batrider",
+      "name": "Batrider",
+      "primaryAttribute": "Universal",
+      "positions": {
+        "primary": "Pos3",
+        "flex": [
+          "Pos2",
+          "Pos4"
+        ]
+      },
+      "traits": [
+        "Initiator",
+        "HardCC",
+        "Waveclear"
+      ],
+      "complexity": 2,
+      "noMicro": true,
+      "portrait": "assets/heroes/batrider.png",
+      "minimapIcon": "assets/minimap/batrider.png",
+      "meta": {
+        "winRate": 44.27,
+        "matches": 134686
+      },
+      "innateAbility": {
+        "name": "Smoldering Resin",
+        "icon": "assets/innates/innate_icon.png",
+        "description": "Batrider\u0027s attacks apply a debuff that deals %tick_attack_damage_pct%%% of the attack damage every %tick_rate%s for %total_ticks%s."
+      },
+      "coachingHook": "Flaming Lasso drags a priority core through BKB straight into your team."
+    },
+    {
+      "id": 66,
+      "slug": "chen",
+      "name": "Chen",
+      "primaryAttribute": "Intelligence",
+      "positions": {
+        "primary": "Pos5",
+        "flex": [
+          "Pos4"
+        ]
+      },
+      "traits": [
+        "Save",
+        "Pusher"
+      ],
+      "complexity": 3,
+      "noMicro": false,
+      "portrait": "assets/heroes/chen.png",
+      "minimapIcon": "assets/minimap/chen.png",
+      "meta": {
+        "winRate": 49.34,
+        "matches": 40453
+      },
+      "innateAbility": {
+        "name": "Zealot",
+        "icon": "assets/innates/chen_chen_zealot.png",
+        "description": "Passively provides bonus health, damage and move speed to non-hero units under Chen\u0027s control.\u003Cbr\u003E\u003Cbr\u003EChen may Anoint a unit under his control converting it into an Anointed Zealot, giving it bonus base damage and the Martyrdom ability. Anointed Zealots can no longer be killed by abilities that instantly kill creeps otherwise. Activating this ability will respawn his current Anointed Zealot.  He begins the game with a melee lane creep as an Anointed Zealot."
+      },
+      "coachingHook": "Neutral creep timing pushes and global Hand of God heal snowball early map control."
+    },
+    {
+      "id": 67,
+      "slug": "spectre",
+      "name": "Spectre",
+      "primaryAttribute": "Agility",
+      "positions": {
+        "primary": "Pos1",
+        "flex": []
+      },
+      "traits": [
+        "Escape",
+        "Frontline"
+      ],
+      "complexity": 2,
+      "noMicro": true,
+      "portrait": "assets/heroes/spectre.png",
+      "minimapIcon": "assets/minimap/spectre.png",
+      "meta": {
+        "winRate": 54.58,
+        "matches": 240150
+      },
+      "innateAbility": {
+        "name": "Desolate",
+        "icon": "assets/innates/spectre_spectre_desolate.png",
+        "description": "Spectre and her illusions deal bonus Pure damage if attacking an enemy that does not have any allied units within a %radius% radius around them."
+      },
+      "coachingHook": "Scales through Haunt pressure and punishes isolated backliners in long games."
+    },
+    {
+      "id": 68,
+      "slug": "ancient_apparition",
+      "name": "Ancient Apparition",
+      "primaryAttribute": "Intelligence",
+      "positions": {
+        "primary": "Pos5",
+        "flex": [
+          "Pos4"
+        ]
+      },
+      "traits": [
+        "Burst",
+        "Waveclear"
+      ],
+      "complexity": 2,
+      "noMicro": true,
+      "portrait": "assets/heroes/ancient_apparition.png",
+      "minimapIcon": "assets/minimap/ancient_apparition.png",
+      "meta": {
+        "winRate": 53.11,
+        "matches": 316129
+      },
+      "innateAbility": {
+        "name": "Bone Chill",
+        "icon": "assets/innates/ancient_apparition_ancient_apparition_bone_chill.png",
+        "description": "When Ancient Apparition deals Magic damage to an enemy Hero with his abilities its Strength is reduced. Multiple instances of this effect stack and have independent durations."
+      },
+      "coachingHook": "Ice Blast shuts down healing and lifesteal drafts from anywhere on the map."
+    },
+    {
+      "id": 69,
+      "slug": "doom_bringer",
+      "name": "Doom",
+      "primaryAttribute": "Strength",
+      "positions": {
+        "primary": "Pos3",
+        "flex": []
+      },
+      "traits": [
+        "Initiator",
+        "Frontline",
+        "HardCC"
+      ],
+      "complexity": 2,
+      "noMicro": true,
+      "portrait": "assets/heroes/doom_bringer.png",
+      "minimapIcon": "assets/minimap/doom_bringer.png",
+      "meta": {
+        "winRate": 46.51,
+        "matches": 106582
+      },
+      "innateAbility": {
+        "name": "Lvl ? Pain",
+        "icon": "assets/innates/doom_bringer_doom_bringer_lvl_pain.png",
+        "description": "Doom\u0027s attacks curse enemy heroes. After %damage_debuff_duration%s, the cursed hero bursts with a pillar of fire, damaging itself and all units in a %spread_radius% AoE for %bonus_damage_pct_base%%% of the damage taken from Doom during the curse. The damage and radius of the curse is %bonus_at_level_pct%%% stronger if the enemy\u0027s level is a multiple of %level_multiplier%."
+      },
+      "coachingHook": "Doom removes one key enemy core from the fight and accelerates aura timings with Devour."
+    },
+    {
+      "id": 70,
+      "slug": "ursa",
+      "name": "Ursa",
+      "primaryAttribute": "Agility",
+      "positions": {
+        "primary": "Pos1",
+        "flex": []
+      },
+      "traits": [
+        "Burst",
+        "Frontline"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/ursa.png",
+      "minimapIcon": "assets/minimap/ursa.png",
+      "meta": {
+        "winRate": 48.57,
+        "matches": 179377
+      },
+      "innateAbility": {
+        "name": "Maul",
+        "icon": "assets/innates/innate_icon.png",
+        "description": "Ursa gains bonus damage equal to a percentage of his Current HP."
+      },
+      "coachingHook": "Fury Swipes punishes melee offlaners, secures early Roshan, and deletes caught targets."
+    },
+    {
+      "id": 71,
+      "slug": "spirit_breaker",
+      "name": "Spirit Breaker",
+      "primaryAttribute": "Strength",
+      "positions": {
+        "primary": "Pos4",
+        "flex": [
+          "Pos3"
+        ]
+      },
+      "traits": [
+        "Initiator",
+        "Frontline",
+        "HardCC"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/spirit_breaker.png",
+      "minimapIcon": "assets/minimap/spirit_breaker.png",
+      "meta": {
+        "winRate": 48.18,
+        "matches": 381677
+      },
+      "innateAbility": {
+        "name": "Empowering Haste",
+        "icon": "assets/innates/spirit_breaker_spirit_breaker_bull_rush.png",
+        "description": "Spirit Breaker gains bonus Movement Speed for a duration whenever he stuns an enemy. Effects from multiple stuns stack and have independent durations. Duration pauses during Charge of Darkness."
+      },
+      "coachingHook": "Global Charge of Darkness punishes split-pushers and breaks through BKB with Greater Bash."
+    },
+    {
+      "id": 72,
+      "slug": "gyrocopter",
+      "name": "Gyrocopter",
+      "primaryAttribute": "Agility",
+      "positions": {
+        "primary": "Pos1",
+        "flex": [
+          "Pos4"
+        ]
+      },
+      "traits": [
+        "Burst",
+        "Waveclear"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/gyrocopter.png",
+      "minimapIcon": "assets/minimap/gyrocopter.png",
+      "meta": {
+        "winRate": 45.35,
+        "matches": 109632
+      },
+      "innateAbility": {
+        "name": "Afterburner",
+        "icon": "assets/innates/gyrocopter_gyrocopter_afterburner.png",
+        "description": "Gyrocopter gains movement speed for a short duration after damaging an enemy with his attacks or abilities."
+      },
+      "coachingHook": "Flak Cannon clears illusions and grouped teams while Rocket Barrage dominates early brawls."
+    },
+    {
+      "id": 73,
+      "slug": "alchemist",
+      "name": "Alchemist",
+      "primaryAttribute": "Strength",
+      "positions": {
+        "primary": "Pos1",
+        "flex": [
+          "Pos2",
+          "Pos3"
+        ]
+      },
+      "traits": [
+        "Frontline",
+        "Waveclear",
+        "HardCC"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/alchemist.png",
+      "minimapIcon": "assets/minimap/alchemist.png",
+      "meta": {
+        "winRate": 47.72,
+        "matches": 93420
+      },
+      "innateAbility": {
+        "name": "Greevil\u0027s Greed",
+        "icon": "assets/innates/alchemist_alchemist_goblins_greed.png",
+        "description": "Alchemist synthesizes additional gold from his enemies and bounty runes. With each kill, Alchemist earns base bonus gold and extra bonus gold. If Alchemist kills another unit which yields gold within the next %duration% seconds, an additional instance of Extra Bonus Gold is added to the total. Additionally, causes bounty runes to yield more gold."
+      },
+      "coachingHook": "Greevil\u0027s Greed item timings overrun slower drafts before enemy cores come online."
+    },
+    {
+      "id": 74,
+      "slug": "invoker",
+      "name": "Invoker",
+      "primaryAttribute": "Intelligence",
+      "positions": {
+        "primary": "Pos2",
+        "flex": [
+          "Pos4"
+        ]
+      },
+      "traits": [
+        "Burst",
+        "Waveclear",
+        "HardCC",
+        "Pusher"
+      ],
+      "complexity": 3,
+      "noMicro": false,
+      "portrait": "assets/heroes/invoker.png",
+      "minimapIcon": "assets/minimap/invoker.png",
+      "meta": {
+        "winRate": 49.48,
+        "matches": 433646
+      },
+      "innateAbility": {
+        "name": "Invoke",
+        "icon": "assets/innates/invoker_invoker_invoke.png",
+        "description": "Combines the properties of the elements currently being manipulated to create a new spell for Invoker to use. Invoke cooldown is reduced by %cooldown_reduction_per_orb% seconds for each orb level.  Invoker gains a bonus ability point for his orbs at levels %first_ability_level%, %second_ability_level%, and %third_ability_level%.\u003Cbr\u003E\u003Cbr\u003EInvoker\u0027s vast knowledge of magic allows him to choose from Multiple Aghanim\u0027s Scepter and Shard options.  The items must be activated before they can be used, and cannot be changed after they are chosen.\u003Cbr\u003E\u003Cbr\u003E Click the help button to see the list of possible spells."
+      },
+      "coachingHook": "Versatile spell toolkit pairs global Sun Strike setups with AoE teamfight control."
+    },
+    {
+      "id": 75,
+      "slug": "silencer",
+      "name": "Silencer",
+      "primaryAttribute": "Intelligence",
+      "positions": {
+        "primary": "Pos5",
+        "flex": [
+          "Pos4",
+          "Pos2"
+        ]
+      },
+      "traits": [
+        "Burst"
+      ],
+      "complexity": 2,
+      "noMicro": true,
+      "portrait": "assets/heroes/silencer.png",
+      "minimapIcon": "assets/minimap/silencer.png",
+      "meta": {
+        "winRate": 53.03,
+        "matches": 330243
+      },
+      "innateAbility": {
+        "name": "Suffer In Silence",
+        "icon": "assets/innates/innate_icon.png",
+        "description": "Silencer takes less damage from and deals more damage to silenced targets.\u003Cbr\u003E\u003Cbr\u003EIf an enemy Hero dies within %permanent_int_steal_range% range of Silencer or was debuffed by Silencer at the time of death, Silencer permanently steals %permanent_int_steal_amount% Intelligence from them.  If the victim was silenced, steal an extra %silenced_bonus_int_steal_amount% Intelligence."
+      },
+      "coachingHook": "Global Silence interrupts channeled initiations and disrupts combo-reliant teamfights."
+    },
+    {
+      "id": 76,
+      "slug": "obsidian_destroyer",
+      "name": "Outworld Destroyer",
+      "primaryAttribute": "Intelligence",
+      "positions": {
+        "primary": "Pos2",
+        "flex": []
+      },
+      "traits": [
+        "Burst",
+        "Save"
+      ],
+      "complexity": 2,
+      "noMicro": true,
+      "portrait": "assets/heroes/obsidian_destroyer.png",
+      "minimapIcon": "assets/minimap/obsidian_destroyer.png",
+      "meta": {
+        "winRate": 47.9,
+        "matches": 158927
+      },
+      "innateAbility": {
+        "name": "Essence Flux",
+        "icon": "assets/innates/obsidian_destroyer_obsidian_destroyer_equilibrium.png",
+        "description": "Passively grants a chance to restore a percentage of your max mana each time you cast an ability. Restores less mana from spells that modify attacks."
+      },
+      "coachingHook": "Astral Imprisonment wins mid, saves allies from burst, and sets up Sanity\u0027s Eclipse."
+    },
+    {
+      "id": 77,
+      "slug": "lycan",
+      "name": "Lycan",
+      "primaryAttribute": "Strength",
+      "positions": {
+        "primary": "Pos3",
+        "flex": [
+          "Pos1"
+        ]
+      },
+      "traits": [
+        "Pusher",
+        "Escape"
+      ],
+      "complexity": 2,
+      "noMicro": false,
+      "portrait": "assets/heroes/lycan.png",
+      "minimapIcon": "assets/minimap/lycan.png",
+      "meta": {
+        "winRate": 51.69,
+        "matches": 127789
+      },
+      "innateAbility": {
+        "name": "Pack Hunter",
+        "icon": "assets/innates/innate_icon.png",
+        "description": "Lycan and units under his control mark units on attack for %mark_duration% seconds. When Lycan or a unit under his control attacks a marked unit, it deals bonus damage equal to %bonus_damage%%% of its attack damage per stack, and heals the attacker for %lifesteal%%% of its attack damage per stack. Only units within %mark_range% range of Lycan can apply new marks."
+      },
+      "coachingHook": "Shapeshift tempo and summon pressure punish greedy drafts and melt unguarded towers."
+    },
+    {
+      "id": 78,
+      "slug": "brewmaster",
+      "name": "Brewmaster",
+      "primaryAttribute": "Universal",
+      "positions": {
+        "primary": "Pos3",
+        "flex": []
+      },
+      "traits": [
+        "Initiator",
+        "Frontline",
+        "HardCC"
+      ],
+      "complexity": 3,
+      "noMicro": false,
+      "portrait": "assets/heroes/brewmaster.png",
+      "minimapIcon": "assets/minimap/brewmaster.png",
+      "meta": {
+        "winRate": 49.95,
+        "matches": 46256
+      },
+      "innateAbility": {
+        "name": "Liquid Courage",
+        "icon": "assets/innates/brewmaster_brewmaster_liquid_courage.png",
+        "description": "After taking %damage_threshold% damage from player-controlled units, Brewmaster gains a Status Resistance buff for %trigger_duration%s and his movement speed alternates every %speed_toggle_time%s between being faster and being slower. Damage taken is reset if Brewmaster takes no damage for %damage_reset_interval%s. Can only trigger once every %trigger_cooldown%s."
+      },
+      "coachingHook": "Primal Split disrupts teamfights with Cyclone and dispels while soaking heavy initiation."
+    },
+    {
+      "id": 79,
+      "slug": "shadow_demon",
+      "name": "Shadow Demon",
+      "primaryAttribute": "Intelligence",
+      "positions": {
+        "primary": "Pos5",
+        "flex": [
+          "Pos4"
+        ]
+      },
+      "traits": [
+        "Save",
+        "Burst"
+      ],
+      "complexity": 2,
+      "noMicro": true,
+      "portrait": "assets/heroes/shadow_demon.png",
+      "minimapIcon": "assets/minimap/shadow_demon.png",
+      "meta": {
+        "winRate": 47.39,
+        "matches": 106448
+      },
+      "innateAbility": {
+        "name": "Menace",
+        "icon": "assets/innates/shadow_demon_shadow_demon_menace.png",
+        "description": "Shadow Demon\u0027s Attacks apply a stacking debuff to the enemy for %duration% seconds that increases their damage taken."
+      },
+      "coachingHook": "Disruption saves allies from initiation and Demonic Purge dispels buffs through BKB."
+    },
+    {
+      "id": 80,
+      "slug": "lone_druid",
+      "name": "Lone Druid",
+      "primaryAttribute": "Agility",
+      "positions": {
+        "primary": "Pos1",
+        "flex": [
+          "Pos2",
+          "Pos3"
+        ]
+      },
+      "traits": [
+        "Frontline",
+        "Pusher"
+      ],
+      "complexity": 3,
+      "noMicro": false,
+      "portrait": "assets/heroes/lone_druid.png",
+      "minimapIcon": "assets/minimap/lone_druid.png",
+      "meta": {
+        "winRate": 47.15,
+        "matches": 33811
+      },
+      "innateAbility": {
+        "name": "Summon Spirit Bear",
+        "icon": "assets/innates/lone_druid_lone_druid_spirit_bear.png",
+        "description": "Summons a powerful Spirit Bear companion that can equip items.\u003Cbr\u003E\u003Cbr\u003EIf the bear moves too far away from the Lone Druid, it cannot attack.  Lone Druid suffers %backlash_damage%%% of his max health as backlash damage if the Spirit Bear dies.\nSpirit Bear has Demolish, Return, Entangling Claws, Savage Roar, and Spirit Link abilities."
+      },
+      "coachingHook": "Spirit Bear lane dominance and tower siege close games before late-game carries scale."
+    },
+    {
+      "id": 81,
+      "slug": "chaos_knight",
+      "name": "Chaos Knight",
+      "primaryAttribute": "Strength",
+      "positions": {
+        "primary": "Pos1",
+        "flex": [
+          "Pos3"
+        ]
+      },
+      "traits": [
+        "Initiator",
+        "Frontline",
+        "HardCC",
+        "Burst"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/chaos_knight.png",
+      "minimapIcon": "assets/minimap/chaos_knight.png",
+      "meta": {
+        "winRate": 50.02,
+        "matches": 130615
+      },
+      "innateAbility": {
+        "name": "Ahead, Armageddon",
+        "icon": "assets/innates/innate_icon.png",
+        "description": "For each second Chaos Knight keeps moving without stopping or attacking, Armageddon gains bonus movement speed. The bonus drains away while stopping, and lost when attacking.\u003Cbr\u003E\u003Cbr\u003EWhile at least one of Chaos Knight\u0027s phantasms is alive, Ahead, Armageddon can be activated to charge over terrain, building up to a max speed before releasing.  Chaos Knight and the illusions will attack units they charge over. Can only be activated once per cast of Phantasm, and is refreshed when Phantasm is cast."
+      },
+      "coachingHook": "Reality Rift and Phantasm burst delete isolated cores against low-AoE enemy drafts."
+    },
+    {
+      "id": 82,
+      "slug": "meepo",
+      "name": "Meepo",
+      "primaryAttribute": "Universal",
+      "positions": {
+        "primary": "Pos2",
+        "flex": [
+          "Pos1"
+        ]
+      },
+      "traits": [
+        "Burst",
+        "Pusher",
+        "HardCC"
+      ],
+      "complexity": 3,
+      "noMicro": false,
+      "portrait": "assets/heroes/meepo.png",
+      "minimapIcon": "assets/minimap/meepo.png",
+      "meta": {
+        "winRate": 54.89,
+        "matches": 61520
+      },
+      "innateAbility": {
+        "name": "Geomancy",
+        "icon": "assets/innates/innate_icon.png",
+        "description": "Meepo grants stacking bonuses to himself and his clones based on their terrain.  Each Meepo grants his bonus to the other Meepos.\u003Cbr\u003E\u003Cbr\u003EIf there is a tree within %tree_radius% range, he receives %tree_regen% HP regen.\u003Cbr\u003E\u003Cbr\u003EIf he is standing on dirt, he receives %dirt_move_speed%%% bonus movement speed.\u003Cbr\u003E\u003Cbr\u003EIf he is in the water, his attacks slow the target by %water_move_slow%%% for %water_slow_duration% seconds."
+      },
+      "coachingHook": "Rapid Poof farm speed and Earthbind net lock down greedy drafts lacking AoE burst."
+    },
+    {
+      "id": 83,
+      "slug": "treant",
+      "name": "Treant Protector",
+      "primaryAttribute": "Strength",
+      "positions": {
+        "primary": "Pos5",
+        "flex": [
+          "Pos4"
+        ]
+      },
+      "traits": [
+        "Initiator",
+        "HardCC",
+        "Save"
+      ],
+      "complexity": 2,
+      "noMicro": true,
+      "portrait": "assets/heroes/treant.png",
+      "minimapIcon": "assets/minimap/treant.png",
+      "meta": {
+        "winRate": 46.42,
+        "matches": 50824
+      },
+      "innateAbility": {
+        "name": "Nature\u0027s Guise",
+        "icon": "assets/innates/treant_treant_natures_guise.png",
+        "description": "Grants bonus movement speed when near trees. Treant Protector additionally has Tree Walking if he has not taken damage for %cooldown_time% seconds. While Tree Walking, Nature\u0027s Guise can be activated to grant Treant invisibility until he attacks or is no longer near a tree."
+      },
+      "coachingHook": "Living Armor sustains lanes and towers while Overgrowth roots whole teams through BKB."
+    },
+    {
+      "id": 84,
+      "slug": "ogre_magi",
+      "name": "Ogre Magi",
+      "primaryAttribute": "Strength",
+      "positions": {
+        "primary": "Pos5",
+        "flex": [
+          "Pos4",
+          "Pos3"
+        ]
+      },
+      "traits": [
+        "Frontline",
+        "HardCC",
+        "Burst"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/ogre_magi.png",
+      "minimapIcon": "assets/minimap/ogre_magi.png",
+      "meta": {
+        "winRate": 50.63,
+        "matches": 443609
+      },
+      "innateAbility": {
+        "name": "Dumb Luck",
+        "icon": "assets/innates/ogre_magi_ogre_magi_dumb_luck.png",
+        "description": "Ogre Magi\u0027s max Intelligence is 0. He receives mana and mana regeneration from Strength."
+      },
+      "coachingHook": "High lane armor trades favorably early and Bloodlust supercharges your carry\u0027s farm."
+    },
+    {
+      "id": 85,
+      "slug": "undying",
+      "name": "Undying",
+      "primaryAttribute": "Strength",
+      "positions": {
+        "primary": "Pos5",
+        "flex": [
+          "Pos4",
+          "Pos3"
+        ]
+      },
+      "traits": [
+        "Frontline",
+        "Save"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/undying.png",
+      "minimapIcon": "assets/minimap/undying.png",
+      "meta": {
+        "winRate": 50.08,
+        "matches": 277654
+      },
+      "innateAbility": {
+        "name": "Ceaseless Dirge",
+        "icon": "assets/innates/undying_undying_ceaseless_dirge.png",
+        "description": "When Undying dies he will instantly respawn in the fountain. Begins the game on cooldown. Cannot be refreshed and is not affected by cooldown reduction."
+      },
+      "coachingHook": "Decay and Tombstone dominate early lane brawls and force messy enemy retreats."
+    },
+    {
+      "id": 86,
+      "slug": "rubick",
+      "name": "Rubick",
+      "primaryAttribute": "Intelligence",
+      "positions": {
+        "primary": "Pos4",
+        "flex": [
+          "Pos2"
+        ]
+      },
+      "traits": [
+        "HardCC",
+        "Burst",
+        "Waveclear"
+      ],
+      "complexity": 3,
+      "noMicro": true,
+      "portrait": "assets/heroes/rubick.png",
+      "minimapIcon": "assets/minimap/rubick.png",
+      "meta": {
+        "winRate": 48.44,
+        "matches": 470911
+      },
+      "innateAbility": {
+        "name": "Curiosity",
+        "icon": "assets/innates/rubick_rubick_curiosity.png",
+        "description": "Rubick gains %curiosity_per_level% stack of Curiosity per level that grants him %curiosity_attack_damage% base damage, %curiosity_modifier_amp%%% Buff/Debuff Duration, and %curiosity_aoe_bonus% AOE Bonus. \u003Cbr\u003E\u003Cbr\u003EIf Rubick sees an enemy Hero cast an ability within %charge_radius% distance of him, he gains %curiosity_per_spell_cast% Curiosity for %curiosity_duration% seconds.  If an enemy Hero dies while Rubick has Curiosity from them and he damaged them in the last %grace_period% seconds, he gains %curiosity_per_kill% Curiosity permanently."
+      },
+      "coachingHook": "Telekinesis catch and Spell Steal punish drafts built around high-impact ultimates."
+    },
+    {
+      "id": 87,
+      "slug": "disruptor",
+      "name": "Disruptor",
+      "primaryAttribute": "Intelligence",
+      "positions": {
+        "primary": "Pos5",
+        "flex": [
+          "Pos4"
+        ]
+      },
+      "traits": [
+        "Initiator",
+        "HardCC"
+      ],
+      "complexity": 2,
+      "noMicro": true,
+      "portrait": "assets/heroes/disruptor.png",
+      "minimapIcon": "assets/minimap/disruptor.png",
+      "meta": {
+        "winRate": 51.24,
+        "matches": 216321
+      },
+      "innateAbility": {
+        "name": "Electromagnetic Repulsion",
+        "icon": "assets/innates/disruptor_disruptor_electromagnetic_repulsion.png",
+        "description": "Whenever Disruptor takes more than %damage_threshold% damage from any source within %effect_radius% radius, all nearby enemies within take damage equal to %damage_per_int%x of Disruptor\u0027s Intelligence, and are pushed back up to a %effect_radius% distance away."
+      },
+      "coachingHook": "Glimpse punishes TP rotations and Static Storm locks down spell-reliant cores."
+    },
+    {
+      "id": 88,
+      "slug": "nyx_assassin",
+      "name": "Nyx Assassin",
+      "primaryAttribute": "Universal",
+      "positions": {
+        "primary": "Pos4",
+        "flex": []
+      },
+      "traits": [
+        "Initiator",
+        "HardCC",
+        "Burst",
+        "Escape"
+      ],
+      "complexity": 2,
+      "noMicro": true,
+      "portrait": "assets/heroes/nyx_assassin.png",
+      "minimapIcon": "assets/minimap/nyx_assassin.png",
+      "meta": {
+        "winRate": 52.29,
+        "matches": 212491
+      },
+      "innateAbility": {
+        "name": "Scarab Metabolism",
+        "icon": "assets/innates/nyx_assassin_nyx_assassin_scarab_metabolism.png",
+        "description": "After %out_of_combat_time%s without taking damage, Nyx Assassin gains bonus movement speed and regenerates based on his max health and max mana per second."
+      },
+      "coachingHook": "Spiked Carapace and Vendetta burst punish high-intelligence cores and AoE spellcasters."
+    },
+    {
+      "id": 89,
+      "slug": "naga_siren",
+      "name": "Naga Siren",
+      "primaryAttribute": "Agility",
+      "positions": {
+        "primary": "Pos1",
+        "flex": [
+          "Pos4"
+        ]
+      },
+      "traits": [
+        "Waveclear",
+        "Pusher",
+        "Initiator",
+        "Save"
+      ],
+      "complexity": 2,
+      "noMicro": false,
+      "portrait": "assets/heroes/naga_siren.png",
+      "minimapIcon": "assets/minimap/naga_siren.png",
+      "meta": {
+        "winRate": 49.36,
+        "matches": 42485
+      },
+      "innateAbility": {
+        "name": "Eelskin",
+        "icon": "assets/innates/innate_icon.png",
+        "description": "Naga Siren has bonus evasion, increased per every other Naga Siren within %radius% radius."
+      },
+      "coachingHook": "Illusion map pressure starves enemy farm while Song of the Siren resets bad fights."
+    },
+    {
+      "id": 90,
+      "slug": "keeper_of_the_light",
+      "name": "Keeper of the Light",
+      "primaryAttribute": "Intelligence",
+      "positions": {
+        "primary": "Pos4",
+        "flex": [
+          "Pos2",
+          "Pos5"
+        ]
+      },
+      "traits": [
+        "Waveclear",
+        "Save"
+      ],
+      "complexity": 2,
+      "noMicro": true,
+      "portrait": "assets/heroes/keeper_of_the_light.png",
+      "minimapIcon": "assets/minimap/keeper_of_the_light.png",
+      "meta": {
+        "winRate": 47.13,
+        "matches": 91780
+      },
+      "innateAbility": {
+        "name": "Bright Speed",
+        "icon": "assets/innates/keeper_of_the_light_keeper_of_the_light_bright_speed.png",
+        "description": "Keeper of the Light gains \u003Cspan class=\u0022GameplayVariable\u0022\u003E1\u003C/span\u003E movement speed for every %intelligence_per_speed% Intelligence.\u003Cbr\u003E\u003Cbr\u003EWhenever Keeper of the Light moves %movement_per_vision% distance, he leaves behind light that allows him to see %vision_radius% range for %vision_duration% seconds."
+      },
+      "coachingHook": "Chakra Magic accelerates spell-heavy cores while Illuminate defends towers safely."
+    },
+    {
+      "id": 91,
+      "slug": "wisp",
+      "name": "Io",
+      "primaryAttribute": "Universal",
+      "positions": {
+        "primary": "Pos5",
+        "flex": [
+          "Pos4"
+        ]
+      },
+      "traits": [
+        "Save"
+      ],
+      "complexity": 3,
+      "noMicro": true,
+      "portrait": "assets/heroes/wisp.png",
+      "minimapIcon": "assets/minimap/wisp.png",
+      "meta": {
+        "winRate": 47.08,
+        "matches": 88845
+      },
+      "innateAbility": {
+        "name": "Equilibrium",
+        "icon": "assets/innates/wisp_wisp_equilibrium.png",
+        "description": "Io gains outgoing damage amplification the closer it is to full health, and Health Restoration and Healing Amplification the closer it is to zero health."
+      },
+      "coachingHook": "Tether sustain and global Relocate turn one strong carry into a two-hero map threat."
+    },
+    {
+      "id": 92,
+      "slug": "visage",
+      "name": "Visage",
+      "primaryAttribute": "Universal",
+      "positions": {
+        "primary": "Pos3",
+        "flex": [
+          "Pos2"
+        ]
+      },
+      "traits": [
+        "Burst",
+        "Pusher",
+        "HardCC"
+      ],
+      "complexity": 3,
+      "noMicro": false,
+      "portrait": "assets/heroes/visage.png",
+      "minimapIcon": "assets/minimap/visage.png",
+      "meta": {
+        "winRate": 53.21,
+        "matches": 44152
+      },
+      "innateAbility": {
+        "name": "Silent as the Grave",
+        "icon": "assets/innates/visage_visage_silent_as_the_grave.png",
+        "description": "Visage gains flying movement and bonus movement speed.  Upon attacking or casting, the speed and flying movement are lost and Visage and his familiars deal additional attack damage for %bonus_duration%s."
+      },
+      "coachingHook": "Familiar chain stuns and Gravekeeper\u0027s Cloak punish squishy backliners and melt towers."
+    },
+    {
+      "id": 93,
+      "slug": "slark",
+      "name": "Slark",
+      "primaryAttribute": "Agility",
+      "positions": {
+        "primary": "Pos1",
+        "flex": []
+      },
+      "traits": [
+        "Escape",
+        "Burst"
+      ],
+      "complexity": 2,
+      "noMicro": true,
+      "portrait": "assets/heroes/slark.png",
+      "minimapIcon": "assets/minimap/slark.png",
+      "meta": {
+        "winRate": 49.48,
+        "matches": 336011
+      },
+      "innateAbility": {
+        "name": "Essence Shift",
+        "icon": "assets/innates/slark_slark_essence_shift.png",
+        "description": "Slark steals the life essence of enemy heroes with his attacks, draining %stat_loss% of each of their attributes and converting them to bonus %agi_gain% Agility. If Slark kills an affected enemy hero, he permanently steals %stat_loss% Agility."
+      },
+      "coachingHook": "Dark Pact shrugs off single-target disables while Essence Shift wins extended brawls."
+    },
+    {
+      "id": 94,
+      "slug": "medusa",
+      "name": "Medusa",
+      "primaryAttribute": "Agility",
+      "positions": {
+        "primary": "Pos1",
+        "flex": []
+      },
+      "traits": [
+        "Frontline",
+        "Waveclear",
+        "Pusher"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/medusa.png",
+      "minimapIcon": "assets/minimap/medusa.png",
+      "meta": {
+        "winRate": 51.08,
+        "matches": 77826
+      },
+      "innateAbility": {
+        "name": "Mana Shield",
+        "icon": "assets/innates/medusa_medusa_mana_shield.png",
+        "description": "Creates a shield that absorbs %absorption_pct%%% of incoming damage in exchange for Medusa\u0027s mana. Illusions absorb %illusion_percentage%%% less damage per point of mana."
+      },
+      "coachingHook": "Mana Shield durability and Stone Gaze anchor late-game sieges against melee dive."
+    },
+    {
+      "id": 95,
+      "slug": "troll_warlord",
+      "name": "Troll Warlord",
+      "primaryAttribute": "Agility",
+      "positions": {
+        "primary": "Pos1",
+        "flex": [
+          "Pos2"
+        ]
+      },
+      "traits": [
+        "Pusher",
+        "Frontline",
+        "Burst"
+      ],
+      "complexity": 2,
+      "noMicro": true,
+      "portrait": "assets/heroes/troll_warlord.png",
+      "minimapIcon": "assets/minimap/troll_warlord.png",
+      "meta": {
+        "winRate": 53.65,
+        "matches": 120653
+      },
+      "innateAbility": {
+        "name": "Battle Stance",
+        "icon": "assets/innates/troll_warlord_troll_warlord_switch_stance.png",
+        "description": "Troll Warlord swaps from using ranged to melee attacks. While melee, Troll Warlord\u0027s base attack time is improved to %base_attack_time%.\u003Cbr\u003E\u003Cbr\u003ETroll Warlord gains %armor_per_interval% armor per %attack_speed_interval% bonus attack speed."
+      },
+      "coachingHook": "Wins manfights outright and converts pickoffs into towers with Battle Trance."
+    },
+    {
+      "id": 96,
+      "slug": "centaur",
+      "name": "Centaur Warrunner",
+      "primaryAttribute": "Strength",
+      "positions": {
+        "primary": "Pos3",
+        "flex": []
+      },
+      "traits": [
+        "Initiator",
+        "Frontline",
+        "HardCC",
+        "Save"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/centaur.png",
+      "minimapIcon": "assets/minimap/centaur.png",
+      "meta": {
+        "winRate": 47.36,
+        "matches": 100865
+      },
+      "innateAbility": {
+        "name": "Horsepower",
+        "icon": "assets/innates/innate_icon.png",
+        "description": "Centaur Warrunner gains %strength_to_movement_pct%%% of his strength as bonus movement speed.\u003Cbr\u003E\u003Cbr\u003E This Movement speed bonus does not stack with bonuses from boots."
+      },
+      "coachingHook": "Blink Hoof Stomp starts clean fights and Stampede disengages or chases globally."
+    },
+    {
+      "id": 97,
+      "slug": "magnataur",
+      "name": "Magnus",
+      "primaryAttribute": "Universal",
+      "positions": {
+        "primary": "Pos3",
+        "flex": [
+          "Pos2",
+          "Pos4"
+        ]
+      },
+      "traits": [
+        "Initiator",
+        "Frontline",
+        "HardCC",
+        "Waveclear"
+      ],
+      "complexity": 2,
+      "noMicro": true,
+      "portrait": "assets/heroes/magnataur.png",
+      "minimapIcon": "assets/minimap/magnataur.png",
+      "meta": {
+        "winRate": 50.42,
+        "matches": 333085
+      },
+      "innateAbility": {
+        "name": "Solid Core",
+        "icon": "assets/innates/magnataur_magnataur_solid_core.png",
+        "description": "Magnus has increased slow resistance and suffers less knockback from enemy\u0027s abilities and items."
+      },
+      "coachingHook": "Empower accelerates melee carries while Reverse Polarity and Skewer swing teamfights."
+    },
+    {
+      "id": 98,
+      "slug": "shredder",
+      "name": "Timbersaw",
+      "primaryAttribute": "Strength",
+      "positions": {
+        "primary": "Pos3",
+        "flex": [
+          "Pos2"
+        ]
+      },
+      "traits": [
+        "Frontline",
+        "Burst",
+        "Waveclear",
+        "Escape"
+      ],
+      "complexity": 2,
+      "noMicro": true,
+      "portrait": "assets/heroes/shredder.png",
+      "minimapIcon": "assets/minimap/shredder.png",
+      "meta": {
+        "winRate": 44.58,
+        "matches": 110499
+      },
+      "innateAbility": {
+        "name": "Exposure Therapy",
+        "icon": "assets/innates/shredder_shredder_exposure_therapy.png",
+        "description": "Whenever Timbersaw destroys a tree, he gains mana."
+      },
+      "coachingHook": "Reactive Armor and pure-damage Whirling Death shred strength-heavy melee lineups."
+    },
+    {
+      "id": 99,
+      "slug": "bristleback",
+      "name": "Bristleback",
+      "primaryAttribute": "Strength",
+      "positions": {
+        "primary": "Pos3",
+        "flex": [
+          "Pos1"
+        ]
+      },
+      "traits": [
+        "Frontline",
+        "Waveclear"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/bristleback.png",
+      "minimapIcon": "assets/minimap/bristleback.png",
+      "meta": {
+        "winRate": 49.59,
+        "matches": 197255
+      },
+      "innateAbility": {
+        "name": "Prickly",
+        "icon": "assets/innates/innate_icon.png",
+        "description": "Bristleback has bonus damage and debuff duration amp against enemy heroes that are behind him."
+      },
+      "coachingHook": "Relentless Quill Spray pressure overwhelms drafts that lack Break or sustained burst."
+    },
+    {
+      "id": 100,
+      "slug": "tusk",
+      "name": "Tusk",
+      "primaryAttribute": "Strength",
+      "positions": {
+        "primary": "Pos4",
+        "flex": [
+          "Pos5",
+          "Pos3"
+        ]
+      },
+      "traits": [
+        "Initiator",
+        "HardCC",
+        "Save",
+        "Burst"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/tusk.png",
+      "minimapIcon": "assets/minimap/tusk.png",
+      "meta": {
+        "winRate": 48.16,
+        "matches": 111972
+      },
+      "innateAbility": {
+        "name": "Bitter Chill",
+        "icon": "assets/innates/tusk_tusk_bitter_chill.png",
+        "description": "Passively slows the attack speed of all enemy heroes within a %radius% unit radius."
+      },
+      "coachingHook": "Snowball saves allies from burst combos and Walrus Punch pierces BKB for instant catch."
+    },
+    {
+      "id": 101,
+      "slug": "skywrath_mage",
+      "name": "Skywrath Mage",
+      "primaryAttribute": "Intelligence",
+      "positions": {
+        "primary": "Pos4",
+        "flex": [
+          "Pos2",
+          "Pos5"
+        ]
+      },
+      "traits": [
+        "Burst"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/skywrath_mage.png",
+      "minimapIcon": "assets/minimap/skywrath_mage.png",
+      "meta": {
+        "winRate": 49.79,
+        "matches": 327777
+      },
+      "innateAbility": {
+        "name": "Shield of the Scion",
+        "icon": "assets/innates/skywrath_mage_skywrath_mage_shield_of_the_scion.png",
+        "description": "Every time Skywrath Mage deals magical damage to an enemy hero with his abilities, he gains bonus intelligence and a small magic damage barrier. Each buff stacks independently."
+      },
+      "coachingHook": "Instant Ancient Seal silence and Mystic Flare melt low-mobility cores before Force Staff."
+    },
+    {
+      "id": 102,
+      "slug": "abaddon",
+      "name": "Abaddon",
+      "primaryAttribute": "Universal",
+      "positions": {
+        "primary": "Pos5",
+        "flex": [
+          "Pos3",
+          "Pos1"
+        ]
+      },
+      "traits": [
+        "Frontline",
+        "Save"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/abaddon.png",
+      "minimapIcon": "assets/minimap/abaddon.png",
+      "meta": {
+        "winRate": 55.47,
+        "matches": 356527
+      },
+      "innateAbility": {
+        "name": "Withering Mist",
+        "icon": "assets/innates/abaddon_abaddon_withering_mist.png",
+        "description": "Damaging enemies reduces their Health Restoration for %duration%s. The lower the enemy\u0027s HP, the stronger the Health restoration reduction effect. Minimum effect of %min_heal_reduction_pct%%% at full health. Maximum effect at zero health.\u003Cbr\u003E\u003Cbr\u003EDoes not apply from item damage."
+      },
+      "coachingHook": "Aphotic Shield hard-dispels stuns on your carry while Borrowed Time anchors the front."
+    },
+    {
+      "id": 103,
+      "slug": "elder_titan",
+      "name": "Elder Titan",
+      "primaryAttribute": "Strength",
+      "positions": {
+        "primary": "Pos5",
+        "flex": [
+          "Pos4",
+          "Pos3"
+        ]
+      },
+      "traits": [
+        "Initiator",
+        "HardCC"
+      ],
+      "complexity": 2,
+      "noMicro": false,
+      "portrait": "assets/heroes/elder_titan.png",
+      "minimapIcon": "assets/minimap/elder_titan.png",
+      "meta": {
+        "winRate": 50,
+        "matches": 52990
+      },
+      "innateAbility": {
+        "name": "Momentum",
+        "icon": "assets/innates/innate_icon.png",
+        "description": "Elder Titan gains armor equal to a percentage of his bonus movement speed."
+      },
+      "coachingHook": "Natural Order strips base armor from agility carries and Earth Splitter punishes clumps."
+    },
+    {
+      "id": 104,
+      "slug": "legion_commander",
+      "name": "Legion Commander",
+      "primaryAttribute": "Strength",
+      "positions": {
+        "primary": "Pos3",
+        "flex": []
+      },
+      "traits": [
+        "Initiator",
+        "Frontline",
+        "HardCC",
+        "Save"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/legion_commander.png",
+      "minimapIcon": "assets/minimap/legion_commander.png",
+      "meta": {
+        "winRate": 51.85,
+        "matches": 369974
+      },
+      "innateAbility": {
+        "name": "Outfight Them!",
+        "icon": "assets/innates/legion_commander_legion_commander_outfight_them.png",
+        "description": "When Legion Commander or an allied Hero within %radius% range casts an ability, they gain bonus armor for %duration%s; allies gain %ally_factor%%% of the value.  This bonus stacks independently."
+      },
+      "coachingHook": "Press the Attack dispels allies and Blink Duel punishes elusive cores through BKB."
+    },
+    {
+      "id": 105,
+      "slug": "techies",
+      "name": "Techies",
+      "primaryAttribute": "Universal",
+      "positions": {
+        "primary": "Pos4",
+        "flex": [
+          "Pos5"
+        ]
+      },
+      "traits": [
+        "Burst",
+        "Waveclear",
+        "HardCC"
+      ],
+      "complexity": 2,
+      "noMicro": true,
+      "portrait": "assets/heroes/techies.png",
+      "minimapIcon": "assets/minimap/techies.png",
+      "meta": {
+        "winRate": 50.7,
+        "matches": 248383
+      },
+      "innateAbility": {
+        "name": "M.A.D.",
+        "icon": "assets/innates/techies_techies_mutually_assured_destruction.png",
+        "description": "Techies gain a percentage of their mana pool as bonus mana regeneration.\u003Cbr\u003E\u003Cbr\u003EWhen Techies die, they leave behind a barrel that explodes after %explosion_delay%s, damaging enemies in an area around it. Damage is based on Techies\u0027 max mana."
+      },
+      "coachingHook": "Blast Off engages and Proximity Mines control choke points and punish melee pushes."
+    },
+    {
+      "id": 106,
+      "slug": "ember_spirit",
+      "name": "Ember Spirit",
+      "primaryAttribute": "Agility",
+      "positions": {
+        "primary": "Pos2",
+        "flex": []
+      },
+      "traits": [
+        "Initiator",
+        "Escape",
+        "Waveclear",
+        "Burst"
+      ],
+      "complexity": 2,
+      "noMicro": true,
+      "portrait": "assets/heroes/ember_spirit.png",
+      "minimapIcon": "assets/minimap/ember_spirit.png",
+      "meta": {
+        "winRate": 47.2,
+        "matches": 101423
+      },
+      "innateAbility": {
+        "name": "Immolation",
+        "icon": "assets/innates/innate_icon.png",
+        "description": "Ember Spirit is continuously burning, dealing damage per second to all nearby enemies at all times."
+      },
+      "coachingHook": "Fire Remnant mobility and Sleight of Fist poke let you pressure sidelanes safely."
+    },
+    {
+      "id": 107,
+      "slug": "earth_spirit",
+      "name": "Earth Spirit",
+      "primaryAttribute": "Strength",
+      "positions": {
+        "primary": "Pos4",
+        "flex": [
+          "Pos2",
+          "Pos3"
+        ]
+      },
+      "traits": [
+        "Initiator",
+        "HardCC",
+        "Escape"
+      ],
+      "complexity": 3,
+      "noMicro": true,
+      "portrait": "assets/heroes/earth_spirit.png",
+      "minimapIcon": "assets/minimap/earth_spirit.png",
+      "meta": {
+        "winRate": 46.82,
+        "matches": 59327
+      },
+      "innateAbility": {
+        "name": "Stone Remnant",
+        "icon": "assets/innates/earth_spirit_earth_spirit_stone_caller.png",
+        "description": "Call a Stone Remnant to the target location.  Stone Remnants have no vision and are invulnerable, and can be used with Earth Spirit\u0027s abilities.  Calling a Stone Remnant consumes a charge, which recharge over time. Stone Remnant has %AbilityCharges% charges.\u003Cbr\u003E\u003Cbr\u003EEarth Spirit passively gains %attack_damage_per_stone%%% bonus damage per unused Stone Remnant charge, and gains an additional %attack_damage_per_stone_used%%% bonus damage for %buff_duration%s when a Stone Remnant is targeted with an ability (does not stack)."
+      },
+      "coachingHook": "Rolling Boulder gap-close and silence disrupt backline casters from early rotations."
+    },
+    {
+      "id": 108,
+      "slug": "abyssal_underlord",
+      "name": "Underlord",
+      "primaryAttribute": "Strength",
+      "positions": {
+        "primary": "Pos3",
+        "flex": []
+      },
+      "traits": [
+        "Frontline",
+        "Waveclear",
+        "HardCC",
+        "Save"
+      ],
+      "complexity": 2,
+      "noMicro": true,
+      "portrait": "assets/heroes/abyssal_underlord.png",
+      "minimapIcon": "assets/minimap/abyssal_underlord.png",
+      "meta": {
+        "winRate": 49.42,
+        "matches": 103001
+      },
+      "innateAbility": {
+        "name": "Invading Force",
+        "icon": "assets/innates/innate_icon.png",
+        "description": "After an allied hero Teleports, they temporarily gain a Physical Damage Barrier based on their max health and Movement Speed. Allies receive %dark_portal_multiplier%x bonuses if teleporting via Fiend\u0027s Gate."
+      },
+      "coachingHook": "Atrophy Aura weakens right-clickers while Firestorm and Fiend\u0027s Gate control map tempo."
+    },
+    {
+      "id": 109,
+      "slug": "terrorblade",
+      "name": "Terrorblade",
+      "primaryAttribute": "Agility",
+      "positions": {
+        "primary": "Pos1",
+        "flex": []
+      },
+      "traits": [
+        "Pusher",
+        "Frontline",
+        "Burst"
+      ],
+      "complexity": 2,
+      "noMicro": false,
+      "portrait": "assets/heroes/terrorblade.png",
+      "minimapIcon": "assets/minimap/terrorblade.png",
+      "meta": {
+        "winRate": 45.9,
+        "matches": 76614
+      },
+      "innateAbility": {
+        "name": "Dark Unity",
+        "icon": "assets/innates/innate_icon.png",
+        "description": "Nearby Illusions created by Terrorblade have bonus attack damage."
+      },
+      "coachingHook": "Metamorphosis sieges towers on cooldown and Sunder punishes single-target dive."
+    },
+    {
+      "id": 110,
+      "slug": "phoenix",
+      "name": "Phoenix",
+      "primaryAttribute": "Strength",
+      "positions": {
+        "primary": "Pos4",
+        "flex": [
+          "Pos5",
+          "Pos3"
+        ]
+      },
+      "traits": [
+        "Initiator",
+        "HardCC",
+        "Waveclear",
+        "Escape"
+      ],
+      "complexity": 2,
+      "noMicro": true,
+      "portrait": "assets/heroes/phoenix.png",
+      "minimapIcon": "assets/minimap/phoenix.png",
+      "meta": {
+        "winRate": 48.52,
+        "matches": 85084
+      },
+      "innateAbility": {
+        "name": "Dying Light",
+        "icon": "assets/innates/phoenix_phoenix_dying_light.png",
+        "description": "Phoenix deals %damage_pct%%% of its missing health as magic damage to all enemies in a %radius% radius every second."
+      },
+      "coachingHook": "Fire Spirits cripple attack speed and Supernova punishes drafts with slow right-clicks."
+    },
+    {
+      "id": 111,
+      "slug": "oracle",
+      "name": "Oracle",
+      "primaryAttribute": "Intelligence",
+      "positions": {
+        "primary": "Pos5",
+        "flex": []
+      },
+      "traits": [
+        "Save",
+        "Burst"
+      ],
+      "complexity": 3,
+      "noMicro": true,
+      "portrait": "assets/heroes/oracle.png",
+      "minimapIcon": "assets/minimap/oracle.png",
+      "meta": {
+        "winRate": 50.45,
+        "matches": 94927
+      },
+      "innateAbility": {
+        "name": "Prognosticate",
+        "icon": "assets/innates/innate_icon.png",
+        "description": "Oracle will predict and announce to allies, where the next power rune will spawn (top or bottom) as well as Roshan\u0027s exact respawn time."
+      },
+      "coachingHook": "False Promise and Fortune\u0027s End dispel heavy debuffs and deny enemy burst initiations."
+    },
+    {
+      "id": 112,
+      "slug": "winter_wyvern",
+      "name": "Winter Wyvern",
+      "primaryAttribute": "Intelligence",
+      "positions": {
+        "primary": "Pos5",
+        "flex": [
+          "Pos4",
+          "Pos3"
+        ]
+      },
+      "traits": [
+        "Save",
+        "Waveclear",
+        "HardCC"
+      ],
+      "complexity": 2,
+      "noMicro": true,
+      "portrait": "assets/heroes/winter_wyvern.png",
+      "minimapIcon": "assets/minimap/winter_wyvern.png",
+      "meta": {
+        "winRate": 49.43,
+        "matches": 125085
+      },
+      "innateAbility": {
+        "name": "Eldwurm\u0027s Edda",
+        "icon": "assets/innates/winter_wyvern_winter_wyvern_eldwurms_edda.png",
+        "description": "Grants Winter Wyvern the item Eldwurm\u0027s Edda, which can be consumed to increase the current and maximum level of a basic ability by one and Winter Wyvern\u0027s base intelligence by %tooltip_int_pct%%% of its current value at the time of consumption."
+      },
+      "coachingHook": "Cold Embrace stops physical burst and Winter\u0027s Curse turns enemy carries against allies."
+    },
+    {
+      "id": 113,
+      "slug": "arc_warden",
+      "name": "Arc Warden",
+      "primaryAttribute": "Universal",
+      "positions": {
+        "primary": "Pos2",
+        "flex": [
+          "Pos1"
+        ]
+      },
+      "traits": [
+        "Pusher",
+        "Waveclear",
+        "Burst"
+      ],
+      "complexity": 3,
+      "noMicro": false,
+      "portrait": "assets/heroes/arc_warden.png",
+      "minimapIcon": "assets/minimap/arc_warden.png",
+      "meta": {
+        "winRate": 51.5,
+        "matches": 143321
+      },
+      "innateAbility": {
+        "name": "Runic Infusion",
+        "icon": "assets/innates/arc_warden_arc_warden_runic_infusion.png",
+        "description": "Runes of Power fuse to the Self. Arc Warden gains \u002B%all_attribute_bonus_per_stack% all attributes permanently whenever Arc Warden or the Tempest Double activates a Power Rune."
+      },
+      "coachingHook": "Tempest Double applies safe split-push pressure and Magnetic Field protects high ground."
+    },
+    {
+      "id": 114,
+      "slug": "monkey_king",
+      "name": "Monkey King",
+      "primaryAttribute": "Agility",
+      "positions": {
+        "primary": "Pos1",
+        "flex": [
+          "Pos2",
+          "Pos4"
+        ]
+      },
+      "traits": [
+        "Initiator",
+        "Frontline",
+        "HardCC",
+        "Escape"
+      ],
+      "complexity": 2,
+      "noMicro": true,
+      "portrait": "assets/heroes/monkey_king.png",
+      "minimapIcon": "assets/minimap/monkey_king.png",
+      "meta": {
+        "winRate": 50.73,
+        "matches": 460092
+      },
+      "innateAbility": {
+        "name": "Mischief",
+        "icon": "assets/innates/monkey_king_monkey_king_mischief.png",
+        "description": "Changes Monkey King\u0027s shape to deceive opponents, using the environment nearby as inspiration for the disguise. Taking damage, attacking, or using any item or ability breaks Monkey King\u0027s disguise. Grants damage immunity for %invul_duration% seconds upon transforming."
+      },
+      "coachingHook": "Jingu Mastery punishes melee lanes and Wukong\u0027s Command dominates objective fights."
+    },
+    {
+      "id": 119,
+      "slug": "dark_willow",
+      "name": "Dark Willow",
+      "primaryAttribute": "Intelligence",
+      "positions": {
+        "primary": "Pos4",
+        "flex": [
+          "Pos5"
+        ]
+      },
+      "traits": [
+        "HardCC",
+        "Burst",
+        "Escape"
+      ],
+      "complexity": 2,
+      "noMicro": true,
+      "portrait": "assets/heroes/dark_willow.png",
+      "minimapIcon": "assets/minimap/dark_willow.png",
+      "meta": {
+        "winRate": 48.29,
+        "matches": 170008
+      },
+      "innateAbility": {
+        "name": "Pixie Dust",
+        "icon": "assets/innates/innate_icon.png",
+        "description": "Dark Willow gains %hp_regen_amp%%% bonus Health and Mana Regeneration, increased to %hp_regen_amp_out_of_world%%% while she is untargetable or invulnerable."
+      },
+      "coachingHook": "Shadow Realm survivability and Terrorize disrupt grouped fights and punish low-AoE cores."
+    },
+    {
+      "id": 120,
+      "slug": "pangolier",
+      "name": "Pangolier",
+      "primaryAttribute": "Universal",
+      "positions": {
+        "primary": "Pos2",
+        "flex": [
+          "Pos3"
+        ]
+      },
+      "traits": [
+        "Initiator",
+        "Frontline",
+        "HardCC",
+        "Waveclear",
+        "Escape"
+      ],
+      "complexity": 2,
+      "noMicro": true,
+      "portrait": "assets/heroes/pangolier.png",
+      "minimapIcon": "assets/minimap/pangolier.png",
+      "meta": {
+        "winRate": 45.13,
+        "matches": 62864
+      },
+      "innateAbility": {
+        "name": "Fortune Favors the Bold",
+        "icon": "assets/innates/pangolier_pangolier_fortune_favors_the_bold.png",
+        "description": "Random item and ability effects of enemies near Pangolier have a reduced chance to affect him."
+      },
+      "coachingHook": "Rolling Thunder chaos and Swashbuckle poke disrupt backlines and shove lanes safely."
+    },
+    {
+      "id": 121,
+      "slug": "grimstroke",
+      "name": "Grimstroke",
+      "primaryAttribute": "Intelligence",
+      "positions": {
+        "primary": "Pos5",
+        "flex": [
+          "Pos4"
+        ]
+      },
+      "traits": [
+        "HardCC",
+        "Waveclear",
+        "Burst"
+      ],
+      "complexity": 2,
+      "noMicro": true,
+      "portrait": "assets/heroes/grimstroke.png",
+      "minimapIcon": "assets/minimap/grimstroke.png",
+      "meta": {
+        "winRate": 52.5,
+        "matches": 220164
+      },
+      "innateAbility": {
+        "name": "Ink Trail",
+        "icon": "assets/innates/grimstroke_grimstroke_ink_trail.png",
+        "description": "Grimstroke\u0027s attacks and spells cause affected enemy heroes to leave a trail of Ink behind them and deal less damage to Grimstroke for %debuff_duration%s."
+      },
+      "coachingHook": "Soulbind doubles single-target disables and Ink Swell supercharges melee initiators."
+    },
+    {
+      "id": 123,
+      "slug": "hoodwink",
+      "name": "Hoodwink",
+      "primaryAttribute": "Agility",
+      "positions": {
+        "primary": "Pos4",
+        "flex": [
+          "Pos5",
+          "Pos2"
+        ]
+      },
+      "traits": [
+        "HardCC",
+        "Burst",
+        "Waveclear",
+        "Escape"
+      ],
+      "complexity": 2,
+      "noMicro": true,
+      "portrait": "assets/heroes/hoodwink.png",
+      "minimapIcon": "assets/minimap/hoodwink.png",
+      "meta": {
+        "winRate": 47.21,
+        "matches": 248865
+      },
+      "innateAbility": {
+        "name": "Mistwoods Wayfarer",
+        "icon": "assets/innates/hoodwink_hoodwink_mistwoods_wayfarer.png",
+        "description": "Hoodwink has a chance to redirect enemy attacks to a nearby tree."
+      },
+      "coachingHook": "Bushwhack tree catch and Sharpshooter Break punish passive-reliant cores from range."
+    },
+    {
+      "id": 126,
+      "slug": "void_spirit",
+      "name": "Void Spirit",
+      "primaryAttribute": "Universal",
+      "positions": {
+        "primary": "Pos2",
+        "flex": []
+      },
+      "traits": [
+        "Initiator",
+        "Escape",
+        "Burst",
+        "Waveclear"
+      ],
+      "complexity": 2,
+      "noMicro": true,
+      "portrait": "assets/heroes/void_spirit.png",
+      "minimapIcon": "assets/minimap/void_spirit.png",
+      "meta": {
+        "winRate": 50.18,
+        "matches": 146893
+      },
+      "innateAbility": {
+        "name": "Intrinsic Edge",
+        "icon": "assets/innates/void_spirit_void_spirit_intrinsic_edge.png",
+        "description": "Void Spirit gains %damage_stat_bonus_pct%%% more attack damage per point of each attribute, and %secondary_stat_bonus_pct%%% more HP regen from Strength, attack speed from Agility, and mana regen from Intelligence."
+      },
+      "coachingHook": "Dissimilate and Astral Step deliver fast backline burst while dodging telegraphed spells."
+    },
+    {
+      "id": 128,
+      "slug": "snapfire",
+      "name": "Snapfire",
+      "primaryAttribute": "Universal",
+      "positions": {
+        "primary": "Pos4",
+        "flex": [
+          "Pos5",
+          "Pos2"
+        ]
+      },
+      "traits": [
+        "Burst",
+        "Waveclear",
+        "HardCC",
+        "Save"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/snapfire.png",
+      "minimapIcon": "assets/minimap/snapfire.png",
+      "meta": {
+        "winRate": 45.48,
+        "matches": 159446
+      },
+      "innateAbility": {
+        "name": "Boomstick",
+        "icon": "assets/innates/snapfire_snapfire_boomstick.png",
+        "description": "Snapfire deals more damage to nearby enemies."
+      },
+      "coachingHook": "Firesnap Cookie repositions allies or starts stuns while Mortimer Kisses zones objectives."
+    },
+    {
+      "id": 129,
+      "slug": "mars",
+      "name": "Mars",
+      "primaryAttribute": "Strength",
+      "positions": {
+        "primary": "Pos3",
+        "flex": [
+          "Pos2"
+        ]
+      },
+      "traits": [
+        "Initiator",
+        "Frontline",
+        "HardCC",
+        "Waveclear"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/mars.png",
+      "minimapIcon": "assets/minimap/mars.png",
+      "meta": {
+        "winRate": 49.14,
+        "matches": 123501
+      },
+      "innateAbility": {
+        "name": "Dauntless",
+        "icon": "assets/innates/innate_icon.png",
+        "description": "Mars gets more HP Regen the more he is outnumbered by enemy heroes in %radius% radius."
+      },
+      "coachingHook": "Arena of Blood traps immobile cores and blocks ranged projectiles for clean teamfights."
+    },
+    {
+      "id": 131,
+      "slug": "ringmaster",
+      "name": "Ringmaster",
+      "primaryAttribute": "Intelligence",
+      "positions": {
+        "primary": "Pos4",
+        "flex": [
+          "Pos5"
+        ]
+      },
+      "traits": [
+        "Save",
+        "HardCC",
+        "Burst"
+      ],
+      "complexity": 2,
+      "noMicro": true,
+      "portrait": "assets/heroes/ringmaster.png",
+      "minimapIcon": "assets/minimap/ringmaster.png",
+      "meta": {
+        "winRate": 48.65,
+        "matches": 141681
+      },
+      "innateAbility": {
+        "name": "Dark Carnival Barker",
+        "icon": "assets/innates/ringmaster_ringmaster_dark_carnival_souvenirs.png",
+        "description": "Ringmaster receives a random single-use Dark Carnival Souvenir whenever an enemy hero dies within %souvenir_collection_range% units of him. Additional Souvenirs are held as charges.\u003Cbr\u003E\u003Cbr\u003EIf Ringmaster does not have a Souvenir when he dies he will be granted one."
+      },
+      "coachingHook": "Escape Act saves focused allies while Wheel of Wonder disrupts cramped teamfights."
+    },
+    {
+      "id": 135,
+      "slug": "dawnbreaker",
+      "name": "Dawnbreaker",
+      "primaryAttribute": "Strength",
+      "positions": {
+        "primary": "Pos3",
+        "flex": [
+          "Pos4",
+          "Pos5"
+        ]
+      },
+      "traits": [
+        "Initiator",
+        "Frontline",
+        "HardCC",
+        "Save",
+        "Waveclear"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/dawnbreaker.png",
+      "minimapIcon": "assets/minimap/dawnbreaker.png",
+      "meta": {
+        "winRate": 51.45,
+        "matches": 168103
+      },
+      "innateAbility": {
+        "name": "Break of Dawn",
+        "icon": "assets/innates/innate_icon.png",
+        "description": "Whenever the sun comes out, Dawnbreaker gains bonus base damage and vision that decreases throughout the course of the day. If Dawnbreaker causes the day these bonuses are at full power for the entirety of that daytime."
+      },
+      "coachingHook": "Global Solar Guardian turns enemy dives into counter-initiations with AoE stun and heal."
+    },
+    {
+      "id": 136,
+      "slug": "marci",
+      "name": "Marci",
+      "primaryAttribute": "Universal",
+      "positions": {
+        "primary": "Pos4",
+        "flex": [
+          "Pos5",
+          "Pos3",
+          "Pos1"
+        ]
+      },
+      "traits": [
+        "Initiator",
+        "HardCC",
+        "Burst",
+        "Escape"
+      ],
+      "complexity": 2,
+      "noMicro": true,
+      "portrait": "assets/heroes/marci.png",
+      "minimapIcon": "assets/minimap/marci.png",
+      "meta": {
+        "winRate": 51.16,
+        "matches": 124154
+      },
+      "innateAbility": {
+        "name": "Special Delivery",
+        "icon": "assets/innates/marci_marci_special_delivery.png",
+        "description": "Marci whistles to instantly summon her courier to her. If the courier started in the fountain, it will take items from Marci\u0027s stash. After teleporting it will transfer these items to Marci and head back to the fountain.\u003Cbr\u003E\u003Cbr\u003EPassively grants all allied couriers %bonus_levels% bonus levels and %bonus_hp_tooltip% extra pip."
+      },
+      "coachingHook": "Dispose pickoffs and Sidekick lifesteal snowball early skirmishes and empower right-clickers."
+    },
+    {
+      "id": 137,
+      "slug": "primal_beast",
+      "name": "Primal Beast",
+      "primaryAttribute": "Strength",
+      "positions": {
+        "primary": "Pos3",
+        "flex": [
+          "Pos2"
+        ]
+      },
+      "traits": [
+        "Initiator",
+        "Frontline",
+        "HardCC",
+        "Waveclear"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/primal_beast.png",
+      "minimapIcon": "assets/minimap/primal_beast.png",
+      "meta": {
+        "winRate": 49.13,
+        "matches": 180963
+      },
+      "innateAbility": {
+        "name": "Colossal",
+        "icon": "assets/innates/innate_icon.png",
+        "description": "Primal Beast has %base_slow_resist%%% base Slow Resistance and gains %aoe_per_threshold%%% bonus Area of Effect and %slow_resistance_per_threshold%%% Slow Resistance for every %hp_per_threshold% Max Health."
+      },
+      "coachingHook": "Onslaught and Pulverize crush lane momentum and lock down priority cores through BKB."
+    },
+    {
+      "id": 138,
+      "slug": "muerta",
+      "name": "Muerta",
+      "primaryAttribute": "Intelligence",
+      "positions": {
+        "primary": "Pos1",
+        "flex": [
+          "Pos4",
+          "Pos2"
+        ]
+      },
+      "traits": [
+        "Burst",
+        "Waveclear",
+        "HardCC"
+      ],
+      "complexity": 1,
+      "noMicro": true,
+      "portrait": "assets/heroes/muerta.png",
+      "minimapIcon": "assets/minimap/muerta.png",
+      "meta": {
+        "winRate": 50.86,
+        "matches": 87016
+      },
+      "innateAbility": {
+        "name": "Supernatural",
+        "icon": "assets/innates/muerta_muerta_supernatural.png",
+        "description": "Whenever an enemy hero dies within %stack_collection_range% units of Muerta, she gains a stack of %spell_amp_per_stack%%% spell amplification. When Muerta dies she loses half the stacks, rounded down."
+      },
+      "coachingHook": "Pierce the Veil ignores physical armor to shred tanky agility carries in late fights."
+    },
+    {
+      "id": 145,
+      "slug": "kez",
+      "name": "Kez",
+      "primaryAttribute": "Agility",
+      "positions": {
+        "primary": "Pos1",
+        "flex": [
+          "Pos2"
+        ]
+      },
+      "traits": [
+        "Burst",
+        "Escape",
+        "HardCC"
+      ],
+      "complexity": 3,
+      "noMicro": true,
+      "portrait": "assets/heroes/kez.png",
+      "minimapIcon": "assets/minimap/kez.png",
+      "meta": {
+        "winRate": 44.95,
+        "matches": 137538
+      },
+      "innateAbility": {
+        "name": "Switch Discipline",
+        "icon": "assets/innates/kez_kez_switch_weapons.png",
+        "description": "Kez switches between his Kazurai Katana and Shodo Sai.\u003Cbr\u003E\u003Cbr\u003EHe gains different attack capabilities and abilities based on the weapon equipped. The abilities level up together, and when an ability is used, the associated alternate weapon ability also goes on cooldown.\u003Cbr\u003E\u003Cbr\u003EKez deals extra damage on the first Katana hit or ability after switching to Katana, and gains bonus speed after switching to Sai."
+      },
+      "coachingHook": "Stance-swapping burst and mobility punish squishy backliners and win early skirmishes."
+    },
+    {
+      "id": 155,
+      "slug": "largo",
+      "name": "Largo",
+      "primaryAttribute": "Strength",
+      "positions": {
+        "primary": "Pos4",
+        "flex": [
+          "Pos5",
+          "Pos3"
+        ]
+      },
+      "traits": [
+        "Save",
+        "HardCC",
+        "Frontline"
+      ],
+      "complexity": 2,
+      "noMicro": true,
+      "portrait": "assets/heroes/largo.png",
+      "minimapIcon": "assets/minimap/largo.png",
+      "meta": {
+        "winRate": 47.9,
+        "matches": 48848
+      },
+      "innateAbility": {
+        "name": "Encore",
+        "icon": "assets/innates/largo_largo_encore.png",
+        "description": "Buffs that Largo applies to himself or his team have extended duration."
+      },
+      "coachingHook": "Tempo buffs and area disruption anchor prolonged teamfights and protect core timings."
+    }
+  ]
+}
