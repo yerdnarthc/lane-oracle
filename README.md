@@ -4,6 +4,7 @@
 [![Forks][forks-shield]][forks-url]
 [![Stargazers][stars-shield]][stars-url]
 [![Issues][issues-shield]][issues-url]
+[![MIT License][license-shield]][license-url]
 [![Application CI][ci-shield]][ci-url]
 [![Live Demo][demo-shield]][demo-url]
 
@@ -16,7 +17,7 @@
   <h3 align="center">LaneOracle</h3>
 
   <p align="center">
-    A static Dota 2 draft coaching assistant for solo-queue ranked players—turning partial live picks and player criteria into a ranked hero shortlist with concise reasoning.
+    A static Dota 2 draft coaching assistant for solo-queue ranked players, turning partial live picks and player criteria into a ranked hero shortlist with concise reasoning.
     <br />
     <a href="https://github.com/yerdnarthc/lane-oracle/tree/main/docs"><strong>Explore the docs »</strong></a>
     <br />
@@ -59,7 +60,7 @@
 
 [![LaneOracle Draft-Mirror Arena][product-screenshot]](https://laneoracle.pages.dev)
 
-Solo-queue ranked All Pick gives you 25–30 seconds per pick phase—too short to cross-reference win-rate tables, counter matchups, and team synergies across multiple tabs. **LaneOracle** is a zero-install static web app that turns 1–4 partial picks on the **Draft Board** into a ranked shortlist of up to nine **Candidate Heroes**, each paired with a one-line **Coaching Note** explaining why the pick fits.
+Solo-queue ranked All Pick gives you 25–30 seconds per pick phase, too short to cross-reference win-rate tables, counter matchups, and team synergies across multiple tabs. **LaneOracle** is a zero-install static web app that turns 1–4 partial picks on the **Draft Board** into a ranked shortlist of up to nine **Candidate Heroes**, each paired with a one-line **Coaching Note** explaining why the pick fits.
 
 Key capabilities:
 
@@ -223,13 +224,13 @@ Contributions are welcome. Please keep domain terms aligned with [`GLOSSARY.md`]
 
 ## License
 
-No `LICENSE` file is currently committed in this repository; all rights remain reserved by the repository owner unless a license is added.
+Distributed under the MIT License. See [`LICENSE`](LICENSE) for more information.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ## Contact
 
-Arth Andrey C. Endrina — [@yerdnarthc](https://github.com/yerdnarthc)
+Arth Andrey C. Endrina ([@yerdnarthc](https://github.com/yerdnarthc))
 
 Project Link: [https://github.com/yerdnarthc/lane-oracle](https://github.com/yerdnarthc/lane-oracle)
 
@@ -249,15 +250,17 @@ Live App: [https://laneoracle.pages.dev](https://laneoracle.pages.dev)
 
 <!-- MARKDOWN LINKS & IMAGES -->
 
-[contributors-shield]: https://img.shields.io/github/contributors/yerdnarthc/lane-oracle.svg?style=for-the-badge
+[contributors-shield]: https://img.shields.io/github/contributors/yerdnarthc/lane-oracle?style=for-the-badge
 [contributors-url]: https://github.com/yerdnarthc/lane-oracle/graphs/contributors
-[forks-shield]: https://img.shields.io/github/forks/yerdnarthc/lane-oracle.svg?style=for-the-badge
+[forks-shield]: https://img.shields.io/github/forks/yerdnarthc/lane-oracle?style=for-the-badge
 [forks-url]: https://github.com/yerdnarthc/lane-oracle/network/members
-[stars-shield]: https://img.shields.io/github/stars/yerdnarthc/lane-oracle.svg?style=for-the-badge
+[stars-shield]: https://img.shields.io/github/stars/yerdnarthc/lane-oracle?style=for-the-badge
 [stars-url]: https://github.com/yerdnarthc/lane-oracle/stargazers
-[issues-shield]: https://img.shields.io/github/issues/yerdnarthc/lane-oracle.svg?style=for-the-badge
+[issues-shield]: https://img.shields.io/github/issues/yerdnarthc/lane-oracle?style=for-the-badge
 [issues-url]: https://github.com/yerdnarthc/lane-oracle/issues
-[ci-shield]: https://img.shields.io/github/actions/workflow/status/yerdnarthc/lane-oracle/application-ci.yml?branch=main&style=for-the-badge&label=CI
+[license-shield]: https://img.shields.io/github/license/yerdnarthc/lane-oracle?style=for-the-badge
+[license-url]: https://github.com/yerdnarthc/lane-oracle/blob/main/LICENSE
+[ci-shield]: https://github.com/yerdnarthc/lane-oracle/actions/workflows/application-ci.yml/badge.svg?branch=main
 [ci-url]: https://github.com/yerdnarthc/lane-oracle/actions/workflows/application-ci.yml
 [demo-shield]: https://img.shields.io/badge/Live_App-laneoracle.pages.dev-fabd2f?style=for-the-badge&logo=cloudflarepages&logoColor=1d2021
 [demo-url]: https://laneoracle.pages.dev

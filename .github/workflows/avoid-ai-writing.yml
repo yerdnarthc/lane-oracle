@@ -5,6 +5,7 @@ on:
     branches:
       - main
     paths:
+      - "README.md"
       - "docs/**/*.md"
       - "specs/**/*.md"
       - ".github/workflows/avoid-ai-writing.yml"
@@ -12,6 +13,7 @@ on:
     branches:
       - main
     paths:
+      - "README.md"
       - "docs/**/*.md"
       - "specs/**/*.md"
       - ".github/workflows/avoid-ai-writing.yml"
@@ -41,5 +43,12 @@ jobs:
         uses: conorbronsdon/avoid-ai-writing@v3.39.1
         with:
           glob: "specs/**/*.md"
+          context: technical
+          threshold: "6"
+
+      - name: Avoid AI Writing Gate (README)
+        uses: conorbronsdon/avoid-ai-writing@v3.39.1
+        with:
+          glob: "README.md"
           context: technical
           threshold: "6"
