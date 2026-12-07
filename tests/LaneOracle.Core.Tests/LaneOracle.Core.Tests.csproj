@@ -27,6 +27,11 @@
 
   <ItemGroup>
     <Content
+      Include="..\..\src\LaneOracle.Web\wwwroot\data\manifest.json"
+      Link="TestData\manifest.json"
+      CopyToOutputDirectory="PreserveNewest"
+    />
+    <Content
       Include="..\..\src\LaneOracle.Web\wwwroot\data\meta-snapshot.json"
       Link="TestData\meta-snapshot.json"
       CopyToOutputDirectory="PreserveNewest"

@@ -24,6 +24,10 @@ export class DraftArenaPage {
     return this.page.getByTestId("arena-patch");
   }
 
+  get earlyMetaBadge(): Locator {
+    return this.page.getByTestId("early-meta-badge");
+  }
+
   get statsWindow(): Locator {
     return this.page.getByTestId("stats-window");
   }

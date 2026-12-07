@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "patch": "7.42a",
+  "patchTimestamp": 1764938051,
+  "statsWindow": "7 days",
+  "sampleSize": 25696284,
+  "generatedAt": "2026-12-05T12:34:11.141Z",
+  "snapshotHash": "a852afcb1fdb",
+  "heroesFile": "meta-snapshot.json",
+  "matchupsFile": "matchups-snapshot.json",
+  "assetCount": 0,
+  "assets": {}
+}
