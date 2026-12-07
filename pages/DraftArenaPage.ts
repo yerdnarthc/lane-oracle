@@ -153,4 +153,51 @@ export class DraftArenaPage {
   recommendationRow(rank: number): Locator {
     return this.page.getByTestId(`recommendation-row-${rank}`);
   }
+
+  get filterRibbon(): Locator {
+    return this.page.getByTestId("filter-ribbon");
+  }
+
+  positionTab(position: "any" | 1 | 2 | 3 | 4 | 5): Locator {
+    return this.page.getByTestId(`filter-pos-${position}`);
+  }
+
+  attributeButton(attribute: "strength" | "agility" | "intelligence" | "universal"): Locator {
+    return this.page.getByTestId(`filter-attr-${attribute}`);
+  }
+
+  get toggleCriteriaDrawer(): Locator {
+    return this.page.getByTestId("toggle-criteria-drawer");
+  }
+
+  get criteriaDrawer(): Locator {
+    return this.page.getByTestId("criteria-drawer");
+  }
+
+  traitButton(
+    trait:
+      "initiator" | "frontline" | "hardcc" | "burst" | "waveclear" | "save" | "pusher" | "escape",
+  ): Locator {
+    return this.page.getByTestId(`filter-trait-${trait}`);
+  }
+
+  complexityButton(level: 1 | 2 | 3): Locator {
+    return this.page.getByTestId(`filter-complexity-${level}`);
+  }
+
+  get noMicroCheckbox(): Locator {
+    return this.page.getByTestId("filter-no-micro");
+  }
+
+  get clearFilters(): Locator {
+    return this.page.getByTestId("clear-filters");
+  }
+
+  get positionOverlapWarning(): Locator {
+    return this.page.getByTestId("position-overlap-warning");
+  }
+
+  get nearMatchBanner(): Locator {
+    return this.page.getByTestId("near-match-banner");
+  }
 }

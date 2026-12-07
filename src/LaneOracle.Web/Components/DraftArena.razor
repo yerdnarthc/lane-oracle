@@ -24,12 +24,17 @@
                        AllySlots="_allySlots"
                        EnemySlots="_enemySlots"
                        ActiveTarget="_activeTarget"
+                       DesiredPosition="_criteria.DesiredPosition"
                        OnSelectTarget="SelectTarget"
                        OnAssignHero="AssignHero"
                        OnClearAllySlot="ClearAllySlot"
                        OnClearEnemySlot="ClearEnemySlot"
                        OnRemoveBan="RemoveBan"
                        OnResetBoard="ResetBoard" />
+
+    <CriteriaFilterRibbon Criteria="_criteria"
+                          PositionOverlap="_result.PositionOverlap"
+                          OnCriteriaChanged="UpdateCriteria" />
 
     <MetaShortlist Board="_board" Result="_result" />
 
@@ -53,6 +58,7 @@
     private readonly List<int> _bannedHeroIds = new();
     private DraftCaptureTarget _activeTarget = DraftCaptureTarget.Enemy(0);
     private DraftBoard _board = new();
+    private HeroCriteria _criteria = HeroCriteria.Default;
     private EvaluationResult _result = new();
 
     protected override void OnParametersSet()
@@ -63,6 +69,12 @@
     private void SelectTarget(DraftCaptureTarget target)
     {
         _activeTarget = target;
+    }
+
+    private void UpdateCriteria(HeroCriteria criteria)
+    {
+        _criteria = criteria;
+        Reevaluate();
     }
 
     private void AssignHero(int heroId)
@@ -162,6 +174,7 @@
         {
             Matchups = Matchups,
             Board = _board,
+            Criteria = _criteria,
         });
     }
 

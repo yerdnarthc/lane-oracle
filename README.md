@@ -37,11 +37,18 @@ dotnet build LaneOracle.slnx
 
 ## Run locally
 
-Start the Tailwind watcher in one terminal and the app in another:
+Start the Tailwind watcher in one terminal and the app in another, then open the `http://127.0.0.1:<port>` URL printed by `WasmAppHost`:
 
 ```powershell
 npm run watch:css
-dotnet run --project src/LaneOracle.Web --urls http://localhost:5173
+dotnet run --project src/LaneOracle.Web
+```
+
+To inspect the published Release bundle on a fixed port (`http://127.0.0.1:4173`), run:
+
+```powershell
+npm run build
+npm run serve:release
 ```
 
 ## Test

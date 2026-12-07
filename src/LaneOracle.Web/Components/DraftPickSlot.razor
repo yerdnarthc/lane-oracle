@@ -5,7 +5,7 @@
                 class="flex h-14 w-full flex-col items-center justify-center rounded border text-center transition-colors @(IsActiveTarget ? ActiveClasses : "border-dashed border-gb-border bg-gb-canvas/40 hover:border-gb-border-strong hover:bg-gb-hover/40")"
                 data-testid="@($"{TestIdPrefix}-{Index}")"
                 aria-label="@($"{TeamLabel} pick slot {Index}, empty")"
-                aria-pressed="@IsActiveTarget"
+                aria-pressed="@(IsActiveTarget ? "true" : "false")"
                 @onclick="OnSelect">
             <span class="text-[10px] font-semibold @(IsActiveTarget ? "text-gb-gold" : "text-gb-dim")">@Index</span>
             <span class="text-[9px] uppercase tracking-wide @(IsActiveTarget ? "text-gb-fg" : "text-gb-dim")">Empty</span>

@@ -421,4 +421,237 @@ public sealed class RecommendationEngineTests
         Assert.Equal("Countered hook.", negative.CoachingNote);
         Assert.Equal("+4.0% WR", negative.WinRateDeltaLabel);
     }
+
+    [Fact]
+    public void PositionFilter_AppliesMinusTwoFlexPenaltyAndExcludesUnsupportedHeroes()
+    {
+        var snapshot = HeroFactory.Snapshot(
+            HeroFactory.Hero(1, "PrimaryCarry", winRate: 51.0, position: Position.Pos1),
+            HeroFactory.Hero(2, "FlexCarry", winRate: 52.5, position: Position.Pos3, flex: new[] { Position.Pos1 }),
+            HeroFactory.Hero(3, "SecondPrimary", winRate: 50.5, position: Position.Pos1),
+            HeroFactory.Hero(4, "PureSupport", winRate: 58.0, position: Position.Pos5));
+
+        var result = _engine.Evaluate(new EvaluationRequest(snapshot)
+        {
+            Criteria = new HeroCriteria { DesiredPosition = Position.Pos1 },
+        });
+
+        Assert.False(result.UsedRelaxation);
+        Assert.Equal(3, result.CandidateCount);
+        Assert.DoesNotContain(result.Recommendations, r => r.Hero.Id == 4);
+
+        // PrimaryCarry (51.0) outranks FlexCarry (52.5 - 2.0 = 50.5) and ties with SecondPrimary (50.5, broken by name)
+        Assert.Equal(new[] { "PrimaryCarry", "FlexCarry", "SecondPrimary" }, result.Recommendations.Select(r => r.Hero.Name));
+        Assert.Equal(50.5, result.Recommendations.Single(r => r.Hero.Id == 2).Score, precision: 6);
+    }
+
+    [Fact]
+    public void PositionOverlapWarning_DetectsPrimaryOnlyMatchAndPreservesFilter()
+    {
+        var snapshot = HeroFactory.Snapshot(
+            HeroFactory.Hero(1, "AlliedPrimaryCarry", winRate: 52.0, position: Position.Pos1),
+            HeroFactory.Hero(2, "AlliedFlexCarry", winRate: 52.0, position: Position.Pos3, flex: new[] { Position.Pos1 }),
+            HeroFactory.Hero(3, "CandidateOne", winRate: 54.0, position: Position.Pos1),
+            HeroFactory.Hero(4, "CandidateTwo", winRate: 53.0, position: Position.Pos1),
+            HeroFactory.Hero(5, "CandidateThree", winRate: 52.0, position: Position.Pos1),
+            HeroFactory.Hero(6, "SupportHero", winRate: 59.0, position: Position.Pos5));
+
+        var flexOnlyAlly = _engine.Evaluate(new EvaluationRequest(snapshot)
+        {
+            Board = new DraftBoard { AlliedPicks = new[] { 2 } },
+            Criteria = new HeroCriteria { DesiredPosition = Position.Pos1 },
+        });
+        Assert.Null(flexOnlyAlly.PositionOverlap);
+
+        var primaryAlly = _engine.Evaluate(new EvaluationRequest(snapshot)
+        {
+            Board = new DraftBoard { AlliedPicks = new[] { 1, 2 } },
+            Criteria = new HeroCriteria { DesiredPosition = Position.Pos1 },
+        });
+
+        Assert.NotNull(primaryAlly.PositionOverlap);
+        Assert.Equal(Position.Pos1, primaryAlly.PositionOverlap!.Position);
+        var overlapping = Assert.Single(primaryAlly.PositionOverlap.OverlappingAllies);
+        Assert.Equal("AlliedPrimaryCarry", overlapping.Name);
+        Assert.DoesNotContain(primaryAlly.Recommendations, r => r.Hero.Id == 6);
+
+        var anyPosition = _engine.Evaluate(new EvaluationRequest(snapshot)
+        {
+            Board = new DraftBoard { AlliedPicks = new[] { 1 } },
+            Criteria = HeroCriteria.Default,
+        });
+        Assert.Null(anyPosition.PositionOverlap);
+    }
+
+    [Fact]
+    public void HardFilters_ApplyAndTraitsAttributeComplexityAndNoMicro()
+    {
+        var snapshot = HeroFactory.Snapshot(
+            HeroFactory.Hero(1, "MatchOne", winRate: 54.0, attribute: PrimaryAttribute.Strength, complexity: 1, noMicro: true, traits: new[] { PlaystyleTrait.Initiator, PlaystyleTrait.HardCC }),
+            HeroFactory.Hero(2, "MatchTwo", winRate: 53.0, attribute: PrimaryAttribute.Strength, complexity: 2, noMicro: true, traits: new[] { PlaystyleTrait.Initiator, PlaystyleTrait.HardCC, PlaystyleTrait.Frontline }),
+            HeroFactory.Hero(3, "MatchThree", winRate: 52.0, attribute: PrimaryAttribute.Strength, complexity: 2, noMicro: true, traits: new[] { PlaystyleTrait.Initiator, PlaystyleTrait.HardCC }),
+            HeroFactory.Hero(4, "MissingSecondTrait", winRate: 59.0, attribute: PrimaryAttribute.Strength, complexity: 1, noMicro: true, traits: new[] { PlaystyleTrait.Initiator }),
+            HeroFactory.Hero(5, "WrongAttribute", winRate: 59.0, attribute: PrimaryAttribute.Agility, complexity: 1, noMicro: true, traits: new[] { PlaystyleTrait.Initiator, PlaystyleTrait.HardCC }),
+            HeroFactory.Hero(6, "TooComplex", winRate: 59.0, attribute: PrimaryAttribute.Strength, complexity: 3, noMicro: true, traits: new[] { PlaystyleTrait.Initiator, PlaystyleTrait.HardCC }),
+            HeroFactory.Hero(7, "HasMicro", winRate: 59.0, attribute: PrimaryAttribute.Strength, complexity: 1, noMicro: false, traits: new[] { PlaystyleTrait.Initiator, PlaystyleTrait.HardCC }));
+
+        var result = _engine.Evaluate(new EvaluationRequest(snapshot)
+        {
+            Criteria = new HeroCriteria
+            {
+                DesiredAttribute = PrimaryAttribute.Strength,
+                RequiredTraits = new[] { PlaystyleTrait.Initiator, PlaystyleTrait.HardCC },
+                MaxComplexity = 2,
+                NoMicroOnly = true,
+            },
+        });
+
+        Assert.False(result.UsedRelaxation);
+        Assert.Equal(3, result.CandidateCount);
+        Assert.Equal(new[] { "MatchOne", "MatchTwo", "MatchThree" }, result.Recommendations.Select(r => r.Hero.Name));
+    }
+
+    [Fact]
+    public void NearMatchRelaxation_Step1_RelaxesComfortPoolBeforeTraitsAndCapsAtFive()
+    {
+        var snapshot = HeroFactory.Snapshot(
+            HeroFactory.Hero(1, "StrictComfort", winRate: 50.0, position: Position.Pos1, traits: new[] { PlaystyleTrait.Initiator }),
+            HeroFactory.Hero(2, "NonComfortA", winRate: 56.0, position: Position.Pos1, traits: new[] { PlaystyleTrait.Initiator }),
+            HeroFactory.Hero(3, "NonComfortB", winRate: 55.0, position: Position.Pos1, traits: new[] { PlaystyleTrait.Initiator }),
+            HeroFactory.Hero(4, "NonComfortC", winRate: 54.0, position: Position.Pos1, traits: new[] { PlaystyleTrait.Initiator }),
+            HeroFactory.Hero(5, "NonComfortD", winRate: 53.0, position: Position.Pos1, traits: new[] { PlaystyleTrait.Initiator }),
+            HeroFactory.Hero(6, "NonComfortE", winRate: 52.0, position: Position.Pos1, traits: new[] { PlaystyleTrait.Initiator }),
+            HeroFactory.Hero(7, "ExcludedHero", winRate: 60.0, position: Position.Pos1, traits: new[] { PlaystyleTrait.Initiator }),
+            HeroFactory.Hero(8, "BannedHero", winRate: 60.0, position: Position.Pos1, traits: new[] { PlaystyleTrait.Initiator }));
+
+        var result = _engine.Evaluate(new EvaluationRequest(snapshot)
+        {
+            Board = new DraftBoard { BannedHeroes = new[] { 8 } },
+            Criteria = new HeroCriteria
+            {
+                DesiredPosition = Position.Pos1,
+                RequiredTraits = new[] { PlaystyleTrait.Initiator },
+            },
+            HeroPool = new PersonalHeroPool
+            {
+                ComfortPoolOnly = true,
+                ComfortHeroIds = new[] { 1 },
+                ExcludedHeroIds = new[] { 7 },
+            },
+        });
+
+        Assert.True(result.UsedRelaxation);
+        Assert.Equal(1, result.CandidateCount);
+        Assert.Equal(RecommendationEngine.NearMatchShortlistLimit, result.Recommendations.Count);
+        Assert.Equal(new[] { "Comfort Pool" }, result.RelaxedFilters);
+
+        // Strict match pinned at #1 even though its score is lower than near-matches
+        Assert.Equal("StrictComfort", result.Recommendations[0].Hero.Name);
+        Assert.False(result.Recommendations[0].IsNearMatch);
+        Assert.DoesNotContain("[Near-match:", result.Recommendations[0].CoachingNote, StringComparison.Ordinal);
+
+        Assert.All(result.Recommendations.Skip(1), r =>
+        {
+            Assert.True(r.IsNearMatch);
+            Assert.Equal("Comfort Pool", r.RelaxedFilterLabel);
+            Assert.StartsWith("[Near-match: relaxed Comfort Pool] \u00b7 ", r.CoachingNote, StringComparison.Ordinal);
+        });
+
+        Assert.DoesNotContain(result.Recommendations, r => r.Hero.Id is 7 or 8);
+    }
+
+    [Fact]
+    public void NearMatchRelaxation_Step2_RelaxesTraitsPartialBeforeNoneBeforeAttribute()
+    {
+        var snapshot = HeroFactory.Snapshot(
+            HeroFactory.Hero(1, "StrictMatch", winRate: 50.0, position: Position.Pos5, attribute: PrimaryAttribute.Intelligence, traits: new[] { PlaystyleTrait.HardCC, PlaystyleTrait.Save, PlaystyleTrait.Waveclear }),
+            HeroFactory.Hero(2, "TwoOfThreeTraits", winRate: 51.0, position: Position.Pos5, attribute: PrimaryAttribute.Intelligence, traits: new[] { PlaystyleTrait.HardCC, PlaystyleTrait.Save }),
+            HeroFactory.Hero(3, "OneOfThreeTraits", winRate: 55.0, position: Position.Pos5, attribute: PrimaryAttribute.Intelligence, traits: new[] { PlaystyleTrait.Save }),
+            HeroFactory.Hero(4, "NoTraitsSameAttr", winRate: 58.0, position: Position.Pos5, attribute: PrimaryAttribute.Intelligence, traits: Array.Empty<PlaystyleTrait>()),
+            HeroFactory.Hero(5, "DifferentAttr", winRate: 60.0, position: Position.Pos5, attribute: PrimaryAttribute.Strength, traits: new[] { PlaystyleTrait.HardCC, PlaystyleTrait.Save, PlaystyleTrait.Waveclear }));
+
+        var partialOnly = _engine.Evaluate(new EvaluationRequest(snapshot)
+        {
+            Criteria = new HeroCriteria
+            {
+                DesiredPosition = Position.Pos5,
+                DesiredAttribute = PrimaryAttribute.Intelligence,
+                RequiredTraits = new[] { PlaystyleTrait.HardCC, PlaystyleTrait.Save, PlaystyleTrait.Waveclear },
+            },
+        });
+
+        Assert.True(partialOnly.UsedRelaxation);
+        Assert.Equal(1, partialOnly.CandidateCount);
+        Assert.Equal(new[] { "Playstyle Traits (partial)" }, partialOnly.RelaxedFilters);
+        Assert.Equal(new[] { "StrictMatch", "TwoOfThreeTraits", "OneOfThreeTraits" }, partialOnly.Recommendations.Select(r => r.Hero.Name));
+        Assert.DoesNotContain(partialOnly.Recommendations, r => r.Hero.Id is 4 or 5);
+
+        // Remove one partial match so Step 2b (none) must also run, still before Step 3 (Primary Attribute)
+        var snapshotNeedingNone = HeroFactory.Snapshot(
+            HeroFactory.Hero(1, "StrictMatch", winRate: 50.0, position: Position.Pos5, attribute: PrimaryAttribute.Intelligence, traits: new[] { PlaystyleTrait.HardCC, PlaystyleTrait.Save }),
+            HeroFactory.Hero(2, "PartialMatch", winRate: 51.0, position: Position.Pos5, attribute: PrimaryAttribute.Intelligence, traits: new[] { PlaystyleTrait.Save }),
+            HeroFactory.Hero(3, "NoTraitsSameAttr", winRate: 52.0, position: Position.Pos5, attribute: PrimaryAttribute.Intelligence, traits: Array.Empty<PlaystyleTrait>()),
+            HeroFactory.Hero(4, "DifferentAttr", winRate: 60.0, position: Position.Pos5, attribute: PrimaryAttribute.Strength, traits: new[] { PlaystyleTrait.HardCC, PlaystyleTrait.Save }));
+
+        var partialThenNone = _engine.Evaluate(new EvaluationRequest(snapshotNeedingNone)
+        {
+            Criteria = new HeroCriteria
+            {
+                DesiredPosition = Position.Pos5,
+                DesiredAttribute = PrimaryAttribute.Intelligence,
+                RequiredTraits = new[] { PlaystyleTrait.HardCC, PlaystyleTrait.Save },
+            },
+        });
+
+        Assert.Equal(new[] { "Playstyle Traits (partial)", "Playstyle Traits" }, partialThenNone.RelaxedFilters);
+        Assert.Equal(new[] { "StrictMatch", "PartialMatch", "NoTraitsSameAttr" }, partialThenNone.Recommendations.Select(r => r.Hero.Name));
+        Assert.DoesNotContain(partialThenNone.Recommendations, r => r.Hero.Id == 4);
+    }
+
+    [Fact]
+    public void NearMatchRelaxation_Steps3To5_RelaxAttributeThenComplexityNoMicroThenPositionLastResort()
+    {
+        var snapshot = HeroFactory.Snapshot(
+            HeroFactory.Hero(1, "StrictPos2", winRate: 51.0, position: Position.Pos2, attribute: PrimaryAttribute.Intelligence, complexity: 1, noMicro: true),
+            HeroFactory.Hero(2, "OtherAttrPos2", winRate: 52.0, position: Position.Pos2, attribute: PrimaryAttribute.Agility, complexity: 1, noMicro: true),
+            HeroFactory.Hero(3, "ComplexMicroPos2", winRate: 53.0, position: Position.Pos2, attribute: PrimaryAttribute.Intelligence, complexity: 3, noMicro: false),
+            HeroFactory.Hero(4, "OtherPosition", winRate: 60.0, position: Position.Pos1, attribute: PrimaryAttribute.Intelligence, complexity: 1, noMicro: true));
+
+        // 3 non-excluded Pos2 heroes exist -> Step 3 (Attribute) + Step 4 (Complexity / No Micro) reach 3; Step 5 (Position) MUST NOT run
+        var stopsBeforePosition = _engine.Evaluate(new EvaluationRequest(snapshot)
+        {
+            Criteria = new HeroCriteria
+            {
+                DesiredPosition = Position.Pos2,
+                DesiredAttribute = PrimaryAttribute.Intelligence,
+                MaxComplexity = 1,
+                NoMicroOnly = true,
+            },
+        });
+
+        Assert.True(stopsBeforePosition.UsedRelaxation);
+        Assert.Equal(new[] { "Primary Attribute", "Complexity / No Micro" }, stopsBeforePosition.RelaxedFilters);
+        Assert.Equal(new[] { "StrictPos2", "OtherAttrPos2", "ComplexMicroPos2" }, stopsBeforePosition.Recommendations.Select(r => r.Hero.Name));
+        Assert.DoesNotContain(stopsBeforePosition.Recommendations, r => r.Hero.Id == 4);
+
+        // Exclude one Pos2 hero via Personal Exclusions -> only 2 non-excluded Pos2 heroes exist -> Step 5 (Position) triggers as last resort
+        var relaxesPositionLastResort = _engine.Evaluate(new EvaluationRequest(snapshot)
+        {
+            Criteria = new HeroCriteria
+            {
+                DesiredPosition = Position.Pos2,
+                DesiredAttribute = PrimaryAttribute.Intelligence,
+                MaxComplexity = 1,
+                NoMicroOnly = true,
+            },
+            HeroPool = new PersonalHeroPool { ExcludedHeroIds = new[] { 3 } },
+        });
+
+        Assert.True(relaxesPositionLastResort.UsedRelaxation);
+        Assert.Equal(new[] { "Primary Attribute", "Position" }, relaxesPositionLastResort.RelaxedFilters);
+        Assert.Equal(new[] { "StrictPos2", "OtherAttrPos2", "OtherPosition" }, relaxesPositionLastResort.Recommendations.Select(r => r.Hero.Name));
+        Assert.Equal("Position", relaxesPositionLastResort.Recommendations[2].RelaxedFilterLabel);
+        Assert.StartsWith("[Near-match: relaxed Position] \u00b7 ", relaxesPositionLastResort.Recommendations[2].CoachingNote, StringComparison.Ordinal);
+        Assert.DoesNotContain(relaxesPositionLastResort.Recommendations, r => r.Hero.Id == 3);
+    }
 }

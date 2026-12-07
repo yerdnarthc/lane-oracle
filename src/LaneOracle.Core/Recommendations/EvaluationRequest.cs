@@ -10,4 +10,6 @@ public sealed record EvaluationRequest(MetaSnapshot Snapshot)
     public DraftBoard Board { get; init; } = new();
 
     public HeroCriteria Criteria { get; init; } = HeroCriteria.Default;
+
+    public PersonalHeroPool HeroPool { get; init; } = PersonalHeroPool.Default;
 }

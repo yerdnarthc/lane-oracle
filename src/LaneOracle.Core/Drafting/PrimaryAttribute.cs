@@ -13,3 +13,17 @@ public enum PrimaryAttribute
     Intelligence,
     Universal,
 }
+
+public static class PrimaryAttributeExtensions
+{
+    public static string ToShortName(this PrimaryAttribute attribute) => attribute switch
+    {
+        PrimaryAttribute.Strength => "STR",
+        PrimaryAttribute.Agility => "AGI",
+        PrimaryAttribute.Intelligence => "INT",
+        PrimaryAttribute.Universal => "UNI",
+        _ => throw new ArgumentOutOfRangeException(nameof(attribute), attribute, null),
+    };
+
+    public static string ToDisplayName(this PrimaryAttribute attribute) => attribute.ToString();
+}
