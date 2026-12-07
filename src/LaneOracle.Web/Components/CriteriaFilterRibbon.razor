@@ -134,17 +134,18 @@
         </div>
     }
 
-    @if (ExcludedHeroes.Count > 0)
+    @if (_excludedHeroes.Count > 0)
     {
         <div role="region"
              aria-label="Personal Exclusions"
              class="mt-2 flex flex-wrap items-center gap-1.5 border-t border-gb-border pt-2 text-[11px]"
              data-testid="excluded-heroes-bar">
-            <span class="text-[10px] font-semibold uppercase tracking-wider text-gb-muted">Excluded (@ExcludedHeroes.Count)</span>
-            @foreach (var hero in ExcludedHeroes)
+            <span class="text-[10px] font-semibold uppercase tracking-wider text-gb-muted">Excluded (@_excludedHeroes.Count)</span>
+            @foreach (var hero in _excludedHeroes)
             {
                 var excludedHero = hero;
                 <button type="button"
+                        @key="excludedHero.Id"
                         aria-label="@($"Restore {excludedHero.Name} from Personal Exclusions")"
                         class="inline-flex items-center gap-1 rounded border border-gb-red/40 bg-gb-red/10 px-2 py-0.5 text-[11px] text-gb-fg2 transition-colors hover:border-gb-red hover:text-gb-fg"
                         data-testid="@($"unexclude-hero-{excludedHero.Slug}")"
@@ -205,6 +206,25 @@
     public EventCallback OnResetFilters { get; set; }
 
     private bool _drawerOpen;
+    private IReadOnlyList<HeroSnapshot> _excludedHeroes = Array.Empty<HeroSnapshot>();
+    private int _activeComfortCount;
+
+    protected override void OnParametersSet()
+    {
+        _activeComfortCount = HeroPool.ActiveComfortCount;
+
+        if (HeroPool.ExcludedHeroIds.Count == 0 || Heroes.Count == 0)
+        {
+            _excludedHeroes = Array.Empty<HeroSnapshot>();
+            return;
+        }
+
+        var excludedSet = HeroPool.ExcludedHeroIds.ToHashSet();
+        _excludedHeroes = Heroes
+            .Where(hero => excludedSet.Contains(hero.Id))
+            .OrderBy(hero => hero.Name, StringComparer.Ordinal)
+            .ToArray();
+    }
 
     private int EffectiveMaxComplexity => Criteria.MaxComplexity >= 3 ? 3 : Criteria.MaxComplexity;
 
@@ -220,26 +240,9 @@
         || ActiveSecondaryCount > 0;
 
     private string ComfortToggleLabel =>
-        HeroPool.ComfortHeroIds.Count > 0
-            ? $"★ Comfort ({HeroPool.ComfortHeroIds.Count})"
+        _activeComfortCount > 0
+            ? $"★ Comfort ({_activeComfortCount})"
             : "★ Comfort";
-
-    private IReadOnlyList<HeroSnapshot> ExcludedHeroes
-    {
-        get
-        {
-            if (HeroPool.ExcludedHeroIds.Count == 0 || Heroes.Count == 0)
-            {
-                return Array.Empty<HeroSnapshot>();
-            }
-
-            var excludedSet = HeroPool.ExcludedHeroIds.ToHashSet();
-            return Heroes
-                .Where(hero => excludedSet.Contains(hero.Id))
-                .OrderBy(hero => hero.Name, StringComparer.Ordinal)
-                .ToArray();
-        }
-    }
 
     private string DrawerToggleLabel =>
         _drawerOpen

@@ -14,11 +14,16 @@ test.describe("Persistence & Personal Hero Pool", () => {
   test("excludes a hero across reloads and restores it when un-excluded", async ({ page }) => {
     const initialTopHero = (await arena.topPickName.textContent())!.trim();
 
+    // Star first, then exclude: Personal Exclusions must subtract from the Comfort badge count
+    await arena.topPickComfortButton.click();
+    await expect(arena.comfortModeToggle).toHaveText("★ Comfort (1)");
+
     await arena.topPickExcludeButton.click();
 
     await expect(arena.topPickName).not.toHaveText(initialTopHero);
     await expect(arena.excludedHeroesBar).toBeVisible();
     await expect(arena.excludedHeroesBar).toContainText(initialTopHero);
+    await expect(arena.comfortModeToggle).toHaveText("★ Comfort");
 
     const saved = await page.evaluate((key) => window.localStorage.getItem(key), PREFS_KEY);
     expect(saved).toBeTruthy();
@@ -32,6 +37,7 @@ test.describe("Persistence & Personal Hero Pool", () => {
     await expect(arena.topPickName).not.toHaveText(initialTopHero);
     await expect(arena.excludedHeroesBar).toBeVisible();
     await expect(arena.excludedHeroesBar).toContainText(initialTopHero);
+    await expect(arena.comfortModeToggle).toHaveText("★ Comfort");
 
     await arena.excludedHeroesBar
       .getByRole("button", { name: `Restore ${initialTopHero} from Personal Exclusions` })
@@ -39,38 +45,48 @@ test.describe("Persistence & Personal Hero Pool", () => {
 
     await expect(arena.excludedHeroesBar).toHaveCount(0);
     await expect(arena.topPickName).toHaveText(initialTopHero);
+    await expect(arena.comfortModeToggle).toHaveText("★ Comfort (1)");
 
     await page.reload();
     await expect(arena.draftArena).toBeVisible();
     await expect(arena.excludedHeroesBar).toHaveCount(0);
     await expect(arena.topPickName).toHaveText(initialTopHero);
+    await expect(arena.comfortModeToggle).toHaveText("★ Comfort (1)");
   });
 
   test("stars Comfort Pool heroes, intersects with active filters, and persists across reloads", async ({
     page,
   }) => {
-    const topHero = (await arena.topPickName.textContent())!.trim();
+    await arena.positionTab(1).click();
+    await expect(arena.positionTab(1)).toHaveAttribute("aria-pressed", "true");
+    const pos1TopHero = (await arena.topPickName.textContent())!.trim();
 
     await arena.topPickComfortButton.click();
     await expect(arena.topPickComfortButton).toHaveAttribute("aria-pressed", "true");
-    await expect(arena.comfortModeToggle).toContainText("Comfort (1)");
+    await expect(arena.comfortModeToggle).toHaveText("★ Comfort (1)");
 
     await arena.comfortModeToggle.click();
     await expect(arena.comfortModeToggle).toHaveAttribute("aria-pressed", "true");
-    await expect(arena.topPickName).toHaveText(topHero);
+    await expect(arena.topPickName).toHaveText(pos1TopHero);
+    await expect(arena.topPickPosition).toContainText("Pos 1");
     // Only 1 comfort hero starred -> <3 near-match fallback relaxes Comfort Pool first
     await expect(arena.nearMatchBanner).toBeVisible();
     await expect(arena.nearMatchBanner).toContainText("Comfort Pool");
-
-    await arena.positionTab(1).click();
-    await expect(arena.positionTab(1)).toHaveAttribute("aria-pressed", "true");
 
     await page.reload();
     await expect(arena.draftArena).toBeVisible();
 
     await expect(arena.comfortModeToggle).toHaveAttribute("aria-pressed", "true");
-    await expect(arena.comfortModeToggle).toContainText("Comfort (1)");
+    await expect(arena.comfortModeToggle).toHaveText("★ Comfort (1)");
     await expect(arena.positionTab(1)).toHaveAttribute("aria-pressed", "true");
+    await expect(arena.topPickName).toHaveText(pos1TopHero);
+    await expect(arena.topPickPosition).toContainText("Pos 1");
+
+    // Switching to Pos 5 must intersect with active Position filter (Pos 1 comfort hero drops out)
+    await arena.positionTab(5).click();
+    await expect(arena.positionTab(5)).toHaveAttribute("aria-pressed", "true");
+    await expect(arena.topPickName).not.toHaveText(pos1TopHero);
+    await expect(arena.topPickPosition).toContainText("Pos 5");
   });
 
   test("resets ephemeral Draft Board on reload while preserving persisted criteria and Personal Hero Pool", async ({
@@ -142,7 +158,7 @@ test.describe("Persistence & Personal Hero Pool", () => {
       await expect(arena.positionTab("any")).toHaveAttribute("aria-pressed", "true");
       await expect(arena.comfortModeToggle).toHaveAttribute("aria-pressed", "false");
       await expect(arena.excludedHeroesBar).toHaveCount(0);
-      await expect(page.locator("#blazor-error-ui")).toBeHidden();
+      await expect(arena.errorBanner).toBeHidden();
     }
 
     // Valid payload with unknown hero_ids -> unknown IDs silently pruned, valid filter preserved

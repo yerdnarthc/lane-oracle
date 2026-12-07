@@ -232,4 +232,8 @@ export class DraftArenaPage {
   get topPickExcludeButton(): Locator {
     return this.topPick.getByRole("button", { name: /^Exclude / });
   }
+
+  get errorBanner(): Locator {
+    return this.page.getByRole("alert");
+  }
 }

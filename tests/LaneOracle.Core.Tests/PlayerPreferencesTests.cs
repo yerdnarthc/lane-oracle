@@ -132,4 +132,22 @@ public sealed class PlayerPreferencesTests
         Assert.Equal(new[] { 1, 2 }, hydrated.HeroPool.ExcludedHeroIds);
         Assert.Equal(new[] { 3 }, hydrated.HeroPool.ComfortHeroIds);
     }
+
+    [Fact]
+    public void PersonalHeroPool_ActiveComfortCount_SubtractsExcludedHeroes()
+    {
+        var pool = new PersonalHeroPool
+        {
+            ComfortHeroIds = new[] { 1, 2, 2, 3 },
+            ExcludedHeroIds = Array.Empty<int>(),
+        };
+
+        Assert.Equal(3, pool.ActiveComfortCount);
+
+        var withExcluded = pool with { ExcludedHeroIds = new[] { 2, 99 } };
+        Assert.Equal(2, withExcluded.ActiveComfortCount);
+
+        var restored = withExcluded with { ExcludedHeroIds = Array.Empty<int>() };
+        Assert.Equal(3, restored.ActiveComfortCount);
+    }
 }

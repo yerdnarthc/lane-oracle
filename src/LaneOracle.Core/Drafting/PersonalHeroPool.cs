@@ -12,4 +12,23 @@ public sealed record PersonalHeroPool
     public IReadOnlyCollection<int> ComfortHeroIds { get; init; } = Array.Empty<int>();
 
     public bool ComfortPoolOnly { get; init; }
+
+    public int ActiveComfortCount
+    {
+        get
+        {
+            if (ComfortHeroIds.Count == 0)
+            {
+                return 0;
+            }
+
+            if (ExcludedHeroIds.Count == 0)
+            {
+                return ComfortHeroIds.Distinct().Count();
+            }
+
+            var excluded = ExcludedHeroIds.ToHashSet();
+            return ComfortHeroIds.Distinct().Count(id => !excluded.Contains(id));
+        }
+    }
 }
