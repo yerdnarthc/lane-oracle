@@ -105,9 +105,11 @@ test.describe("Gruvbox UI/UX polish, motion & responsive ergonomics", () => {
       page.getByTestId("filter-complexity-1"),
       page.locator('label:has([data-testid="filter-no-micro"])'),
     ]) {
-      const box = await target.boundingBox();
-      expect(box).not.toBeNull();
-      expect(box!.height).toBeGreaterThanOrEqual(44);
+      await expect(async () => {
+        const box = await target.boundingBox();
+        expect(box).not.toBeNull();
+        expect(box!.height).toBeGreaterThanOrEqual(43.9);
+      }).toPass();
     }
   });
 

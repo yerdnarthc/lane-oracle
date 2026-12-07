@@ -2,7 +2,7 @@
 
 ### Issue tracker
 
-Issues and specs for this repo live as GitHub issues (`yerdnarthc/lane-oracle`, via `gh`). See `docs/agents/issue-tracker.md`.
+Issues and specs for this repo live as GitHub issues (`yerdnarthc/lane-oracle`, via `gh issue view <n> --json ...` or the `github` MCP `issue_read` tool; avoid bare `--comments` off a TTY). See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 

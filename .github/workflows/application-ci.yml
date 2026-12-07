@@ -5,6 +5,7 @@ on:
     branches:
       - main
     paths:
+      - .github/workflows/**
       - global.json
       - LaneOracle.slnx
       - package.json
@@ -20,6 +21,7 @@ on:
     branches:
       - main
     paths:
+      - .github/workflows/**
       - global.json
       - LaneOracle.slnx
       - package.json
