@@ -1,0 +1,513 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T02:50:15+08:00",
+  "title": "Design System: LaneOracle — The Draft Desk",
+  "extensions": {
+    "colorMeta": {
+      "abyss": {
+        "role": "neutral",
+        "displayName": "Abyss",
+        "canonical": "#1d2021",
+        "tonalRamp": [
+          "#111314",
+          "#1d2021",
+          "#2a2e30",
+          "#3a3f42",
+          "#50565a",
+          "#72797e",
+          "#a2a9ae",
+          "#e3e7ea"
+        ]
+      },
+      "stone": {
+        "role": "neutral",
+        "displayName": "Stone",
+        "canonical": "#282828",
+        "tonalRamp": [
+          "#141414",
+          "#282828",
+          "#3c3c3c",
+          "#525252",
+          "#6c6c6c",
+          "#8e8e8e",
+          "#b8b8b8",
+          "#ebebeb"
+        ]
+      },
+      "slate": {
+        "role": "neutral",
+        "displayName": "Slate",
+        "canonical": "#32302f",
+        "tonalRamp": [
+          "#191817",
+          "#32302f",
+          "#454240",
+          "#5b5754",
+          "#75706c",
+          "#96908b",
+          "#beb8b3",
+          "#ece8e4"
+        ]
+      },
+      "hover": {
+        "role": "neutral",
+        "displayName": "Hover",
+        "canonical": "#3c3836",
+        "tonalRamp": [
+          "#1e1c1b",
+          "#3c3836",
+          "#4f4a47",
+          "#665f5b",
+          "#807873",
+          "#a09791",
+          "#c5bdb7",
+          "#eeeae6"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#504945",
+        "tonalRamp": [
+          "#24211f",
+          "#383330",
+          "#504945",
+          "#68605b",
+          "#827973",
+          "#a29891",
+          "#c7beb7",
+          "#efeae5"
+        ]
+      },
+      "hairline-strong": {
+        "role": "neutral",
+        "displayName": "Hairline Strong",
+        "canonical": "#665c54",
+        "tonalRamp": [
+          "#292522",
+          "#423c37",
+          "#665c54",
+          "#7d7269",
+          "#978b81",
+          "#b5a89e",
+          "#d3c8be",
+          "#f3ede7"
+        ]
+      },
+      "parchment": {
+        "role": "neutral",
+        "displayName": "Parchment",
+        "canonical": "#ebdbb2",
+        "tonalRamp": [
+          "#2d291e",
+          "#484130",
+          "#6a6047",
+          "#8e8160",
+          "#b3a37b",
+          "#d3c39a",
+          "#ebdbb2",
+          "#faf4e2"
+        ]
+      },
+      "parchment-dim": {
+        "role": "neutral",
+        "displayName": "Parchment Dim",
+        "canonical": "#d5c4a1",
+        "tonalRamp": [
+          "#2b271e",
+          "#453e30",
+          "#655c47",
+          "#877b61",
+          "#aa9b7b",
+          "#c4b492",
+          "#d5c4a1",
+          "#f6efe0"
+        ]
+      },
+      "lore": {
+        "role": "neutral",
+        "displayName": "Lore",
+        "canonical": "#a89984",
+        "tonalRamp": [
+          "#26221c",
+          "#3e372e",
+          "#5b5145",
+          "#7a6d5e",
+          "#958674",
+          "#a89984",
+          "#cdc1b0",
+          "#f1ebe3"
+        ]
+      },
+      "dim": {
+        "role": "neutral",
+        "displayName": "Dim",
+        "canonical": "#928374",
+        "tonalRamp": [
+          "#221e1a",
+          "#38322c",
+          "#524940",
+          "#6e6257",
+          "#86786b",
+          "#928374",
+          "#bdb1a5",
+          "#ece6e0"
+        ]
+      },
+      "forge-gold": {
+        "role": "primary",
+        "displayName": "Forge Gold",
+        "canonical": "#fabd2f",
+        "tonalRamp": [
+          "#332404",
+          "#543c08",
+          "#7b590f",
+          "#a67918",
+          "#d19b22",
+          "#fabd2f",
+          "#fbd36b",
+          "#fef1c7"
+        ]
+      },
+      "forge-gold-muted": {
+        "role": "primary",
+        "displayName": "Forge Gold Muted",
+        "canonical": "#d79921",
+        "tonalRamp": [
+          "#2e1f05",
+          "#4c350a",
+          "#714f11",
+          "#986c19",
+          "#bf8920",
+          "#d79921",
+          "#e9be63",
+          "#faebc4"
+        ]
+      },
+      "forge-ember": {
+        "role": "primary",
+        "displayName": "Forge Ember",
+        "canonical": "#d65d0e",
+        "tonalRamp": [
+          "#2e1102",
+          "#4d1e04",
+          "#722e07",
+          "#993f0a",
+          "#be510d",
+          "#d65d0e",
+          "#ea9258",
+          "#fbd9c2"
+        ]
+      },
+      "radiant-sage": {
+        "role": "secondary",
+        "displayName": "Radiant Sage",
+        "canonical": "#8ec07c",
+        "tonalRamp": [
+          "#162712",
+          "#25401f",
+          "#385e2f",
+          "#4d7f41",
+          "#689d5a",
+          "#8ec07c",
+          "#b4d6a7",
+          "#e3f2dd"
+        ]
+      },
+      "radiant-deep": {
+        "role": "secondary",
+        "displayName": "Radiant Deep",
+        "canonical": "#689d6a",
+        "tonalRamp": [
+          "#132414",
+          "#203c22",
+          "#315833",
+          "#447647",
+          "#5a915d",
+          "#689d6a",
+          "#99bf9b",
+          "#dcebdd"
+        ]
+      },
+      "synergy-lime": {
+        "role": "secondary",
+        "displayName": "Synergy Lime",
+        "canonical": "#b8bb26",
+        "tonalRamp": [
+          "#242505",
+          "#3c3e0a",
+          "#595c11",
+          "#797c19",
+          "#9a9e21",
+          "#b8bb26",
+          "#d2d468",
+          "#eff0c6"
+        ]
+      },
+      "dire-crimson": {
+        "role": "tertiary",
+        "displayName": "Dire Crimson",
+        "canonical": "#fb4934",
+        "tonalRamp": [
+          "#360a06",
+          "#58130b",
+          "#821f13",
+          "#ad2c1d",
+          "#d93a27",
+          "#fb4934",
+          "#fc8678",
+          "#fed4cf"
+        ]
+      },
+      "dire-deep": {
+        "role": "tertiary",
+        "displayName": "Dire Deep",
+        "canonical": "#cc241d",
+        "tonalRamp": [
+          "#2e0604",
+          "#4d0c09",
+          "#72130e",
+          "#9a1a15",
+          "#be211b",
+          "#cc241d",
+          "#e36d68",
+          "#f9cfcd"
+        ]
+      },
+      "warning-amber": {
+        "role": "tertiary",
+        "displayName": "Warning Amber",
+        "canonical": "#fe8019",
+        "tonalRamp": [
+          "#351803",
+          "#582906",
+          "#803e0b",
+          "#aa5412",
+          "#d46a16",
+          "#fe8019",
+          "#feaa63",
+          "#fee2c8"
+        ]
+      },
+      "arcane-teal": {
+        "role": "secondary",
+        "displayName": "Arcane Teal",
+        "canonical": "#83a598",
+        "tonalRamp": [
+          "#15211d",
+          "#243730",
+          "#365248",
+          "#4a6f61",
+          "#628b7d",
+          "#83a598",
+          "#adc5bc",
+          "#e2ece8"
+        ]
+      },
+      "arcane-deep": {
+        "role": "secondary",
+        "displayName": "Arcane Deep",
+        "canonical": "#458588",
+        "tonalRamp": [
+          "#0d1d1e",
+          "#173133",
+          "#23494b",
+          "#306366",
+          "#3d7a7d",
+          "#458588",
+          "#7db0b2",
+          "#d4e7e8"
+        ]
+      },
+      "universal-plum": {
+        "role": "tertiary",
+        "displayName": "Universal Plum",
+        "canonical": "#d3869b",
+        "tonalRamp": [
+          "#2b161c",
+          "#47252f",
+          "#683846",
+          "#8c4c5f",
+          "#b0657b",
+          "#d3869b",
+          "#e3aebc",
+          "#f6e1e7"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Masthead and #1 Top Pick hero name." },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Broadcast flank headers, YOU keystone, and shortlist heading."
+      },
+      "title": { "displayName": "Title", "purpose": "Runner-up and candidate table hero names." },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Coaching Notes and Innate Ability descriptions."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Wide-tracked uppercase tabs, Empty slot status, and filter controls."
+      },
+      "metric": {
+        "displayName": "Metric",
+        "purpose": "Tabular-nums counters, slot indices, ranks, and win-rate deltas."
+      }
+    },
+    "shadows": [
+      {
+        "name": "chiseled",
+        "value": "inset 0 1px 0 0 rgb(235 219 178 / 0.06), 0 8px 24px -4px rgb(0 0 0 / 0.55)",
+        "purpose": "Active capture target slots and quick-pick dropdown."
+      },
+      {
+        "name": "recessed",
+        "value": "inset 0 2px 4px 0 rgb(0 0 0 / 0.55)",
+        "purpose": "Empty pick slots and recessed quick-pick search input."
+      },
+      {
+        "name": "spotlight",
+        "value": "inset 0 1px 0 0 rgb(250 189 47 / 0.18), 0 12px 32px -6px rgb(0 0 0 / 0.65)",
+        "purpose": "#1 Top Pick Hero Dossier stage."
+      }
+    ],
+    "motion": [
+      {
+        "name": "scroll-veil-in",
+        "value": "animation-timeline: scroll(root block); animation-range: 0px 140px",
+        "purpose": "Chapter 0 top-edge shadow veil fade-in."
+      },
+      {
+        "name": "dock-elevate",
+        "value": "animation-timeline: scroll(root block); animation-range: 48px 160px",
+        "purpose": "Chapter 1 sticky Draft-Mirror Arena elevation."
+      },
+      {
+        "name": "dossier-compress",
+        "value": "animation-timeline: scroll(root block); animation-range: 0px 280px",
+        "purpose": "Chapter 2 #1 Top Pick depth compression and portrait parallax."
+      },
+      {
+        "name": "runner-up-enter",
+        "value": "animation-timeline: scroll(root block); animation-range: 0px 220px",
+        "purpose": "Chapter 2 runner-up foreground lift."
+      },
+      {
+        "name": "table-row-enter",
+        "value": "animation-timeline: view(); animation-range: entry 0% entry 50%",
+        "purpose": "Chapter 3 staggered candidate table row reveal."
+      },
+      {
+        "name": "dossier-glimmer",
+        "value": "transform 960ms cubic-bezier(0.16, 1, 0.3, 1), opacity 240ms ease-out",
+        "purpose": "Forge Gold & Ember diagonal foil sweep on #1 Top Pick hover."
+      },
+      {
+        "name": "onboard-stage",
+        "value": "lo-onboard-in 340ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--lo-stage, 0) * 55ms) both",
+        "purpose": "5-stage guided onboarding choreography along the tactical draft reading path."
+      },
+      {
+        "name": "motion-control",
+        "value": "in 220ms cubic-bezier(0.16, 1, 0.3, 1); out 130ms cubic-bezier(0.4, 0, 1, 1); active scale(0.97)",
+        "purpose": "Unified tactile control in/out/press feedback across filter and pool buttons."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" },
+      { "name": "2xl", "value": "1536px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Position Tab",
+      "kind": "nav",
+      "refersTo": "tab-position",
+      "description": "Underline-accented role filter tab with constant font-weight across active and inactive states.",
+      "html": "<div class=\"ds-tab-row\"><button type=\"button\" class=\"ds-tab-pos\" aria-pressed=\"false\">Any</button><button type=\"button\" class=\"ds-tab-pos ds-tab-pos-active\" aria-pressed=\"true\">Pos 1</button></div>",
+      "css": ".ds-tab-row { display: inline-flex; gap: 4px; background: var(--color-canvas, #1d2021); padding: 4px; } .ds-tab-pos { background: transparent; color: var(--color-text-muted, #a89984); border: 0; border-bottom: 2px solid transparent; padding: 6px 12px; font-family: Jost, sans-serif; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; border-radius: 0; cursor: pointer; transition: color 150ms ease, border-color 150ms ease; } .ds-tab-pos:hover { color: var(--color-text-primary, #ebdbb2); border-bottom-color: var(--color-border-strong, #665c54); } .ds-tab-pos-active { color: var(--color-text-primary, #ebdbb2); border-bottom-color: var(--color-accent-gold, #fabd2f); } .ds-tab-pos:focus-visible { outline: 2px solid var(--color-accent-gold, #fabd2f); outline-offset: 2px; }"
+    },
+    {
+      "name": "Attribute Filter Button",
+      "kind": "chip",
+      "refersTo": "tab-attribute",
+      "description": "Flat borderless attribute button paired with faceted Dota 2 attribute SVG iconography.",
+      "html": "<div class=\"ds-attr-group\"><button type=\"button\" class=\"ds-attr-btn ds-attr-str-active\"><svg viewBox=\"0 0 16 16\" fill=\"currentColor\" class=\"ds-attr-icon\" aria-hidden=\"true\"><path d=\"M3 4.5h2v3.5H3V4.5Zm2.5-1.5h2v5h-2V3ZM8 3h2v5H8V3Zm2.5 1h2v4h-2V4ZM2.5 9h10.5l-1 3.5H4.5L2.5 9ZM5 13.25h6.5V15H5v-1.75Z\"/></svg><span>STR</span></button><button type=\"button\" class=\"ds-attr-btn\"><svg viewBox=\"0 0 16 16\" fill=\"currentColor\" class=\"ds-attr-icon ds-agi\" aria-hidden=\"true\"><path d=\"M1.5 5.5 7 3.5l-1.5 2L9.5 4l-2 2.5 3.5-.75-2.5 2H3.5L1.5 5.5ZM4.5 9h5l1.5 2.25 3.5.75V14H4.5L3 11.5 4.5 9Z\"/></svg><span>AGI</span></button></div>",
+      "css": ".ds-attr-group { display: inline-flex; gap: 4px; } .ds-attr-btn { display: inline-flex; align-items: center; gap: 6px; border: 0; border-radius: 0; padding: 4px 10px; background: rgb(40 40 40 / 0.8); color: var(--color-text-muted, #a89984); font-family: Jost, sans-serif; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; cursor: pointer; transition: background-color 150ms ease, color 150ms ease; } .ds-attr-btn:hover { background: var(--color-hover, #3c3836); color: var(--color-text-primary, #ebdbb2); } .ds-attr-str-active { background: rgb(251 73 52 / 0.18); color: var(--color-accent-enemy, #fb4934); } .ds-attr-icon { width: 14px; height: 14px; flex-shrink: 0; } .ds-agi { color: var(--color-accent-ally, #8ec07c); } .ds-attr-btn:focus-visible { outline: 2px solid var(--color-accent-gold, #fabd2f); outline-offset: 2px; }"
+    },
+    {
+      "name": "Flat Pool Action Button",
+      "kind": "button",
+      "refersTo": "button-flat-action",
+      "description": "Borderless glyph-first Comfort and Exclude action pair.",
+      "html": "<div class=\"ds-pool-actions\"><button type=\"button\" class=\"ds-pool-btn ds-pool-starred\"><span class=\"ds-pool-glyph\">★</span><span>In Comfort</span></button><button type=\"button\" class=\"ds-pool-btn ds-pool-exclude\"><span class=\"ds-pool-glyph\">×</span><span>Exclude</span></button></div>",
+      "css": ".ds-pool-actions { display: inline-flex; gap: 6px; } .ds-pool-btn { display: inline-flex; align-items: center; gap: 6px; border: 0; border-radius: 0; padding: 6px 12px; background: rgb(29 32 33 / 0.55); color: var(--color-text-muted, #a89984); font-family: Jost, sans-serif; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; cursor: pointer; transition: background-color 150ms ease, color 150ms ease; } .ds-pool-glyph { font-size: 15px; line-height: 1; } .ds-pool-starred { background: rgb(250 189 47 / 0.18); color: var(--color-accent-gold, #fabd2f); } .ds-pool-exclude:hover { background: rgb(251 73 52 / 0.15); color: var(--color-accent-enemy, #fb4934); } .ds-pool-btn:focus-visible { outline: 2px solid var(--color-accent-gold, #fabd2f); outline-offset: 2px; }"
+    },
+    {
+      "name": "Empty Draft Pick Slot",
+      "kind": "custom",
+      "refersTo": "slot-empty",
+      "description": "Broadcast slot with oversized tabular numeral and crisp 11px Empty status label.",
+      "html": "<button type=\"button\" class=\"ds-slot-empty\"><span class=\"ds-slot-num\">1</span><span class=\"ds-slot-label\">Empty</span></button>",
+      "css": ".ds-slot-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 108px; height: 84px; border: 1px dashed var(--color-border-subtle, #504945); border-radius: 0; background: rgb(29 32 33 / 0.7); box-shadow: inset 0 2px 4px 0 rgb(0 0 0 / 0.55); cursor: pointer; transition: border-color 150ms ease, background-color 150ms ease; } .ds-slot-empty:hover { border-color: var(--color-border-strong, #665c54); background: rgb(60 56 54 / 0.5); } .ds-slot-num { font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; color: rgb(213 196 161 / 0.55); } .ds-slot-label { font-family: Jost, sans-serif; font-size: 11px; font-weight: 600; line-height: 1; text-transform: uppercase; letter-spacing: 0.16em; color: rgb(168 153 132 / 0.75); } .ds-slot-empty:focus-visible { outline: 2px solid var(--color-accent-gold, #fabd2f); outline-offset: 2px; }"
+    },
+    {
+      "name": "Quick-Pick Input",
+      "kind": "input",
+      "refersTo": "input-quick-pick",
+      "description": "Recessed abyss search input with keyboard `/` keycap hint.",
+      "html": "<div class=\"ds-quick-wrap\"><input type=\"search\" class=\"ds-quick-input\" placeholder=\"Add to Enemy 1 (Enter)…\" /><kbd class=\"ds-quick-kbd\">/</kbd></div>",
+      "css": ".ds-quick-wrap { position: relative; width: 260px; } .ds-quick-input { width: 100%; border: 1px solid var(--color-border-strong, #665c54); border-radius: 0; background: var(--color-canvas, #1d2021); color: var(--color-text-primary, #ebdbb2); padding: 8px 36px 8px 12px; font-family: Jost, sans-serif; font-size: 13px; box-shadow: inset 0 2px 4px 0 rgb(0 0 0 / 0.55); } .ds-quick-input::placeholder { color: var(--color-text-muted, #a89984); } .ds-quick-input:focus { outline: none; border-color: var(--color-accent-gold, #fabd2f); } .ds-quick-kbd { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); border: 1px solid var(--color-border-subtle, #504945); background: var(--color-surface, #282828); color: var(--color-text-muted, #a89984); padding: 2px 6px; font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 1; }"
+    },
+    {
+      "name": "#1 Top Pick Dossier Stage",
+      "kind": "card",
+      "refersTo": "dossier-band",
+      "description": "Diagonal Gruvbox dossier stage with quiet 1px hairline and Forge Gold foil glimmer hover.",
+      "html": "<article class=\"ds-dossier\"><div class=\"ds-dossier-rank\">#1 TOP PICK</div><h3 class=\"ds-dossier-title\">WRAITH KING</h3><p class=\"ds-dossier-note\">Resilient frontliner who re-enters fights and closes games before enemy BKBs come online.</p></article>",
+      "css": ".ds-dossier { position: relative; overflow: hidden; border: 1px solid rgb(80 73 69 / 0.75); border-radius: 0; padding: 14px 16px; background: radial-gradient(36rem 14rem at 12% 0%, rgb(250 189 47 / 0.08), transparent 70%), linear-gradient(115deg, rgb(50 48 47 / 0.92) 0%, rgb(40 40 40 / 0.88) 54%, rgb(29 32 33 / 0.86) 100%); box-shadow: inset 0 1px 0 0 rgb(250 189 47 / 0.18), 0 12px 32px -6px rgb(0 0 0 / 0.65); transition: border-color 480ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 520ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-dossier::after { content: ''; position: absolute; inset: -12% 0; width: 55%; pointer-events: none; opacity: 0; background: linear-gradient(90deg, transparent 0%, rgb(214 93 14 / 0.03) 22%, rgb(250 189 47 / 0.095) 50%, rgb(214 93 14 / 0.03) 78%, transparent 100%); transform: translateX(-115%) skewX(-20deg); transition: transform 680ms cubic-bezier(0.22, 1, 0.36, 1), opacity 460ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-dossier:hover { border-color: rgb(215 153 33 / 0.36); border-top-color: rgb(250 189 47 / 0.68); box-shadow: inset 0 1px 0 0 rgb(250 189 47 / 0.38), 0 22px 46px -10px rgb(0 0 0 / 0.86); } .ds-dossier:hover::after { opacity: 1; transform: translateX(215%) skewX(-20deg); transition: transform 960ms cubic-bezier(0.16, 1, 0.3, 1), opacity 240ms ease-out; } .ds-dossier-rank { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: var(--color-accent-gold, #fabd2f); } .ds-dossier-title { margin: 4px 0 6px; font-family: Cinzel, Georgia, serif; font-size: 24px; font-weight: 700; letter-spacing: 0.06em; color: var(--color-text-primary, #ebdbb2); transition: color 360ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-dossier:hover .ds-dossier-title { color: var(--color-accent-gold, #fabd2f); } .ds-dossier-note { margin: 0; font-family: Jost, sans-serif; font-size: 14px; line-height: 1.45; color: var(--color-text-secondary, #d5c4a1); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Draft Desk",
+    "overview": "LaneOracle blends The International broadcast HUD and Dota 2 hero dossier architecture with a calm, low-glare Gruvbox Dark darkroom palette. The interface is built for solo-queue ranked players making live hero decisions under a 25–30 second draft clock on a second monitor or half-screen browser window.\n\nThe system rejects floating \"card soup,\" bubbly SaaS pills, 1px outlined button clutter, and gold-on-every-heading noise. Instead, it organizes the screen into razor-sharp 0px architectural strata (#1d2021 abyss → #282828 stone → #32302f slate) separated by structural 1px hairlines, stark #ebdbb2 parchment display typography, flat borderless interactive controls, and scarce, surgical accents that guide the eye from the sticky Draft-Mirror Arena to the #1 Top Pick Hero Dossier.",
+    "keyCharacteristics": [
+      "Razor-sharp 0px broadcast strata with tonal depth over heavy shadows.",
+      "Flat, borderless secondary buttons and glyph-first pool actions (border-0) contrasted against 1px structural slot frames and section dividers.",
+      "Zero external UI or CSS-in-JS dependencies; pure Blazor components, Tailwind v4 tokens, CSS Scroll-Driven Animations, and a custom WebGL backdrop."
+    ],
+    "rules": [
+      {
+        "name": "The Rationed Accent Rule",
+        "body": "Neutral strata occupy roughly 90% of the viewport; Forge Gold, Radiant Sage, Dire Crimson, and Arcane Teal appear only where state, polarity, or tactical action requires immediate recognition.",
+        "section": "colors"
+      },
+      {
+        "name": "The Constant Weight Tab Rule",
+        "body": "Interactive tabs and ribbon buttons keep constant font-weight across active and inactive states so toggling filters never shifts horizontal layout.",
+        "section": "typography"
+      },
+      {
+        "name": "The Zero-Readback Rule",
+        "body": "Sticky overlays above the WebGL backdrop never use backdrop-filter blur, avoiding full-frame GPU readback stalls while preserving crisp readability via opaque Gruvbox surfaces.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use stark #ebdbb2 parchment for major headings and reserve #fabd2f / #d79921 gold for surgical highlights and active underlines.",
+      "Do keep secondary buttons and filter chips flat and borderless (border-0), reserving 1px borders for structural dividers, inputs, and pick slots.",
+      "Do keep every domain label aligned with GLOSSARY.md (Allied Picks, Enemy Picks, Banned Heroes, Candidate Hero, Coaching Note, Innate Ability).",
+      "Do keep normal-sized metadata, placeholders, and rank numbers on #a89984 (text-gb-muted) or brighter for WCAG AA contrast (>= 4.5:1), and keep Innate Ability strictly read-only (zero interactive elements or redundant tabindex=\"0\" inside top-pick-innate).",
+      "Do respect prefers-reduced-motion: reduce across all CSS animations, Scroll-Driven timelines, and WebGL rendering while keeping subtle 120ms non-spatial color and opacity feedback, and preserve all getByRole and data-testid Playwright locators."
+    ],
+    "donts": [
+      "Don't wrap every section in floating rounded cards (rounded-lg / rounded-xl) or use filled pills for Position tabs.",
+      "Don't introduce generic SaaS fonts (Inter, Roboto), external UI libraries (ADR-0003), or high-glare neon glows.",
+      "Don't use percentage ranges on scroll(root block) timelines that break on short filtered shortlists, or backdrop-filter blur over the WebGL canvas."
+    ]
+  }
+}

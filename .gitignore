@@ -34,3 +34,8 @@ artifacts/
 
 # Generated Tailwind output
 src/LaneOracle.Web/wwwroot/css/app.css
+
+# Local agent & impeccable cache/config
+.gemini/
+.impeccable/config.local.json
+.impeccable/hook.cache.json
