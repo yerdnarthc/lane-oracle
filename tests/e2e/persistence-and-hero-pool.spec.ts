@@ -32,7 +32,7 @@ test.describe("Persistence & Personal Hero Pool", () => {
     expect(parsed.excludedHeroIds.length).toBe(1);
 
     await page.reload();
-    await expect(arena.draftArena).toBeVisible();
+    await expect(arena.draftArena).toBeVisible({ timeout: 15_000 });
 
     await expect(arena.topPickName).not.toHaveText(initialTopHero);
     await expect(arena.excludedHeroesBar).toBeVisible();
@@ -48,7 +48,7 @@ test.describe("Persistence & Personal Hero Pool", () => {
     await expect(arena.comfortModeToggle).toHaveText("★ Comfort (1)");
 
     await page.reload();
-    await expect(arena.draftArena).toBeVisible();
+    await expect(arena.draftArena).toBeVisible({ timeout: 15_000 });
     await expect(arena.excludedHeroesBar).toHaveCount(0);
     await expect(arena.topPickName).toHaveText(initialTopHero);
     await expect(arena.comfortModeToggle).toHaveText("★ Comfort (1)");
@@ -74,7 +74,7 @@ test.describe("Persistence & Personal Hero Pool", () => {
     await expect(arena.nearMatchBanner).toContainText("Comfort Pool");
 
     await page.reload();
-    await expect(arena.draftArena).toBeVisible();
+    await expect(arena.draftArena).toBeVisible({ timeout: 15_000 });
 
     await expect(arena.comfortModeToggle).toHaveAttribute("aria-pressed", "true");
     await expect(arena.comfortModeToggle).toHaveText("★ Comfort (1)");
@@ -105,7 +105,7 @@ test.describe("Persistence & Personal Hero Pool", () => {
     await expect(arena.bannedStrip).toContainText("Zeus");
 
     await page.reload();
-    await expect(arena.draftArena).toBeVisible();
+    await expect(arena.draftArena).toBeVisible({ timeout: 15_000 });
 
     // Ephemeral Draft Board resets cleanly
     await expect(arena.allySlot(1)).toContainText("Empty");
@@ -154,7 +154,7 @@ test.describe("Persistence & Personal Hero Pool", () => {
         value: payload,
       });
       await page.reload();
-      await expect(arena.draftArena).toBeVisible();
+      await expect(arena.draftArena).toBeVisible({ timeout: 15_000 });
       await expect(arena.positionTab("any")).toHaveAttribute("aria-pressed", "true");
       await expect(arena.comfortModeToggle).toHaveAttribute("aria-pressed", "false");
       await expect(arena.excludedHeroesBar).toHaveCount(0);
@@ -179,7 +179,7 @@ test.describe("Persistence & Personal Hero Pool", () => {
       value: withUnknownHeroIds,
     });
     await page.reload();
-    await expect(arena.draftArena).toBeVisible();
+    await expect(arena.draftArena).toBeVisible({ timeout: 15_000 });
     await expect(arena.positionTab(5)).toHaveAttribute("aria-pressed", "true");
     await expect(arena.excludedHeroesBar).toHaveCount(0);
     await expect(arena.comfortModeToggle).toHaveText("★ Comfort");

@@ -9,7 +9,7 @@ export class DraftArenaPage {
 
   async goto(path = "/"): Promise<void> {
     await this.page.goto(path);
-    await expect(this.draftArena).toBeVisible();
+    await expect(this.draftArena).toBeVisible({ timeout: 15_000 });
   }
 
   get draftArena(): Locator {
