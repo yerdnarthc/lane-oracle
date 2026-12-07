@@ -16,9 +16,11 @@ public sealed record SnapshotSyncOptions
 
     public int FallbackWindowDays { get; init; } = 14;
 
+    public int MaxPairwiseWindowDays { get; init; } = 3;
+
     public TimeSpan SmartSkipMaxAge { get; init; } = TimeSpan.FromHours(24);
 
-    public TimeSpan ExplorerChunkDuration { get; init; } = TimeSpan.FromHours(24);
+    public TimeSpan ExplorerChunkDuration { get; init; } = TimeSpan.FromHours(6);
 
     public int MaxRetries { get; init; } = 3;
 

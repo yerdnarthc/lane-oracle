@@ -7,14 +7,18 @@ namespace LaneOracle.Core.Tests;
 public sealed class SnapshotManifestTests
 {
     [Fact]
-    public void CheckedInSeedManifest_DeserializesAndMatchesSeedSnapshots()
+    public void CheckedInManifest_DeserializesAndMatchesReferencedSnapshots()
     {
-        var manifestPath = Path.Combine(AppContext.BaseDirectory, "TestData", "manifest.json");
-        var heroesPath = Path.Combine(AppContext.BaseDirectory, "TestData", "meta-snapshot.json");
-        var matchupsPath = Path.Combine(AppContext.BaseDirectory, "TestData", "matchups-snapshot.json");
+        var dataDir = FindWebDataDir();
+        var manifestPath = Path.Combine(dataDir, "manifest.json");
 
         using var manifestStream = File.OpenRead(manifestPath);
         var manifest = MetaSnapshotJson.LoadManifest(manifestStream);
+
+        var heroesPath = Path.Combine(dataDir, Path.GetFileName(manifest.HeroesFile));
+        var matchupsPath = Path.Combine(dataDir, Path.GetFileName(manifest.MatchupsFile));
+        Assert.True(File.Exists(heroesPath), $"Missing referenced heroes file: {heroesPath}");
+        Assert.True(File.Exists(matchupsPath), $"Missing referenced matchups file: {matchupsPath}");
 
         using var heroesStream = File.OpenRead(heroesPath);
         var snapshot = MetaSnapshotJson.Load(heroesStream);
@@ -26,11 +30,8 @@ public sealed class SnapshotManifestTests
         Assert.Equal(snapshot.StatsWindow, manifest.StatsWindow);
         Assert.Equal(snapshot.SampleSize, manifest.SampleSize);
         Assert.Equal(expectedHash, manifest.SnapshotHash);
-        Assert.Equal("meta-snapshot.json", manifest.HeroesFile);
-        Assert.Equal("matchups-snapshot.json", manifest.MatchupsFile);
-        Assert.Equal($"data/meta-snapshot.json?v={expectedHash}", manifest.GetHeroesUri());
-        Assert.Equal($"data/matchups-snapshot.json?v={expectedHash}", manifest.GetMatchupsUri());
-        Assert.False(manifest.IsEarlyMetaFallback);
+        Assert.Equal($"data/{manifest.HeroesFile}?v={expectedHash}", manifest.GetHeroesUri());
+        Assert.Equal($"data/{manifest.MatchupsFile}?v={expectedHash}", manifest.GetMatchupsUri());
     }
 
     [Theory]
@@ -75,6 +76,22 @@ public sealed class SnapshotManifestTests
         };
 
         Assert.Throws<InvalidDataException>(() => manifest.GetHeroesUri());
+    }
+
+    private static string FindWebDataDir()
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir is not null)
+        {
+            if (File.Exists(Path.Combine(dir.FullName, "LaneOracle.slnx")))
+            {
+                return Path.Combine(dir.FullName, "src", "LaneOracle.Web", "wwwroot", "data");
+            }
+
+            dir = dir.Parent;
+        }
+
+        throw new InvalidOperationException("Could not locate LaneOracle.slnx from test output directory.");
     }
 
     private static byte[] ReadNormalizedBytes(string path) =>

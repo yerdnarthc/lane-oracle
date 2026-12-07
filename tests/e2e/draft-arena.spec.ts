@@ -5,6 +5,26 @@ test.describe("Draft-Mirror Arena", () => {
   let arena: DraftArenaPage;
 
   test.beforeEach(async ({ page }) => {
+    await page.route("**/data/manifest.json", async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({
+          schemaVersion: 1,
+          patch: "7.42a",
+          patchTimestamp: 1764938051,
+          statsWindow: "7 days",
+          sampleSize: 25696284,
+          generatedAt: "2026-12-05T12:34:11.141Z",
+          snapshotHash: "90c4f9db9544",
+          heroesFile: "meta-snapshot.json",
+          matchupsFile: "matchups-snapshot.json",
+          assetCount: 0,
+          assets: {},
+        }),
+      });
+    });
+
     arena = new DraftArenaPage(page);
     await arena.goto();
   });

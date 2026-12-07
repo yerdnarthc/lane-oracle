@@ -66,8 +66,16 @@ public sealed class SnapshotSyncPipeline(
 
         var heroDataById = await FetchAllHeroDataAsync(client, valveHeroes, cancellationToken).ConfigureAwait(false);
 
-        // 5. Determine post-patch vs trailing-14d-fallback window.
-        var postPatchCount = await client.GetPublicMatchCountSinceAsync(latestPatch.PatchTimestamp, cancellationToken)
+        // 5. Determine post-patch vs trailing-14d-fallback window using bounded chunked counts.
+        var nowUnix = now.ToUnixTimeSeconds();
+        var fallbackStartUnix = now.AddDays(-options.FallbackWindowDays).ToUnixTimeSeconds();
+        var pairwiseFloorUnix = now.AddDays(-options.MaxPairwiseWindowDays).ToUnixTimeSeconds();
+        var postPatchCountStart = Math.Max(latestPatch.PatchTimestamp, fallbackStartUnix);
+        var postPatchCount = await client.GetPublicMatchCountRangeAsync(
+                postPatchCountStart,
+                nowUnix,
+                stopAtCount: options.PostPatchMatchFloor,
+                cancellationToken)
             .ConfigureAwait(false);
 
         string statsWindow;
@@ -77,14 +85,18 @@ public sealed class SnapshotSyncPipeline(
         if (postPatchCount >= options.PostPatchMatchFloor)
         {
             statsWindow = "patch";
-            windowStartUnix = latestPatch.PatchTimestamp;
+            windowStartUnix = Math.Max(latestPatch.PatchTimestamp, pairwiseFloorUnix);
             sampleSize = postPatchCount;
         }
         else
         {
             statsWindow = "trailing-14d-fallback";
-            windowStartUnix = now.AddDays(-options.FallbackWindowDays).ToUnixTimeSeconds();
-            sampleSize = await client.GetPublicMatchCountSinceAsync(windowStartUnix, cancellationToken)
+            windowStartUnix = Math.Max(fallbackStartUnix, pairwiseFloorUnix);
+            sampleSize = await client.GetPublicMatchCountRangeAsync(
+                    windowStartUnix,
+                    nowUnix,
+                    stopAtCount: null,
+                    cancellationToken)
                 .ConfigureAwait(false);
             var fallbackWarning =
                 $"Post-patch Herald-Ancient matches ({postPatchCount}) below floor ({options.PostPatchMatchFloor}); using trailing-{options.FallbackWindowDays}d fallback ({sampleSize} matches).";
@@ -93,7 +105,7 @@ public sealed class SnapshotSyncPipeline(
         }
 
         // 6. Chunked explorer queries for pairwise matchup/synergy deltas.
-        var pairwiseRows = await FetchPairwiseChunksAsync(client, windowStartUnix, now.ToUnixTimeSeconds(), cancellationToken)
+        var pairwiseRows = await FetchPairwiseChunksAsync(client, windowStartUnix, nowUnix, cancellationToken)
             .ConfigureAwait(false);
 
         // 7. Assemble HeroSnapshot list, asset mirror targets, and baseline win rates.

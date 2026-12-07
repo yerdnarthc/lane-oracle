@@ -94,13 +94,47 @@ public sealed class UpstreamSnapshotClient(HttpClient httpClient, SnapshotSyncOp
         return stats;
     }
 
-    public async Task<long> GetPublicMatchCountSinceAsync(
+    public Task<long> GetPublicMatchCountSinceAsync(
         long startTimeUnix,
+        CancellationToken cancellationToken = default) =>
+        GetPublicMatchCountRangeAsync(startTimeUnix, DateTimeOffset.UtcNow.ToUnixTimeSeconds(), null, cancellationToken);
+
+    public async Task<long> GetPublicMatchCountRangeAsync(
+        long windowStartUnix,
+        long windowEndUnix,
+        long? stopAtCount = null,
         CancellationToken cancellationToken = default)
+    {
+        var chunkSeconds = Math.Max(60L, (long)options.ExplorerChunkDuration.TotalSeconds);
+        long total = 0;
+
+        if (windowEndUnix <= windowStartUnix)
+        {
+            return await QueryCountChunkAsync(windowStartUnix, windowStartUnix + chunkSeconds, cancellationToken)
+                .ConfigureAwait(false);
+        }
+
+        for (var cursorEnd = windowEndUnix; cursorEnd > windowStartUnix; cursorEnd -= chunkSeconds)
+        {
+            var cursorStart = Math.Max(windowStartUnix, cursorEnd - chunkSeconds);
+            total += await QueryCountChunkAsync(cursorStart, cursorEnd, cancellationToken).ConfigureAwait(false);
+            if (stopAtCount is > 0 && total >= stopAtCount.Value)
+            {
+                break;
+            }
+        }
+
+        return total;
+    }
+
+    private async Task<long> QueryCountChunkAsync(
+        long chunkStartUnix,
+        long chunkEndUnix,
+        CancellationToken cancellationToken)
     {
         var sql =
             $"SELECT COUNT(*)::bigint AS match_count FROM public_matches " +
-            $"WHERE lobby_type = 7 AND avg_rank_tier BETWEEN 10 AND 69 AND start_time >= {startTimeUnix}";
+            $"WHERE lobby_type = 7 AND avg_rank_tier BETWEEN 10 AND 69 AND start_time >= {chunkStartUnix} AND start_time < {chunkEndUnix}";
         var url = $"{options.OpenDotaExplorerBaseUrl}?sql={Uri.EscapeDataString(sql)}";
 
         var response = await GetJsonAsync<OpenDotaExplorerResponse<MatchCountRow>>(url, cancellationToken)
@@ -161,7 +195,23 @@ public sealed class UpstreamSnapshotClient(HttpClient httpClient, SnapshotSyncOp
                 }
 
                 var statusCode = (int)response.StatusCode;
-                var isTransient = response.StatusCode == HttpStatusCode.TooManyRequests || statusCode >= 500;
+                string? errorSnippet = null;
+                if (statusCode == (int)HttpStatusCode.BadRequest || statusCode >= 500)
+                {
+                    var body = await response.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
+                    if (!string.IsNullOrWhiteSpace(body))
+                    {
+                        var singleLine = body.ReplaceLineEndings(" ").Trim();
+                        errorSnippet = singleLine.Length > 200 ? singleLine[..200] : singleLine;
+                    }
+                }
+
+                var isTimeoutBadRequest = response.StatusCode == HttpStatusCode.BadRequest
+                    && errorSnippet is not null
+                    && errorSnippet.Contains("timeout", StringComparison.OrdinalIgnoreCase);
+                var isTransient = response.StatusCode == HttpStatusCode.TooManyRequests
+                    || statusCode >= 500
+                    || isTimeoutBadRequest;
                 if (response.StatusCode == HttpStatusCode.TooManyRequests)
                 {
                     retryAfter = response.Headers.RetryAfter;
@@ -169,8 +219,9 @@ public sealed class UpstreamSnapshotClient(HttpClient httpClient, SnapshotSyncOp
 
                 response.Dispose();
 
+                var detail = string.IsNullOrEmpty(errorSnippet) ? string.Empty : $": {errorSnippet}";
                 lastException = new UpstreamFetchException(
-                    $"Upstream request to '{request.RequestUri}' failed with HTTP {statusCode}.");
+                    $"Upstream request to '{request.RequestUri}' failed with HTTP {statusCode}{detail}.");
 
                 if (!isTransient || attempt == maxAttempts)
                 {

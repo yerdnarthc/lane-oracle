@@ -397,12 +397,35 @@ public sealed class SnapshotSyncPipelineTests : IDisposable
             UpstreamSnapshotClient.ComputeRetryDelay(attempt: 1, TimeSpan.Zero, new RetryConditionHeaderValue(TimeSpan.FromSeconds(5)), now));
     }
 
+    [Fact]
+    public async Task GetPublicMatchCountRangeAsync_ChunksBoundsAndStopsAtFloor()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        var now = new DateTimeOffset(2026, 12, 6, 12, 0, 0, TimeSpan.Zero);
+        var nowUnix = now.ToUnixTimeSeconds();
+        var startUnix = now.AddHours(-18).ToUnixTimeSeconds();
+        var seenSql = new List<string>();
+
+        var client = new UpstreamSnapshotClient(
+            new HttpClient(new StubCountHandler(seenSql, perChunkCount: 30_000)),
+            CreateOptions() with { ExplorerChunkDuration = TimeSpan.FromHours(6) });
+
+        var count = await client.GetPublicMatchCountRangeAsync(startUnix, nowUnix, stopAtCount: 50_000, ct);
+
+        Assert.Equal(60_000, count);
+        Assert.Equal(2, seenSql.Count);
+        Assert.Contains($"start_time >= {now.AddHours(-6).ToUnixTimeSeconds()} AND start_time < {nowUnix}", seenSql[0]);
+        Assert.Contains($"start_time >= {now.AddHours(-12).ToUnixTimeSeconds()} AND start_time < {now.AddHours(-6).ToUnixTimeSeconds()}", seenSql[1]);
+    }
+
     private SnapshotSyncOptions CreateOptions(bool force = false) => new()
     {
         DataOutputDirectory = _dataDir,
         AssetsOutputDirectory = _assetsDir,
         CuratedMetadataPath = _curatedPath,
         Force = force,
+        MaxPairwiseWindowDays = 1,
+        ExplorerChunkDuration = TimeSpan.FromHours(24),
         RetryDelay = TimeSpan.Zero,
         MaxRetries = 2,
     };
@@ -442,6 +465,19 @@ public sealed class SnapshotSyncPipelineTests : IDisposable
         public override DateTimeOffset GetUtcNow() => _current;
 
         public void Advance(TimeSpan delta) => _current = _current.Add(delta);
+    }
+
+    private sealed class StubCountHandler(List<string> seenSql, long perChunkCount) : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            seenSql.Add(Uri.UnescapeDataString(request.RequestUri!.Query));
+            var json = JsonSerializer.Serialize(new { rows = new[] { new { match_count = perChunkCount } } });
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = new StringContent(json, Encoding.UTF8, "application/json"),
+            });
+        }
     }
 
     private sealed class StubUpstreamHandler : HttpMessageHandler
