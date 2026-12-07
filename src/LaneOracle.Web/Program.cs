@@ -12,5 +12,6 @@ builder.Services.AddScoped(_ => new HttpClient
     BaseAddress = new Uri(builder.HostEnvironment.BaseAddress),
 });
 builder.Services.AddScoped<MetaSnapshotClient>();
+builder.Services.AddScoped<PlayerPreferencesStore>();
 
 await builder.Build().RunAsync();

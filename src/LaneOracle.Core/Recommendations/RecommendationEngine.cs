@@ -41,6 +41,11 @@ public sealed class RecommendationEngine
     /// </summary>
     public const double FlexPositionPenalty = 2.0;
 
+    /// <summary>
+    /// Tiebreaker bonus applied to Comfort Pool heroes when Comfort Pool mode is off.
+    /// </summary>
+    public const double ComfortPoolTiebreakerBonus = 0.5;
+
     private static readonly (PlaystyleTrait Trait, double Bonus)[] TrackedTeamNeeds =
     [
         (PlaystyleTrait.HardCC, HardCcNeedBonus),
@@ -94,7 +99,9 @@ public sealed class RecommendationEngine
             missingTeamNeeds,
             heroesById,
             matchupsByHeroId,
-            shrinkageK);
+            shrinkageK,
+            !request.HeroPool.ComfortPoolOnly,
+            comfortHeroIds);
 
         var availableHeroes = request.Snapshot.Heroes
             .Where(hero => !excluded.Contains(hero.Id))
@@ -515,7 +522,11 @@ public sealed class RecommendationEngine
             ? FlexPositionPenalty
             : 0.0;
 
-        var score = hero.Meta.WinRate + (VsWeight * vsSum) + (WithWeight * withSum) + teamNeedBonus - flexPenalty;
+        var comfortBonus = context.ApplyComfortTiebreaker && context.ComfortHeroIds.Contains(hero.Id)
+            ? ComfortPoolTiebreakerBonus
+            : 0.0;
+
+        var score = hero.Meta.WinRate + (VsWeight * vsSum) + (WithWeight * withSum) + teamNeedBonus + comfortBonus - flexPenalty;
 
         return new ScoredCandidate(hero, score, strongestEdge, filledNeeds, teamNeedBonus);
     }
@@ -586,7 +597,9 @@ public sealed class RecommendationEngine
         IReadOnlyList<(PlaystyleTrait Trait, double Bonus)> MissingTeamNeeds,
         Dictionary<int, HeroSnapshot> HeroesById,
         Dictionary<int, HeroMatchupLookup> MatchupsByHeroId,
-        int ShrinkageK);
+        int ShrinkageK,
+        bool ApplyComfortTiebreaker,
+        HashSet<int> ComfortHeroIds);
 
     private sealed record HeroMatchupLookup(
         Dictionary<int, MatchupEdge> Vs,

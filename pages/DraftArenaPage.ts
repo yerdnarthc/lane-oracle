@@ -200,4 +200,40 @@ export class DraftArenaPage {
   get nearMatchBanner(): Locator {
     return this.page.getByTestId("near-match-banner");
   }
+
+  get comfortModeToggle(): Locator {
+    return this.page.getByTestId("filter-comfort-only");
+  }
+
+  get excludedHeroesBar(): Locator {
+    return this.page.getByTestId("excluded-heroes-bar");
+  }
+
+  get clearExclusionsButton(): Locator {
+    return this.page.getByTestId("clear-exclusions");
+  }
+
+  unexcludeHeroButton(slug: string): Locator {
+    return this.page.getByTestId(`unexclude-hero-${slug}`);
+  }
+
+  comfortToggle(slug: string): Locator {
+    return this.page.getByTestId(`comfort-toggle-${slug}`);
+  }
+
+  excludeHeroButton(slug: string): Locator {
+    return this.page.getByTestId(`exclude-hero-${slug}`);
+  }
+
+  get topPickComfortButton(): Locator {
+    return this.topPick.getByRole("button", { name: /Comfort Pool/ });
+  }
+
+  get topPickExcludeButton(): Locator {
+    return this.topPick.getByRole("button", { name: /^Exclude / });
+  }
+
+  get errorBanner(): Locator {
+    return this.page.getByRole("alert");
+  }
 }

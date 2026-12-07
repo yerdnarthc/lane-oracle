@@ -8,20 +8,42 @@
                 <th scope="col" class="px-3 py-2 font-semibold">Pos</th>
                 <th scope="col" class="px-3 py-2 font-semibold">Coaching Note</th>
                 <th scope="col" class="px-3 py-2 text-right font-semibold">Edge</th>
+                <th scope="col" class="px-3 py-2 text-right font-semibold">Pool</th>
             </tr>
         </thead>
         <tbody class="divide-y divide-gb-border">
             @foreach (var recommendation in Recommendations)
             {
+                var hero = recommendation.Hero;
+                var isComfort = ComfortHeroIds.Contains(hero.Id);
                 <tr class="hover:bg-gb-hover/50" data-testid="@($"recommendation-row-{recommendation.Rank}")">
                     <td class="px-3 py-2 font-bold text-gb-dim">@recommendation.Rank</td>
                     <td class="px-3 py-2">
-                        <span class="font-semibold text-gb-fg">@recommendation.Hero.Name</span>
+                        <span class="font-semibold text-gb-fg">@hero.Name</span>
                     </td>
                     <td class="whitespace-nowrap px-3 py-2 text-gb-muted">@recommendation.PositionShortLabel</td>
                     <td class="px-3 py-2 text-gb-fg2">@recommendation.CoachingNote</td>
                     <td class="whitespace-nowrap px-3 py-2 text-right font-medium text-gb-ally">
                         @recommendation.WinRateDeltaLabel
+                    </td>
+                    <td class="whitespace-nowrap px-3 py-2 text-right">
+                        <div class="inline-flex items-center gap-1">
+                            <button type="button"
+                                    aria-pressed="@(isComfort ? "true" : "false")"
+                                    aria-label="@(isComfort ? $"Remove {hero.Name} from Comfort Pool" : $"Add {hero.Name} to Comfort Pool")"
+                                    class="rounded border px-1.5 py-0.5 text-[11px] font-bold transition-colors @(isComfort ? "border-gb-gold bg-gb-gold/20 text-gb-gold" : "border-gb-border bg-gb-elevated text-gb-muted hover:border-gb-gold hover:text-gb-gold")"
+                                    data-testid="@($"comfort-toggle-{hero.Slug}")"
+                                    @onclick="() => OnToggleComfort.InvokeAsync(hero.Id)">
+                                @(isComfort ? "★" : "☆")
+                            </button>
+                            <button type="button"
+                                    aria-label="@($"Exclude {hero.Name}")"
+                                    class="rounded border border-gb-border bg-gb-elevated px-1.5 py-0.5 text-[10px] text-gb-muted transition-colors hover:border-gb-red hover:text-gb-red"
+                                    data-testid="@($"exclude-hero-{hero.Slug}")"
+                                    @onclick="() => OnExcludeHero.InvokeAsync(hero.Id)">
+                                Exclude
+                            </button>
+                        </div>
                     </td>
                 </tr>
             }
@@ -32,4 +54,13 @@
 @code {
     [Parameter, EditorRequired]
     public IReadOnlyList<Recommendation> Recommendations { get; set; } = Array.Empty<Recommendation>();
+
+    [Parameter]
+    public IReadOnlyCollection<int> ComfortHeroIds { get; set; } = Array.Empty<int>();
+
+    [Parameter]
+    public EventCallback<int> OnToggleComfort { get; set; }
+
+    [Parameter]
+    public EventCallback<int> OnExcludeHero { get; set; }
 }

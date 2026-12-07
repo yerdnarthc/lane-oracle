@@ -29,21 +29,31 @@
     else
     {
         <div class="space-y-3">
-            <TopPickSpotlight Recommendation="Result.Recommendations[0]" />
+            <TopPickSpotlight Recommendation="Result.Recommendations[0]"
+                              IsComfort="IsComfort(Result.Recommendations[0].Hero.Id)"
+                              OnToggleComfort="OnToggleComfort"
+                              OnExcludeHero="OnExcludeHero" />
 
             @if (Result.Recommendations.Count > 1)
             {
                 <div class="grid gap-3 sm:grid-cols-2" data-testid="runner-up-list">
                     @for (var index = 1; index < Math.Min(3, Result.Recommendations.Count); index++)
                     {
-                        <RunnerUpCard Recommendation="Result.Recommendations[index]" />
+                        var runnerUp = Result.Recommendations[index];
+                        <RunnerUpCard Recommendation="runnerUp"
+                                      IsComfort="IsComfort(runnerUp.Hero.Id)"
+                                      OnToggleComfort="OnToggleComfort"
+                                      OnExcludeHero="OnExcludeHero" />
                     }
                 </div>
             }
 
             @if (Result.Recommendations.Count > 3)
             {
-                <RecommendationTable Recommendations="Result.Recommendations.Skip(3).ToArray()" />
+                <RecommendationTable Recommendations="Result.Recommendations.Skip(3).ToArray()"
+                                     ComfortHeroIds="HeroPool.ComfortHeroIds"
+                                     OnToggleComfort="OnToggleComfort"
+                                     OnExcludeHero="OnExcludeHero" />
             }
         </div>
     }
@@ -55,6 +65,17 @@
 
     [Parameter, EditorRequired]
     public EvaluationResult Result { get; set; } = null!;
+
+    [Parameter]
+    public PersonalHeroPool HeroPool { get; set; } = PersonalHeroPool.Default;
+
+    [Parameter]
+    public EventCallback<int> OnToggleComfort { get; set; }
+
+    [Parameter]
+    public EventCallback<int> OnExcludeHero { get; set; }
+
+    private bool IsComfort(int heroId) => HeroPool.ComfortHeroIds.Contains(heroId);
 
     private string Subtitle => Board.HasPicks
         ? "Live Draft Board · ranked by counter, synergy & team needs"

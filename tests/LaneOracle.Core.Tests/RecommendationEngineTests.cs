@@ -684,4 +684,77 @@ public sealed class RecommendationEngineTests
         Assert.Equal(new[] { "Complexity" }, complexityOnly.RelaxedFilters);
         Assert.Contains(complexityOnly.Recommendations, r => r.RelaxedFilterLabel == "Complexity");
     }
+
+    [Fact]
+    public void PersonalExclusions_NeverRelaxedAndOverrideComfortPool()
+    {
+        var snapshot = HeroFactory.Snapshot(
+            HeroFactory.Hero(1, "AvailableA", winRate: 51.0, position: Position.Pos1),
+            HeroFactory.Hero(2, "AvailableB", winRate: 52.0, position: Position.Pos1),
+            HeroFactory.Hero(3, "ExcludedComfort", winRate: 60.0, position: Position.Pos1),
+            HeroFactory.Hero(4, "ExcludedOther", winRate: 59.0, position: Position.Pos2));
+
+        var result = _engine.Evaluate(new EvaluationRequest(snapshot)
+        {
+            Criteria = new HeroCriteria { DesiredPosition = Position.Pos1 },
+            HeroPool = new PersonalHeroPool
+            {
+                ComfortPoolOnly = true,
+                ComfortHeroIds = new[] { 3 },
+                ExcludedHeroIds = new[] { 3, 4 },
+            },
+        });
+
+        Assert.Equal(new[] { "AvailableB", "AvailableA" }, result.Recommendations.Select(r => r.Hero.Name));
+        Assert.DoesNotContain(result.Recommendations, r => r.Hero.Id is 3 or 4);
+    }
+
+    [Fact]
+    public void ComfortPoolMode_IntersectsWithActiveFilters()
+    {
+        var snapshot = HeroFactory.Snapshot(
+            HeroFactory.Hero(1, "ComfortPos1A", winRate: 53.0, position: Position.Pos1),
+            HeroFactory.Hero(2, "ComfortPos1B", winRate: 52.0, position: Position.Pos1),
+            HeroFactory.Hero(3, "ComfortPos1C", winRate: 51.0, position: Position.Pos1),
+            HeroFactory.Hero(4, "ComfortPos5", winRate: 60.0, position: Position.Pos5),
+            HeroFactory.Hero(5, "NonComfortPos1", winRate: 59.0, position: Position.Pos1));
+
+        var result = _engine.Evaluate(new EvaluationRequest(snapshot)
+        {
+            Criteria = new HeroCriteria { DesiredPosition = Position.Pos1 },
+            HeroPool = new PersonalHeroPool
+            {
+                ComfortPoolOnly = true,
+                ComfortHeroIds = new[] { 1, 2, 3, 4 },
+            },
+        });
+
+        Assert.False(result.UsedRelaxation);
+        Assert.Equal(3, result.CandidateCount);
+        Assert.Equal(new[] { "ComfortPos1A", "ComfortPos1B", "ComfortPos1C" }, result.Recommendations.Select(r => r.Hero.Name));
+        Assert.Equal(53.0, result.Recommendations[0].Score, precision: 6);
+    }
+
+    [Fact]
+    public void ComfortPool_WhenModeOff_AppliesPlusHalfPointTiebreaker()
+    {
+        var snapshot = HeroFactory.Snapshot(
+            HeroFactory.Hero(1, "ComfortHero", winRate: 50.0, position: Position.Pos1),
+            HeroFactory.Hero(2, "SlightlyHigher", winRate: 50.4, position: Position.Pos1),
+            HeroFactory.Hero(3, "ClearlyHigher", winRate: 50.6, position: Position.Pos1));
+
+        var result = _engine.Evaluate(new EvaluationRequest(snapshot)
+        {
+            HeroPool = new PersonalHeroPool
+            {
+                ComfortPoolOnly = false,
+                ComfortHeroIds = new[] { 1 },
+            },
+        });
+
+        Assert.Equal(new[] { "ClearlyHigher", "ComfortHero", "SlightlyHigher" }, result.Recommendations.Select(r => r.Hero.Name));
+        Assert.Equal(50.6, result.Recommendations[0].Score, precision: 6);
+        Assert.Equal(50.5, result.Recommendations[1].Score, precision: 6);
+        Assert.Equal(50.4, result.Recommendations[2].Score, precision: 6);
+    }
 }

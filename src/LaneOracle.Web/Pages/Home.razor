@@ -1,5 +1,6 @@
 @page "/"
 @inject MetaSnapshotClient SnapshotClient
+@inject PlayerPreferencesStore PreferencesStore
 
 <PageTitle>LaneOracle · Dota 2 Draft Coach</PageTitle>
 
@@ -20,12 +21,13 @@ else if (_error is not null)
 }
 else
 {
-    <DraftArena Snapshot="_snapshot!" Matchups="_matchups!" />
+    <DraftArena Snapshot="_snapshot!" Matchups="_matchups!" InitialPreferences="_initialPreferences" />
 }
 
 @code {
     private MetaSnapshot? _snapshot;
     private MatchupSnapshot? _matchups;
+    private PlayerPreferences _initialPreferences = PlayerPreferences.Default;
     private string? _error;
 
     protected override async Task OnInitializedAsync()
@@ -37,6 +39,9 @@ else
             await Task.WhenAll(metaTask, matchupsTask);
             _snapshot = await metaTask;
             _matchups = await matchupsTask;
+
+            var validHeroIds = _snapshot.Heroes.Select(hero => hero.Id).ToHashSet();
+            _initialPreferences = await PreferencesStore.LoadAsync(validHeroIds);
         }
         catch (Exception exception)
         {
