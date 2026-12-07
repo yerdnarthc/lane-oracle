@@ -1,54 +1,59 @@
-<section class="overflow-hidden rounded-xl border border-gb-border bg-gb-surface shadow-md shadow-black/20" aria-labelledby="table-caption">
-    <table class="w-full border-collapse text-left text-xs">
-        <caption id="table-caption" class="sr-only">Remaining Recommendations ranked #4 to #9</caption>
-        <thead class="bg-gb-elevated text-[10px] uppercase tracking-wider text-gb-muted">
-            <tr>
-                <th scope="col" class="px-3 py-2 font-semibold">#</th>
-                <th scope="col" class="px-3 py-2 font-semibold">Candidate Hero</th>
-                <th scope="col" class="px-3 py-2 font-semibold">Pos</th>
-                <th scope="col" class="px-3 py-2 font-semibold">Coaching Note</th>
-                <th scope="col" class="px-3 py-2 text-right font-semibold">Edge</th>
-                <th scope="col" class="px-3 py-2 text-right font-semibold">Pool</th>
-            </tr>
-        </thead>
-        <tbody class="divide-y divide-gb-border">
-            @foreach (var recommendation in Recommendations)
-            {
-                var hero = recommendation.Hero;
-                var isComfort = ComfortHeroIds.Contains(hero.Id);
-                <tr class="hover:bg-gb-hover/50" data-testid="@($"recommendation-row-{recommendation.Rank}")">
-                    <td class="px-3 py-2 font-bold text-gb-dim">@recommendation.Rank</td>
-                    <td class="px-3 py-2">
-                        <span class="font-semibold text-gb-fg">@hero.Name</span>
-                    </td>
-                    <td class="whitespace-nowrap px-3 py-2 text-gb-muted">@recommendation.PositionShortLabel</td>
-                    <td class="px-3 py-2 text-gb-fg2">@recommendation.CoachingNote</td>
-                    <td class="whitespace-nowrap px-3 py-2 text-right font-medium text-gb-ally">
-                        @recommendation.WinRateDeltaLabel
-                    </td>
-                    <td class="whitespace-nowrap px-3 py-2 text-right">
-                        <div class="inline-flex items-center gap-1">
-                            <button type="button"
-                                    aria-pressed="@(isComfort ? "true" : "false")"
-                                    aria-label="@(isComfort ? $"Remove {hero.Name} from Comfort Pool" : $"Add {hero.Name} to Comfort Pool")"
-                                    class="rounded border px-1.5 py-0.5 text-[11px] font-bold transition-colors @(isComfort ? "border-gb-gold bg-gb-gold/20 text-gb-gold" : "border-gb-border bg-gb-elevated text-gb-muted hover:border-gb-gold hover:text-gb-gold")"
-                                    data-testid="@($"comfort-toggle-{hero.Slug}")"
-                                    @onclick="() => OnToggleComfort.InvokeAsync(hero.Id)">
-                                @(isComfort ? "★" : "☆")
-                            </button>
-                            <button type="button"
-                                    aria-label="@($"Exclude {hero.Name}")"
-                                    class="rounded border border-gb-border bg-gb-elevated px-1.5 py-0.5 text-[10px] text-gb-muted transition-colors hover:border-gb-red hover:text-gb-red"
-                                    data-testid="@($"exclude-hero-{hero.Slug}")"
-                                    @onclick="() => OnExcludeHero.InvokeAsync(hero.Id)">
-                                Exclude
-                            </button>
-                        </div>
-                    </td>
+<section class="overflow-hidden border border-gb-border-strong/60 bg-gb-surface/90" aria-labelledby="table-caption">
+    <div class="overflow-x-auto md:overflow-x-clip">
+        <table class="w-full border-collapse text-left text-xs lg:text-sm">
+            <caption id="table-caption" class="sr-only">Remaining Recommendations ranked #4 to #9</caption>
+            <thead class="border-b border-gb-border-strong/60 bg-gb-elevated text-[11px] uppercase tracking-[0.12em] text-gb-muted">
+                <tr>
+                    <th scope="col" class="px-3.5 py-2.5 font-semibold">#</th>
+                    <th scope="col" class="px-3.5 py-2.5 font-semibold">Candidate Hero</th>
+                    <th scope="col" class="px-3.5 py-2.5 font-semibold">Pos</th>
+                    <th scope="col" class="px-3.5 py-2.5 font-semibold">Coaching Note</th>
+                    <th scope="col"
+                        class="px-3.5 py-2.5 text-right font-semibold"
+                        title="Projected win-rate edge vs. 50% baseline after draft matchups & synergies">Edge</th>
+                    <th scope="col" class="px-3.5 py-2.5 text-right font-semibold">Pool</th>
                 </tr>
-            }
-        </tbody>
-    </table>
+            </thead>
+            <tbody class="divide-y divide-gb-border/80">
+                @foreach (var recommendation in Recommendations)
+                {
+                    var hero = recommendation.Hero;
+                    var isComfort = ComfortHeroIds.Contains(hero.Id);
+                    <tr @key="hero.Id"
+                        class="lo-table-row-reveal transition-colors hover:bg-gb-hover/50"
+                        data-testid="@($"recommendation-row-{recommendation.Rank}")">
+                        <td class="px-3.5 py-2.5 font-mono text-sm font-bold tabular-nums text-gb-muted lg:text-base">@recommendation.Rank</td>
+                        <td class="whitespace-nowrap px-3.5 py-2">
+                            <div class="flex items-center gap-3">
+                                <img src="@hero.Portrait"
+                                     alt=""
+                                     width="96"
+                                     height="56"
+                                     loading="lazy"
+                                     decoding="async"
+                                     class="h-11 w-20 shrink-0 border border-gb-border-strong/80 object-cover lg:h-12 lg:w-[88px] xl:h-14 xl:w-24" />
+                                <span class="text-sm font-bold text-gb-fg lg:text-base">@hero.Name</span>
+                            </div>
+                        </td>
+                        <td class="whitespace-nowrap px-3.5 py-2.5 font-mono text-xs tabular-nums text-gb-muted lg:text-sm">@recommendation.PositionShortLabel</td>
+                        <td class="px-3.5 py-2.5">
+                            <CoachingNoteView Note="@recommendation.CoachingNote" Compact="true" />
+                        </td>
+                        <td class="whitespace-nowrap px-3.5 py-2.5 text-right font-mono text-sm font-bold tabular-nums text-gb-ally lg:text-base">
+                            @recommendation.WinRateDeltaLabel
+                        </td>
+                        <td class="whitespace-nowrap px-3.5 py-2.5 text-right">
+                            <HeroPoolActions Hero="hero"
+                                             IsComfort="isComfort"
+                                             Compact="true"
+                                             OnToggleComfort="OnToggleComfort"
+                                             OnExcludeHero="OnExcludeHero" />
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
 </section>
 
 @code {

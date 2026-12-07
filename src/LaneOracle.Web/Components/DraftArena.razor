@@ -1,22 +1,31 @@
 @using System.Globalization
+@using Microsoft.JSInterop
+@implements IAsyncDisposable
 @inject PlayerPreferencesStore PreferencesStore
+@inject IJSRuntime JSRuntime
 
-<div class="mx-auto max-w-6xl space-y-3 px-3 py-3 sm:px-5" data-testid="draft-arena">
-    <header class="flex flex-wrap items-center justify-between gap-3 border-b border-gb-border pb-3">
-        <div class="flex items-center gap-3">
-            <span class="grid h-9 w-9 place-items-center rounded bg-gb-gold text-lg font-black text-gb-canvas" aria-hidden="true">L</span>
-            <div>
-                <h1 class="text-lg font-black tracking-tight text-gb-fg">LaneOracle</h1>
-                <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-gb-muted">Draft coach · solo queue</p>
+<div class="w-full space-y-3 px-4 py-3 sm:px-6 lg:px-10 xl:px-12 2xl:px-16" data-testid="draft-arena">
+    <header class="lo-onboard-stage border-b border-gb-border/80 pb-2.5"
+            style="--lo-stage: 0; --lo-enter-y: 0px; --lo-enter-scale: 1;">
+        <div class="flex flex-wrap items-baseline justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+                <img src="favicon.svg"
+                     alt=""
+                     width="28"
+                     height="28"
+                     class="h-7 w-7 shrink-0"
+                     aria-hidden="true" />
+                <h1 class="font-display text-2xl font-bold uppercase tracking-[0.1em] text-gb-fg lg:text-[28px]">LaneOracle</h1>
             </div>
-        </div>
-        <div class="flex items-center gap-2 text-[11px]">
-            <span class="rounded border border-gb-border bg-gb-surface px-2 py-1 font-semibold text-gb-fg2" data-testid="arena-patch">
-                Patch @Snapshot.Patch
-            </span>
-            <span class="rounded border border-gb-border bg-gb-surface px-2 py-1 text-gb-muted" data-testid="stats-window">
-                Herald–Ancient · @Snapshot.StatsWindow · @FormatSampleSize(Snapshot.SampleSize)
-            </span>
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5 font-mono text-xs tabular-nums lg:text-[13px]">
+                <span class="inline-flex items-center gap-2 font-semibold text-gb-fg" data-testid="arena-patch">
+                    <span class="lo-active-pip inline-block h-1.5 w-1.5 bg-gb-ally" aria-hidden="true"></span>
+                    Patch @Snapshot.Patch
+                </span>
+                <span class="text-gb-muted" data-testid="stats-window">
+                    Herald–Ancient / @Snapshot.StatsWindow / @FormatSampleSize(Snapshot.SampleSize)
+                </span>
+            </div>
         </div>
     </header>
 
@@ -31,12 +40,17 @@
                        OnClearAllySlot="ClearAllySlot"
                        OnClearEnemySlot="ClearEnemySlot"
                        OnRemoveBan="RemoveBan"
-                       OnResetBoard="ResetBoard" />
+                       OnResetBoard="ResetBoard"
+                       UndoLabel="@UndoLabel"
+                       OnUndo="UndoLastAction"
+                       OnCycleDesiredPosition="CycleDesiredPosition" />
 
     <CriteriaFilterRibbon Criteria="_criteria"
                           HeroPool="_heroPool"
                           Heroes="Snapshot.Heroes"
                           PositionOverlap="_result.PositionOverlap"
+                          IsDrawerOpen="_criteriaDrawerOpen"
+                          OnDrawerOpenChanged="SetCriteriaDrawerOpen"
                           OnCriteriaChanged="UpdateCriteria"
                           OnToggleComfortOnly="ToggleComfortPoolOnly"
                           OnUnexcludeHero="UnexcludeHero"
@@ -47,12 +61,14 @@
                    Result="_result"
                    HeroPool="_heroPool"
                    OnToggleComfort="ToggleComfortHero"
-                   OnExcludeHero="ExcludeHero" />
+                   OnExcludeHero="ExcludeHero"
+                   OnResetFilters="ResetFilters"
+                   OnClearExclusions="ClearExclusions" />
 
     @if (!string.IsNullOrWhiteSpace(Snapshot.Source))
     {
-        <footer class="pt-1 text-[10px] text-gb-dim" data-testid="snapshot-source">
-            Snapshot @Snapshot.GeneratedAt.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) · @Snapshot.Source
+        <footer class="pt-1 font-mono text-[10px] tabular-nums text-gb-muted" data-testid="snapshot-source">
+            Snapshot @Snapshot.GeneratedAt.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) — @Snapshot.Source
         </footer>
     }
 </div>
@@ -70,12 +86,16 @@
     private readonly int?[] _allySlots = new int?[4];
     private readonly int?[] _enemySlots = new int?[5];
     private readonly List<int> _bannedHeroIds = new();
+    private readonly Stack<DraftUndoEntry> _undoStack = new();
     private DraftCaptureTarget _activeTarget = DraftCaptureTarget.Enemy(0);
     private DraftBoard _board = new();
     private HeroCriteria _criteria = HeroCriteria.Default;
     private PersonalHeroPool _heroPool = PersonalHeroPool.Default;
+    private bool _criteriaDrawerOpen;
     private bool _initializedFromPreferences;
     private EvaluationResult _result = new();
+    private IJSObjectReference? _shortcutsModule;
+    private DotNetObjectReference<DraftArena>? _dotNetRef;
 
     protected override void OnParametersSet()
     {
@@ -87,6 +107,46 @@
         }
 
         Reevaluate();
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender)
+        {
+            return;
+        }
+
+        try
+        {
+            _dotNetRef = DotNetObjectReference.Create(this);
+            _shortcutsModule = await JSRuntime.InvokeAsync<IJSObjectReference>("import", "./js/shortcuts.js");
+            await _shortcutsModule.InvokeVoidAsync("registerDraftShortcuts", _dotNetRef, "quick-pick");
+        }
+        catch (JSException)
+        {
+            // Ignore shortcut registration failures if JS interop is unavailable.
+        }
+        catch (InvalidOperationException)
+        {
+            // Ignore during prerender/disconnected states.
+        }
+    }
+
+    [JSInvokable]
+    public void HandleGlobalEscape()
+    {
+        if (!_criteriaDrawerOpen)
+        {
+            return;
+        }
+
+        _criteriaDrawerOpen = false;
+        StateHasChanged();
+    }
+
+    private void SetCriteriaDrawerOpen(bool isOpen)
+    {
+        _criteriaDrawerOpen = isOpen;
     }
 
     private void SelectTarget(DraftCaptureTarget target)
@@ -134,6 +194,7 @@
             return Task.CompletedTask;
         }
 
+        PushUndo("exclude hero");
         var next = _heroPool.ExcludedHeroIds.Append(heroId).Distinct().OrderBy(id => id).ToArray();
         _heroPool = _heroPool with { ExcludedHeroIds = next };
         Reevaluate();
@@ -179,6 +240,9 @@
             return;
         }
 
+        var heroName = Snapshot.Heroes.FirstOrDefault(hero => hero.Id == heroId)?.Name;
+        PushUndo(heroName is not null ? $"pick {heroName}" : "pick hero");
+
         switch (_activeTarget.Kind)
         {
             case CaptureTargetKind.Ally when _activeTarget.SlotIndex >= 0 && _activeTarget.SlotIndex < _allySlots.Length:
@@ -207,11 +271,12 @@
 
     private void ClearSlot(int?[] slots, CaptureTargetKind kind, int slotIndex)
     {
-        if (slotIndex < 0 || slotIndex >= slots.Length)
+        if (slotIndex < 0 || slotIndex >= slots.Length || slots[slotIndex] is null)
         {
             return;
         }
 
+        PushUndo(kind == CaptureTargetKind.Ally ? "clear ally pick" : "clear enemy pick");
         slots[slotIndex] = null;
         _activeTarget = new DraftCaptureTarget(kind, slotIndex);
         Reevaluate();
@@ -219,20 +284,91 @@
 
     private void RemoveBan(int heroId)
     {
-        if (_bannedHeroIds.Remove(heroId))
+        if (!_bannedHeroIds.Contains(heroId))
         {
-            Reevaluate();
+            return;
         }
+
+        PushUndo("remove ban");
+        _bannedHeroIds.Remove(heroId);
+        Reevaluate();
     }
 
     private void ResetBoard()
     {
+        if (_board.IsEmpty)
+        {
+            return;
+        }
+
+        PushUndo("reset board");
         Array.Clear(_allySlots);
         Array.Clear(_enemySlots);
         _bannedHeroIds.Clear();
         _activeTarget = DraftCaptureTarget.Enemy(0);
         Reevaluate();
     }
+
+    private bool CanUndo => _undoStack.Count > 0;
+
+    private string? UndoLabel => _undoStack.TryPeek(out var entry) ? entry.Label : null;
+
+    private void PushUndo(string label)
+    {
+        _undoStack.Push(new DraftUndoEntry(
+            _allySlots.ToArray(),
+            _enemySlots.ToArray(),
+            new List<int>(_bannedHeroIds),
+            _activeTarget,
+            _criteria,
+            _heroPool,
+            label));
+    }
+
+    private Task UndoLastAction()
+    {
+        if (!_undoStack.TryPop(out var entry))
+        {
+            return Task.CompletedTask;
+        }
+
+        Array.Copy(entry.AllySlots, _allySlots, _allySlots.Length);
+        Array.Copy(entry.EnemySlots, _enemySlots, _enemySlots.Length);
+        _bannedHeroIds.Clear();
+        _bannedHeroIds.AddRange(entry.BannedHeroIds);
+        _activeTarget = entry.ActiveTarget;
+
+        var preferencesChanged = !Equals(_criteria, entry.Criteria) || !Equals(_heroPool, entry.HeroPool);
+        _criteria = entry.Criteria;
+        _heroPool = entry.HeroPool;
+        Reevaluate();
+        return preferencesChanged ? PersistPreferencesAsync() : Task.CompletedTask;
+    }
+
+    private Task CycleDesiredPosition()
+    {
+        var nextPosition = _criteria.DesiredPosition switch
+        {
+            null => Position.Pos1,
+            Position.Pos1 => Position.Pos2,
+            Position.Pos2 => Position.Pos3,
+            Position.Pos3 => Position.Pos4,
+            Position.Pos4 => Position.Pos5,
+            Position.Pos5 => (Position?)null,
+            _ => null,
+        };
+
+        return UpdateCriteria(_criteria with { DesiredPosition = nextPosition });
+    }
+
+    private sealed record DraftUndoEntry(
+        int?[] AllySlots,
+        int?[] EnemySlots,
+        List<int> BannedHeroIds,
+        DraftCaptureTarget ActiveTarget,
+        HeroCriteria Criteria,
+        PersonalHeroPool HeroPool,
+        string Label);
 
     private DraftCaptureTarget FindNextTarget(bool preferEnemy) =>
         preferEnemy
@@ -276,4 +412,24 @@
 
     private static string FormatSampleSize(long sampleSize) =>
         string.Create(CultureInfo.InvariantCulture, $"{sampleSize / 1_000_000d:0.0}M matches");
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_shortcutsModule is not null)
+        {
+            try
+            {
+                await _shortcutsModule.InvokeVoidAsync("unregisterDraftShortcuts");
+                await _shortcutsModule.DisposeAsync();
+            }
+            catch (JSDisconnectedException)
+            {
+            }
+            catch (JSException)
+            {
+            }
+        }
+
+        _dotNetRef?.Dispose();
+    }
 }

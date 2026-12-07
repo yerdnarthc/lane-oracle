@@ -1,15 +1,22 @@
-@using System.Globalization
-
-<section aria-labelledby="arena-heading" class="rounded-xl border border-gb-border bg-gb-surface/90 p-3 shadow-lg shadow-black/20">
+<section aria-labelledby="arena-heading"
+         data-testid="draft-mirror-dock"
+         class="lo-draft-dock border border-gb-border-strong/70 bg-gb-surface/90 md:sticky md:top-0 md:z-40">
     <h2 id="arena-heading" class="sr-only">Draft-Mirror Arena</h2>
 
-    <div class="grid gap-3 lg:grid-cols-[1fr_minmax(220px,280px)_1fr] lg:items-start">
-        <div data-testid="allied-team">
-            <div class="mb-1.5 flex items-baseline justify-between gap-2">
-                <h3 class="text-[11px] font-bold uppercase tracking-wider text-gb-ally">Allied picks</h3>
-                <span class="text-[10px] text-gb-muted">@Board.AlliedPicks.Count/4 + YOU</span>
+    <div class="lo-onboard-stage grid md:grid-cols-[1fr_minmax(210px,256px)_1fr] md:items-stretch lg:grid-cols-[1fr_minmax(264px,316px)_1fr] xl:grid-cols-[1fr_minmax(290px,348px)_1fr]"
+         style="--lo-stage: 1; --lo-enter-y: 0px; --lo-enter-scale: 1;">
+        <div data-testid="allied-team" class="lo-arena-radiant min-w-0 p-3 lg:p-3.5">
+            <div class="mb-2 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <span class="inline-flex items-center gap-1" aria-hidden="true">
+                        <span class="inline-block h-5 w-2 -skew-x-12 bg-gb-ally"></span>
+                        <span class="inline-block h-5 w-1 -skew-x-12 bg-gb-ally/45"></span>
+                    </span>
+                    <h3 class="font-display text-sm font-extrabold uppercase tracking-[0.14em] text-gb-ally drop-shadow-[0_1px_6px_rgba(142,192,124,0.28)] sm:text-base lg:text-lg">Allied picks</h3>
+                </div>
+                <span class="font-mono text-xs font-semibold tabular-nums text-gb-fg2">@Board.AlliedPicks.Count/4 + YOU</span>
             </div>
-            <ol class="grid grid-cols-5 gap-1.5" aria-label="Allied pick slots">
+            <ol class="grid grid-cols-5 gap-1.5 lg:gap-2" aria-label="Allied pick slots">
                 @for (var slot = 0; slot < 4; slot++)
                 {
                     var slotIndex = slot;
@@ -21,73 +28,104 @@
                                    OnSelect="() => SelectAndFocusAsync(DraftCaptureTarget.Ally(slotIndex))"
                                    OnClear="() => OnClearAllySlot.InvokeAsync(slotIndex)" />
                 }
-                <li class="flex h-14 flex-col items-center justify-center rounded border-2 border-gb-gold/70 bg-gb-gold/10 text-center"
-                    data-testid="you-slot"
-                    aria-label="@($"Your pick slot, {DesiredPosition?.ToDisplayName() ?? "empty"}")">
-                    <span class="text-[10px] font-black tracking-wide text-gb-gold">YOU</span>
-                    <span class="text-[9px] uppercase tracking-wide text-gb-fg2">@(DesiredPosition?.ToShortName() ?? "Your pick")</span>
+                <li>
+                    <button type="button"
+                            class="lo-motion-control flex h-16 w-full flex-col items-center justify-center gap-1 border-0 border-t-2 border-t-gb-gold bg-linear-to-b from-gb-gold/14 via-gb-canvas/85 to-gb-canvas/90 text-center transition-colors hover:bg-gb-gold/20 md:h-[72px] lg:h-[84px] xl:h-[90px] 2xl:h-[96px]"
+                            data-testid="you-slot"
+                            aria-label="@($"Your pick slot, {DesiredPosition?.ToDisplayName() ?? "empty"}")"
+                            title="Click to cycle your position"
+                            @onclick="OnCycleDesiredPosition">
+                        <span class="font-display text-sm font-bold leading-none tracking-[0.12em] text-gb-fg sm:text-base lg:text-lg">YOU</span>
+                        <span class="max-w-full truncate px-1 text-[11px] font-semibold uppercase leading-none tracking-[0.14em] text-gb-gold">@(DesiredPosition?.ToShortName() ?? "Your pick")<span aria-hidden="true" class="ml-0.5 text-gb-gold/75">↻</span></span>
+                    </button>
                 </li>
             </ol>
         </div>
 
-        <div class="space-y-2">
-            <div class="flex items-center justify-between gap-2 text-[10px]">
-                <span class="font-semibold uppercase tracking-wider text-gb-muted">
-                    Target: <strong class="text-gb-gold" data-testid="capture-target-label">@ActiveTarget.DisplayLabel</strong>
+        <div class="min-w-0 space-y-2 border-y border-gb-border/80 bg-gb-canvas/50 p-3 md:border-x md:border-y-0 lg:p-3.5">
+            <div class="flex items-center justify-between gap-2 text-[11px] lg:text-xs">
+                <span class="inline-flex items-center gap-1.5 truncate font-semibold uppercase tracking-[0.1em] text-gb-muted">
+                    <span class="lo-active-pip inline-block h-1.5 w-1.5 shrink-0 bg-gb-gold" aria-hidden="true"></span>
+                    <span>Target: <strong class="text-gb-gold" data-testid="capture-target-label">@ActiveTarget.DisplayLabel</strong></span>
                 </span>
-                <button type="button"
-                        class="rounded border border-gb-border px-1.5 py-0.5 text-[10px] font-semibold text-gb-fg2 transition-colors hover:border-gb-red hover:text-gb-red disabled:cursor-not-allowed disabled:opacity-40"
-                        disabled="@Board.IsEmpty"
-                        data-testid="reset-board"
-                        aria-label="Reset Draft Board"
-                        @onclick="HandleReset">
-                    Reset board
-                </button>
+                <div class="flex shrink-0 items-center gap-1.5">
+                    @if (!string.IsNullOrEmpty(UndoLabel))
+                    {
+                        <button type="button"
+                                class="lo-motion-control shrink-0 border-0 bg-gb-gold/18 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-gb-gold hover:bg-gb-gold/25"
+                                data-testid="undo-action"
+                                title="@($"Undo {UndoLabel}")"
+                                aria-label="@($"Undo {UndoLabel}")"
+                                @onclick="OnUndo">
+                            Undo
+                        </button>
+                    }
+                    <button type="button"
+                            class="lo-motion-control shrink-0 border-0 bg-gb-elevated/80 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-gb-fg2 hover:bg-gb-red/15 hover:text-gb-red disabled:cursor-not-allowed disabled:opacity-40"
+                            disabled="@Board.IsEmpty"
+                            data-testid="reset-board"
+                            aria-label="Reset Draft Board"
+                            @onclick="HandleReset">
+                        Reset board
+                    </button>
+                </div>
             </div>
 
-            <form class="relative" @onsubmit="SubmitTopMatch" @onsubmit:preventDefault>
+            <form class="relative" @onsubmit="SubmitHighlightedMatch" @onsubmit:preventDefault>
                 <label class="sr-only" for="quick-pick">Quick pick hero search</label>
-                <input id="quick-pick"
-                       @ref="_quickPickInput"
-                       type="search"
-                       autocomplete="off"
-                       placeholder="@($"Add to {ActiveTarget.DisplayLabel} (Enter)…")"
-                       class="w-full rounded border border-gb-border-strong bg-gb-canvas px-2.5 py-1.5 text-xs text-gb-fg placeholder:text-gb-dim focus:border-gb-gold focus:outline-none"
-                       data-testid="quick-pick-input"
-                       @bind="_searchQuery"
-                       @bind:event="oninput"
-                       @onkeydown="HandleKeyDown" />
+                <div class="relative">
+                    <input id="quick-pick"
+                           @ref="_quickPickInput"
+                           type="search"
+                           role="combobox"
+                           aria-autocomplete="list"
+                           aria-expanded="@(!string.IsNullOrWhiteSpace(_searchQuery) ? "true" : "false")"
+                           aria-controls="quick-pick-listbox"
+                           aria-activedescendant="@ActiveOptionId"
+                           autocomplete="off"
+                           placeholder="@($"Add to {ActiveTarget.DisplayLabel} (Enter)…")"
+                           class="w-full border border-gb-border-strong bg-gb-canvas py-2 pl-3 pr-9 text-xs text-gb-fg shadow-recessed placeholder:text-gb-muted transition-colors focus:border-gb-gold focus:outline-none lg:text-sm"
+                           data-testid="quick-pick-input"
+                           value="@_searchQuery"
+                           @oninput="HandleSearchInput"
+                           @onkeydown="HandleKeyDown" />
+                    <kbd class="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 border border-gb-border bg-gb-surface px-1.5 py-0.5 font-mono text-[11px] leading-none text-gb-muted"
+                         aria-hidden="true">/</kbd>
+                </div>
 
                 @if (!string.IsNullOrWhiteSpace(_searchQuery))
                 {
                     var matches = GetMatches();
-                    <div role="listbox"
+                    <div id="quick-pick-listbox"
+                         role="listbox"
                          aria-label="Quick pick hero matches"
-                         class="absolute left-0 right-0 top-full z-20 mt-1 max-h-52 overflow-y-auto rounded-lg border border-gb-border-strong bg-gb-elevated p-1 shadow-xl shadow-black/50"
+                         class="lo-drawer-enter absolute left-0 right-0 top-full z-20 mt-1 max-h-60 overflow-y-auto border border-gb-border-strong bg-gb-elevated p-1 shadow-chiseled"
                          data-testid="quick-pick-results">
                         @if (matches.Count == 0)
                         {
-                            <p class="px-2 py-1.5 text-[11px] text-gb-muted">No matching available heroes</p>
+                            <p class="px-2.5 py-2 text-xs text-gb-muted">No matching available heroes</p>
                         }
                         else
                         {
+                            var activeIndex = Math.Clamp(_highlightedIndex, 0, matches.Count - 1);
                             @for (var i = 0; i < matches.Count; i++)
                             {
                                 var hero = matches[i];
-                                var isTopMatch = i == 0;
-                                <button type="button"
+                                var isHighlighted = i == activeIndex;
+                                <button id="@($"quick-pick-option-{hero.Slug}")"
+                                        type="button"
                                         role="option"
-                                        aria-selected="@(isTopMatch ? "true" : "false")"
-                                        class="flex w-full items-center gap-2 rounded px-2 py-1 text-left text-xs transition-colors @(isTopMatch ? "bg-gb-hover text-gb-fg" : "text-gb-fg2 hover:bg-gb-hover/70")"
+                                        aria-selected="@(isHighlighted ? "true" : "false")"
+                                        class="flex w-full items-center gap-2.5 px-2.5 py-1.5 text-left text-xs transition-colors lg:text-sm @(isHighlighted ? "bg-gb-hover text-gb-gold" : "text-gb-fg2 hover:bg-gb-hover/70 hover:text-gb-fg")"
                                         data-testid="@($"quick-pick-option-{hero.Slug}")"
                                         @onclick="() => AssignHeroAsync(hero.Id)">
                                     <img src="@hero.Portrait"
                                          alt=""
-                                         width="32"
-                                         height="18"
-                                         class="h-4 w-7 shrink-0 rounded-sm object-cover" />
+                                         width="56"
+                                         height="32"
+                                         class="h-8 w-14 shrink-0 border border-gb-border/60 object-cover" />
                                     <span class="min-w-0 flex-1 truncate font-semibold">@hero.Name</span>
-                                    <span class="text-[10px] text-gb-muted">@hero.Positions.Primary.ToShortName()</span>
+                                    <span class="font-mono text-[11px] tabular-nums text-gb-muted">@hero.Positions.Primary.ToShortName()</span>
                                 </button>
                             }
                         }
@@ -96,10 +134,10 @@
             </form>
 
             <div role="group" aria-label="Banned heroes" data-testid="banned-strip">
-                <div class="mb-1 flex items-center justify-between text-[10px] font-semibold uppercase tracking-wider">
-                    <span class="text-gb-muted">Banned heroes (@Board.BannedHeroes.Count)</span>
+                <div class="mb-1 flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.1em]">
+                    <span class="font-mono tabular-nums text-gb-muted">Banned heroes (@Board.BannedHeroes.Count)</span>
                     <button type="button"
-                            class="rounded border px-1.5 py-0.5 text-[10px] font-bold transition-colors @(ActiveTarget.Kind == CaptureTargetKind.Ban ? "border-gb-gold bg-gb-gold/20 text-gb-gold" : "border-gb-border bg-gb-canvas/60 text-gb-fg2 hover:border-gb-border-strong")"
+                            class="lo-motion-control min-h-[44px] md:min-h-0 border-0 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-[0.08em] @(ActiveTarget.Kind == CaptureTargetKind.Ban ? "lo-target-active bg-gb-gold/20 text-gb-gold" : "bg-gb-elevated/80 text-gb-fg2 hover:bg-gb-hover hover:text-gb-gold")"
                             data-testid="ban-target"
                             aria-pressed="@(ActiveTarget.Kind == CaptureTargetKind.Ban ? "true" : "false")"
                             @onclick="() => SelectAndFocusAsync(DraftCaptureTarget.Ban)">
@@ -109,25 +147,26 @@
 
                 @if (Board.BannedHeroes.Count == 0)
                 {
-                    <p class="rounded border border-dashed border-gb-border bg-gb-canvas/40 px-2 py-1.5 text-center text-[10px] text-gb-dim">
+                    <p class="border-t border-gb-border/60 py-1 text-center text-[11px] text-gb-muted">
                         No bans on the board
                     </p>
                 }
                 else
                 {
-                    <div class="flex flex-wrap gap-1 rounded border border-gb-border bg-gb-canvas/50 p-1.5">
+                    <div class="flex flex-wrap gap-1 border border-gb-border bg-gb-canvas/60 p-1.5">
                         @foreach (var bannedId in Board.BannedHeroes)
                         {
                             var hero = ResolveHero(bannedId);
                             if (hero is not null)
                             {
                                 <button type="button"
-                                        class="inline-flex items-center gap-1 rounded border border-gb-border-strong bg-gb-surface px-1.5 py-0.5 text-[10px] font-semibold text-gb-fg2 transition-colors hover:border-gb-red hover:text-gb-red"
+                                        @key="hero.Id"
+                                        class="lo-slot-assigned inline-flex min-h-[44px] md:min-h-0 items-center gap-1 border-0 bg-gb-elevated/80 px-2 py-0.5 text-[11px] font-semibold text-gb-fg2 transition-colors hover:bg-gb-red/15 hover:text-gb-red"
                                         data-testid="@($"banned-hero-{hero.Slug}")"
                                         aria-label="@($"Remove {hero.Name} from Banned Heroes")"
                                         @onclick="() => OnRemoveBan.InvokeAsync(hero.Id)">
                                     <span>@hero.Name</span>
-                                    <span aria-hidden="true">×</span>
+                                    <span aria-hidden="true" class="text-sm leading-none">×</span>
                                 </button>
                             }
                         }
@@ -136,12 +175,18 @@
             </div>
         </div>
 
-        <div data-testid="enemy-team">
-            <div class="mb-1.5 flex items-baseline justify-between gap-2">
-                <h3 class="text-[11px] font-bold uppercase tracking-wider text-gb-red">Enemy picks</h3>
-                <span class="text-[10px] text-gb-muted">@Board.EnemyPicks.Count/5</span>
+        <div data-testid="enemy-team" class="lo-arena-dire min-w-0 p-3 lg:p-3.5">
+            <div class="mb-2 flex items-center justify-between gap-2">
+                <span class="font-mono text-xs font-semibold tabular-nums text-gb-fg2">@Board.EnemyPicks.Count/5</span>
+                <div class="flex items-center gap-2.5">
+                    <h3 class="font-display text-sm font-extrabold uppercase tracking-[0.14em] text-gb-red drop-shadow-[0_1px_6px_rgba(251,73,52,0.28)] sm:text-base lg:text-lg">Enemy picks</h3>
+                    <span class="inline-flex items-center gap-1" aria-hidden="true">
+                        <span class="inline-block h-5 w-1 skew-x-12 bg-gb-red/45"></span>
+                        <span class="inline-block h-5 w-2 skew-x-12 bg-gb-red"></span>
+                    </span>
+                </div>
             </div>
-            <ol class="grid grid-cols-5 gap-1.5" aria-label="Enemy pick slots">
+            <ol class="grid grid-cols-5 gap-1.5 lg:gap-2" aria-label="Enemy pick slots">
                 @for (var slot = 0; slot < 5; slot++)
                 {
                     var slotIndex = slot;
@@ -156,6 +201,14 @@
             </ol>
         </div>
     </div>
+
+    <button type="button"
+            class="md:hidden fixed bottom-4 right-4 z-40 lo-motion-control border-0 bg-gb-gold px-3 py-2.5 text-xs font-bold uppercase tracking-[0.1em] text-gb-canvas shadow-chiseled"
+            aria-label="Jump to Quick Pick"
+            data-testid="mobile-quick-pick-jump"
+            @onclick="() => SelectAndFocusAsync(ActiveTarget)">
+        Quick Pick
+    </button>
 </section>
 
 @code {
@@ -195,8 +248,18 @@
     [Parameter]
     public EventCallback OnResetBoard { get; set; }
 
+    [Parameter]
+    public string? UndoLabel { get; set; }
+
+    [Parameter]
+    public EventCallback OnUndo { get; set; }
+
+    [Parameter]
+    public EventCallback OnCycleDesiredPosition { get; set; }
+
     private ElementReference _quickPickInput;
     private string _searchQuery = string.Empty;
+    private int _highlightedIndex;
     private IReadOnlyList<HeroSnapshot>? _lastHeroes;
     private Dictionary<int, HeroSnapshot> _heroesById = new();
 
@@ -221,10 +284,17 @@
     private async Task AssignHeroAsync(int heroId)
     {
         _searchQuery = string.Empty;
+        _highlightedIndex = 0;
         await OnAssignHero.InvokeAsync(heroId);
     }
 
-    private async Task SubmitTopMatch()
+    private void HandleSearchInput(ChangeEventArgs args)
+    {
+        _searchQuery = args.Value?.ToString() ?? string.Empty;
+        _highlightedIndex = 0;
+    }
+
+    private async Task SubmitHighlightedMatch()
     {
         var matches = GetMatches();
         if (matches.Count == 0)
@@ -232,7 +302,8 @@
             return;
         }
 
-        await AssignHeroAsync(matches[0].Id);
+        var index = Math.Clamp(_highlightedIndex, 0, matches.Count - 1);
+        await AssignHeroAsync(matches[index].Id);
     }
 
     private void HandleKeyDown(KeyboardEventArgs args)
@@ -240,13 +311,51 @@
         if (args.Key == "Escape")
         {
             _searchQuery = string.Empty;
+            _highlightedIndex = 0;
+            return;
+        }
+
+        var matches = GetMatches();
+        if (matches.Count == 0)
+        {
+            return;
+        }
+
+        if (args.Key == "ArrowDown")
+        {
+            _highlightedIndex = (_highlightedIndex + 1) % matches.Count;
+        }
+        else if (args.Key == "ArrowUp")
+        {
+            _highlightedIndex = (_highlightedIndex - 1 + matches.Count) % matches.Count;
         }
     }
 
     private async Task HandleReset()
     {
         _searchQuery = string.Empty;
+        _highlightedIndex = 0;
         await OnResetBoard.InvokeAsync();
+    }
+
+    private string? ActiveOptionId
+    {
+        get
+        {
+            if (string.IsNullOrWhiteSpace(_searchQuery))
+            {
+                return null;
+            }
+
+            var matches = GetMatches();
+            if (matches.Count == 0)
+            {
+                return null;
+            }
+
+            var activeIndex = Math.Clamp(_highlightedIndex, 0, matches.Count - 1);
+            return $"quick-pick-option-{matches[activeIndex].Slug}";
+        }
     }
 
     private IReadOnlyList<HeroSnapshot> GetMatches()

@@ -1,12 +1,18 @@
 <section aria-labelledby="shortlist-heading" data-testid="meta-shortlist">
-    <div class="mb-2 flex flex-wrap items-end justify-between gap-2">
-        <div>
-            <h2 id="shortlist-heading" class="text-base font-black tracking-tight text-gb-fg">@(Board.HasPicks ? "Live recommendations" : "Meta shortlist")</h2>
-            <p class="text-[11px] text-gb-muted" data-testid="shortlist-subtitle">
+    <div class="lo-onboard-stage mb-2.5 flex flex-wrap items-end justify-between gap-2"
+         style="--lo-stage: 3; --lo-enter-y: 10px; --lo-enter-scale: 1;">
+        <div class="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+            <h2 id="shortlist-heading"
+                class="font-display text-base font-bold uppercase tracking-[0.1em] text-gb-fg sm:text-lg lg:text-xl">
+                @(Board.HasPicks ? "Live recommendations" : "Meta shortlist")
+            </h2>
+            <p class="text-xs text-gb-muted" data-testid="shortlist-subtitle">
                 @Subtitle
             </p>
         </div>
-        <span class="rounded-full border border-gb-border bg-gb-surface px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-gb-fg2" data-testid="recommendation-count">
+        <span class="font-mono text-xs tabular-nums text-gb-muted"
+              aria-live="polite"
+              data-testid="recommendation-count">
             @Result.Recommendations.Count recommendations
         </span>
     </div>
@@ -14,33 +20,67 @@
     @if (Result.UsedRelaxation)
     {
         <div role="status"
-             class="mb-3 rounded-lg border border-gb-orange/50 bg-gb-orange/10 px-3 py-2 text-xs text-gb-orange"
+             class="lo-strip-enter mb-2.5 flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5 border-l-2 border-gb-orange bg-gb-orange/10 px-3 py-1.5 text-xs"
              data-testid="near-match-banner">
-            Fewer than 3 strict Candidate Heroes (@Result.CandidateCount) — showing near-matches with relaxed @string.Join(", ", Result.RelaxedFilters).
+            <span class="text-[11px] font-bold uppercase tracking-[0.12em] text-gb-orange">Near-match fallback</span>
+            <span class="text-gb-fg2">
+                Fewer than 3 strict Candidate Heroes (@Result.CandidateCount) — relaxed
+                <strong class="font-semibold text-gb-fg">@string.Join(", ", Result.RelaxedFilters)</strong>.
+            </span>
         </div>
     }
 
     @if (Result.Recommendations.Count == 0)
     {
-        <p class="rounded-xl border border-dashed border-gb-border bg-gb-surface/60 px-4 py-8 text-center text-sm text-gb-muted" data-testid="empty-shortlist">
-            No Candidate Heroes remain for the current board and criteria.
-        </p>
+        <div class="lo-spotlight-enter border border-dashed border-gb-border-strong bg-gb-surface/70 px-4 py-8 text-center text-sm text-gb-muted"
+             data-testid="empty-shortlist">
+            <p>No Candidate Heroes remain for the current board and criteria.</p>
+            @if (OnResetFilters.HasDelegate || (HeroPool.ExcludedHeroIds.Count > 0 && OnClearExclusions.HasDelegate))
+            {
+                <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
+                    @if (OnResetFilters.HasDelegate)
+                    {
+                        <button type="button"
+                                class="lo-motion-control border-0 bg-gb-elevated/85 px-3 py-1.5 font-sans text-xs font-semibold uppercase tracking-[0.12em] text-gb-fg2 transition-colors hover:border-gb-gold/60 hover:bg-gb-hover hover:text-gb-fg"
+                                data-testid="empty-reset-filters"
+                                @onclick="() => OnResetFilters.InvokeAsync()">
+                            Reset filters
+                        </button>
+                    }
+                    @if (HeroPool.ExcludedHeroIds.Count > 0 && OnClearExclusions.HasDelegate)
+                    {
+                        <button type="button"
+                                class="lo-motion-control border-0 bg-gb-elevated/85 px-3 py-1.5 font-sans text-xs font-semibold uppercase tracking-[0.12em] text-gb-fg2 transition-colors hover:border-gb-gold/60 hover:bg-gb-hover hover:text-gb-fg"
+                                data-testid="empty-clear-exclusions"
+                                @onclick="() => OnClearExclusions.InvokeAsync()">
+                            Clear exclusions (@HeroPool.ExcludedHeroIds.Count)
+                        </button>
+                    }
+                </div>
+            }
+        </div>
     }
     else
     {
-        <div class="space-y-3">
-            <TopPickSpotlight Recommendation="Result.Recommendations[0]"
-                              IsComfort="IsComfort(Result.Recommendations[0].Hero.Id)"
-                              OnToggleComfort="OnToggleComfort"
-                              OnExcludeHero="OnExcludeHero" />
+        <div class="space-y-2.5">
+            <div class="lo-dossier-depth">
+                <TopPickSpotlight @key="Result.Recommendations[0].Hero.Id"
+                                  Recommendation="Result.Recommendations[0]"
+                                  IsComfort="IsComfort(Result.Recommendations[0].Hero.Id)"
+                                  OnToggleComfort="OnToggleComfort"
+                                  OnExcludeHero="OnExcludeHero" />
+            </div>
 
             @if (Result.Recommendations.Count > 1)
             {
-                <div class="grid gap-3 sm:grid-cols-2" data-testid="runner-up-list">
+                <div class="lo-onboard-stage grid gap-2.5 sm:grid-cols-2"
+                     style="--lo-stage: 4; --lo-enter-y: 12px; --lo-enter-scale: 0.995;"
+                     data-testid="runner-up-list">
                     @for (var index = 1; index < Math.Min(3, Result.Recommendations.Count); index++)
                     {
                         var runnerUp = Result.Recommendations[index];
-                        <RunnerUpCard Recommendation="runnerUp"
+                        <RunnerUpCard @key="runnerUp.Hero.Id"
+                                      Recommendation="runnerUp"
                                       IsComfort="IsComfort(runnerUp.Hero.Id)"
                                       OnToggleComfort="OnToggleComfort"
                                       OnExcludeHero="OnExcludeHero" />
@@ -50,10 +90,12 @@
 
             @if (Result.Recommendations.Count > 3)
             {
-                <RecommendationTable Recommendations="Result.Recommendations.Skip(3).ToArray()"
-                                     ComfortHeroIds="HeroPool.ComfortHeroIds"
-                                     OnToggleComfort="OnToggleComfort"
-                                     OnExcludeHero="OnExcludeHero" />
+                <div class="lo-onboard-stage" style="--lo-stage: 4; --lo-enter-y: 12px; --lo-enter-scale: 1;">
+                    <RecommendationTable Recommendations="Result.Recommendations.Skip(3).ToArray()"
+                                         ComfortHeroIds="HeroPool.ComfortHeroIds"
+                                         OnToggleComfort="OnToggleComfort"
+                                         OnExcludeHero="OnExcludeHero" />
+                </div>
             }
         </div>
     }
@@ -75,11 +117,17 @@
     [Parameter]
     public EventCallback<int> OnExcludeHero { get; set; }
 
+    [Parameter]
+    public EventCallback OnResetFilters { get; set; }
+
+    [Parameter]
+    public EventCallback OnClearExclusions { get; set; }
+
     private bool IsComfort(int heroId) => HeroPool.ComfortHeroIds.Contains(heroId);
 
     private string Subtitle => Board.HasPicks
-        ? "Live Draft Board · ranked by counter, synergy & team needs"
+        ? "Live Draft Board — ranked by counter, synergy & team needs"
         : Board.IsEmpty
-            ? "Empty Draft Board · ranked by Herald–Ancient patch win rate"
-            : "Bans only · ranked by Herald–Ancient patch win rate";
+            ? "Empty Draft Board — ranked by Herald–Ancient win rate"
+            : "Bans applied — ranked by Herald–Ancient win rate";
 }

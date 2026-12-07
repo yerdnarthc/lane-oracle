@@ -2,31 +2,32 @@
     @if (AssignedHero is null)
     {
         <button type="button"
-                class="flex h-14 w-full flex-col items-center justify-center rounded border text-center transition-colors @(IsActiveTarget ? ActiveClasses : "border-dashed border-gb-border bg-gb-canvas/40 hover:border-gb-border-strong hover:bg-gb-hover/40")"
+                class="group relative flex h-16 w-full flex-col items-center justify-center gap-1 text-center md:h-[72px] lg:h-[84px] xl:h-[90px] 2xl:h-[96px] @(IsActiveTarget ? ActiveClasses : "border border-dashed border-gb-border bg-gb-canvas/70 shadow-recessed transition-colors hover:border-gb-border-strong hover:bg-gb-hover/50")"
                 data-testid="@($"{TestIdPrefix}-{Index}")"
                 aria-label="@($"{TeamLabel} pick slot {Index}, empty")"
                 aria-pressed="@(IsActiveTarget ? "true" : "false")"
                 @onclick="OnSelect">
-            <span class="text-[10px] font-semibold @(IsActiveTarget ? "text-gb-gold" : "text-gb-dim")">@Index</span>
-            <span class="text-[9px] uppercase tracking-wide @(IsActiveTarget ? "text-gb-fg" : "text-gb-dim")">Empty</span>
+            <span class="font-mono text-lg font-bold leading-none tabular-nums transition-colors sm:text-xl lg:text-2xl @(IsActiveTarget ? "text-gb-gold" : "text-gb-fg2/55 group-hover:text-gb-fg2")">@Index</span>
+            <span class="text-[11px] font-semibold uppercase leading-none tracking-[0.16em] transition-colors @(IsActiveTarget ? "text-gb-fg" : "text-gb-muted/75 group-hover:text-gb-muted")">Empty</span>
         </button>
     }
     else
     {
         <button type="button"
-                class="group relative flex h-14 w-full flex-col items-center justify-end overflow-hidden rounded border border-gb-border-strong bg-gb-canvas text-center transition-colors hover:border-gb-red"
+                @key="AssignedHero.Id"
+                class="lo-slot-assigned group relative flex h-16 w-full flex-col items-center justify-end overflow-hidden border border-gb-border-strong bg-gb-canvas text-center transition-colors hover:border-gb-red md:h-[72px] lg:h-[84px] xl:h-[90px] 2xl:h-[96px]"
                 data-testid="@($"{TestIdPrefix}-{Index}")"
                 aria-label="@($"Remove {AssignedHero.Name} from {TeamLabel} pick slot {Index}")"
                 title="@($"Click to remove {AssignedHero.Name}")"
                 @onclick="OnClear">
             <img src="@AssignedHero.Portrait"
                  alt=""
-                 width="128"
-                 height="72"
-                 class="absolute inset-0 h-full w-full object-cover opacity-80 transition-opacity group-hover:opacity-60" />
-            <span class="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-linear-to-t from-black/90 via-black/60 to-transparent" aria-hidden="true"></span>
-            <span class="pointer-events-none absolute right-1 top-0.5 rounded bg-black/70 px-1 text-[9px] font-bold text-gb-fg2 group-hover:text-gb-red" aria-hidden="true">×</span>
-            <span class="relative z-10 w-full truncate px-1 pb-1 text-[10px] font-bold text-gb-fg">@AssignedHero.Name</span>
+                 width="160"
+                 height="90"
+                 class="absolute inset-0 h-full w-full object-cover opacity-90 transition-opacity group-hover:opacity-65" />
+            <span class="pointer-events-none absolute inset-x-0 bottom-0 h-11 bg-linear-to-t from-black/95 via-black/65 to-transparent" aria-hidden="true"></span>
+            <span class="pointer-events-none absolute right-1 top-1 bg-black/80 px-1 font-mono text-[11px] font-bold leading-none text-gb-fg2 group-hover:text-gb-red" aria-hidden="true">×</span>
+            <span class="relative z-10 w-full truncate px-1.5 pb-1.5 text-xs font-bold leading-tight tracking-[0.02em] text-gb-fg lg:text-sm">@AssignedHero.Name</span>
         </button>
     }
 </li>
@@ -56,6 +57,6 @@
     private string TeamLabel => TeamKind == CaptureTargetKind.Ally ? "Allied" : "Enemy";
 
     private string ActiveClasses => TeamKind == CaptureTargetKind.Ally
-        ? "border-2 border-gb-ally bg-gb-ally/15"
-        : "border-2 border-gb-red bg-gb-red/15";
+        ? "lo-target-active border-0 border-t-[3px] border-transparent border-t-gb-ally bg-gb-canvas/70 bg-linear-to-b from-gb-ally/24 via-gb-ally/10 to-gb-surface/90"
+        : "lo-target-active border-0 border-t-[3px] border-transparent border-t-gb-red bg-gb-canvas/70 bg-linear-to-b from-gb-red/24 via-gb-red/10 to-gb-surface/90";
 }

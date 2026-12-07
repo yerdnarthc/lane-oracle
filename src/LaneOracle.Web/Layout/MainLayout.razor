@@ -1,5 +1,10 @@
 @inherits LayoutComponentBase
 
-<div class="min-h-screen bg-gb-canvas text-gb-fg">
-    @Body
+<div class="relative z-10 min-h-screen font-sans text-gb-fg antialiased selection:bg-gb-gold/30 selection:text-gb-gold">
+    <div aria-hidden="true"
+         data-testid="scroll-top-veil"
+         class="lo-scroll-top-veil pointer-events-none fixed inset-x-0 top-0 z-30 h-24"></div>
+    <main>
+        @Body
+    </main>
 </div>
