@@ -12,6 +12,10 @@ Uses the five canonical triage labels (`needs-triage`, `needs-info`, `ready-for-
 
 Single-context layout (`GLOSSARY.md` and `docs/adr/` at the repo root). See `docs/agents/domain.md`.
 
+### Design system
+
+UI changes in `src/LaneOracle.Web/**` follow `DESIGN.md` (Gruvbox Dark tokens, motion rules, and component invariants).
+
 ## Cloud ↔ Local Agent Workflow
 
 ### Roles & Branch Discipline

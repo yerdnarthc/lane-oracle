@@ -9,25 +9,82 @@
     />
     <title>LaneOracle · Dota 2 Draft Coach</title>
     <base href="/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Jost:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="css/app.css" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   </head>
 
   <body>
-    <div id="app">
+    <canvas
+      id="draft-shader-canvas"
+      aria-hidden="true"
+      data-testid="draft-shader-canvas"
+      class="pointer-events-none fixed inset-0 z-0 h-full w-full opacity-0 transition-opacity duration-500"
+    ></canvas>
+    <div
+      id="lo-boot-curtain"
+      class="lo-boot-curtain fixed inset-0 z-50 overflow-hidden"
+      aria-label="Loading LaneOracle"
+    >
+      <div class="lo-gate-half lo-gate-left" aria-hidden="true"></div>
+      <div class="lo-gate-half lo-gate-right" aria-hidden="true"></div>
+      <div class="lo-gate-seam" aria-hidden="true"></div>
+
       <div
-        class="mx-auto flex min-h-screen max-w-3xl flex-col items-center justify-center gap-3 px-4 text-center"
+        class="lo-gate-center relative z-10 flex h-full w-full flex-col items-center justify-center px-6 text-center"
       >
-        <span
-          class="grid h-12 w-12 place-items-center rounded-lg bg-gb-gold text-2xl font-black text-gb-canvas"
-          >L</span
-        >
-        <p class="text-sm font-semibold tracking-wide text-gb-fg2">Loading LaneOracle…</p>
-        <span
-          class="h-6 w-6 animate-spin rounded-full border-2 border-gb-border-strong border-t-gb-gold"
+        <div class="mb-4 flex items-center gap-3" aria-hidden="true">
+          <span class="lo-gate-slashes-left inline-flex items-center gap-1">
+            <span class="inline-block h-5 w-2 -skew-x-12 bg-gb-ally"></span>
+            <span class="inline-block h-5 w-1 -skew-x-12 bg-gb-ally/45"></span>
+          </span>
+          <span class="lo-gate-rule h-px w-10 bg-gb-gold-muted/70"></span>
+          <span class="lo-gate-slashes-right inline-flex items-center gap-1">
+            <span class="inline-block h-5 w-1 skew-x-12 bg-gb-red/45"></span>
+            <span class="inline-block h-5 w-2 skew-x-12 bg-gb-red"></span>
+          </span>
+        </div>
+
+        <img
+          src="favicon.svg"
+          alt=""
+          width="48"
+          height="48"
+          class="lo-gate-title mb-3 h-12 w-12"
           aria-hidden="true"
-        ></span>
+        />
+
+        <p
+          class="lo-gate-title font-display text-2xl font-bold uppercase tracking-[0.18em] text-gb-fg sm:text-3xl"
+        >
+          LaneOracle
+        </p>
+
+        <div class="mt-4 w-56 space-y-2 sm:w-64">
+          <div
+            class="h-1 w-full overflow-hidden border border-gb-border-strong/80 bg-gb-canvas"
+            role="progressbar"
+            aria-label="Loading LaneOracle"
+          >
+            <div data-boot-fill class="lo-gate-progress h-full w-full origin-left bg-gb-gold"></div>
+          </div>
+          <p
+            data-boot-status
+            class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-gb-muted"
+          >
+            Initializing draft engine…
+          </p>
+        </div>
       </div>
+    </div>
+
+    <div id="app" class="relative z-10">
+      <div class="min-h-screen bg-gb-canvas"></div>
     </div>
 
     <div id="blazor-error-ui" role="alert">
@@ -35,6 +92,8 @@
       <a href="" class="dismiss">×</a>
     </div>
 
+    <script type="module" src="js/boot-curtain.js"></script>
     <script src="_framework/blazor.webassembly.js"></script>
+    <script type="module" src="js/draft-shader.js"></script>
   </body>
 </html>

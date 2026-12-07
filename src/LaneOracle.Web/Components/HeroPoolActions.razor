@@ -1,0 +1,41 @@
+<div class="inline-flex items-center @(Compact ? "gap-1" : "gap-1.5")">
+    <button type="button"
+            aria-pressed="@(IsComfort ? "true" : "false")"
+            aria-label="@(IsComfort ? $"Remove {Hero.Name} from Comfort Pool" : $"Add {Hero.Name} to Comfort Pool")"
+            title="@(IsComfort ? $"Remove {Hero.Name} from your Comfort Pool" : $"Add {Hero.Name} to your Comfort Pool")"
+            class="lo-motion-control inline-flex min-h-[44px] items-center border-0 font-sans font-semibold uppercase tracking-[0.12em] md:min-h-0 @(Compact ? "gap-1 px-2 py-1 text-[10px]" : "gap-1.5 px-3 py-1.5 text-[11px]") @(IsComfort ? "bg-gb-gold/18 text-gb-gold hover:bg-gb-gold/25" : "bg-gb-canvas/55 text-gb-muted hover:bg-gb-hover hover:text-gb-fg")"
+            data-testid="@($"comfort-toggle-{Hero.Slug}")"
+            @onclick="() => OnToggleComfort.InvokeAsync(Hero.Id)">
+        <span aria-hidden="true"
+              class="lo-motion-glyph leading-none @(Compact ? "text-sm sm:text-base" : "text-lg sm:text-xl") @(IsComfort ? "lo-glyph-pop text-gb-gold" : "text-gb-fg2")">@(IsComfort ? "★" : "☆")</span>
+        <span>@(IsComfort && !Compact ? "In Comfort" : "Comfort")</span>
+    </button>
+
+    <button type="button"
+            aria-label="@($"Exclude {Hero.Name}")"
+            title="@($"Exclude {Hero.Name} from recommendations")"
+            class="lo-motion-control inline-flex min-h-[44px] items-center border-0 bg-gb-canvas/55 font-sans font-semibold uppercase tracking-[0.12em] text-gb-muted hover:bg-gb-red/15 hover:text-gb-red md:min-h-0 @(Compact ? "gap-1 px-2 py-1 text-[10px]" : "gap-1.5 px-3 py-1.5 text-[11px]")"
+            data-testid="@($"exclude-hero-{Hero.Slug}")"
+            @onclick="() => OnExcludeHero.InvokeAsync(Hero.Id)">
+        <span aria-hidden="true"
+              class="lo-motion-glyph leading-none @(Compact ? "text-base sm:text-lg" : "text-xl sm:text-2xl")">×</span>
+        <span>Exclude</span>
+    </button>
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public HeroSnapshot Hero { get; set; } = null!;
+
+    [Parameter]
+    public bool IsComfort { get; set; }
+
+    [Parameter]
+    public bool Compact { get; set; }
+
+    [Parameter]
+    public EventCallback<int> OnToggleComfort { get; set; }
+
+    [Parameter]
+    public EventCallback<int> OnExcludeHero { get; set; }
+}

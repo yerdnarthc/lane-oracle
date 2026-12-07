@@ -1,15 +1,123 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="LaneOracle">
-  <rect width="64" height="64" rx="12" fill="#1d2021" />
-  <rect
-    x="6"
-    y="6"
-    width="52"
-    height="52"
-    rx="8"
-    fill="none"
-    stroke="#fabd2f"
-    stroke-opacity="0.55"
-    stroke-width="2"
+  <defs>
+    <!-- Forged dark obsidian / iron plate -->
+    <radialGradient id="lo-plate-bg" cx="35%" cy="28%" r="78%">
+      <stop offset="0%" stop-color="#32302f" />
+      <stop offset="55%" stop-color="#222425" />
+      <stop offset="100%" stop-color="#141617" />
+    </radialGradient>
+
+    <!-- Subtle Radiant vs Dire diagonal arena atmosphere -->
+    <linearGradient id="lo-clash-tint" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8ec07c" stop-opacity="0.14" />
+      <stop offset="48%" stop-color="#1d2021" stop-opacity="0" />
+      <stop offset="100%" stop-color="#fb4934" stop-opacity="0.14" />
+    </linearGradient>
+
+    <!-- Skeuomorphic brushed bronze-gold bezel -->
+    <linearGradient id="lo-gold-bezel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbd36b" />
+      <stop offset="32%" stop-color="#d79921" />
+      <stop offset="68%" stop-color="#8c5e14" />
+      <stop offset="100%" stop-color="#d79921" />
+    </linearGradient>
+
+    <!-- Recessed stone inner groove shadow -->
+    <linearGradient id="lo-inner-shadow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0b0c0d" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#3c3836" stop-opacity="0.55" />
+    </linearGradient>
+
+    <!-- Sculpted Forge Gold monogram fill -->
+    <linearGradient id="lo-gold-face" x1="18%" y1="12%" x2="85%" y2="92%">
+      <stop offset="0%" stop-color="#fef1c7" />
+      <stop offset="28%" stop-color="#fabd2f" />
+      <stop offset="72%" stop-color="#d79921" />
+      <stop offset="100%" stop-color="#9e6712" />
+    </linearGradient>
+
+    <!-- Chiseled highlight along top & left edges -->
+    <linearGradient id="lo-gold-rim" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fff6d6" stop-opacity="0.88" />
+      <stop offset="100%" stop-color="#fabd2f" stop-opacity="0.12" />
+    </linearGradient>
+
+    <!-- Cutout mask for the O counter and the 4-point Oracle star between L and O -->
+    <mask id="lo-ligature-mask">
+      <rect width="64" height="64" fill="white" />
+      <!-- O inner oval counter -->
+      <ellipse cx="38.2" cy="32.5" rx="7.2" ry="12.2" fill="black" />
+      <!-- 4-point Oracle star carved between L stem and O -->
+      <path
+        d="M23.5 26.8 Q23.5 32.5 28.8 32.5 Q23.5 32.5 23.5 38.2 Q23.5 32.5 18.2 32.5 Q23.5 32.5 23.5 26.8 Z"
+        fill="black"
+      />
+    </mask>
+
+    <!-- Reusable LO ligature silhouette -->
+    <g id="lo-ligature-shape">
+      <!-- L stem with Cinzel bracketed serifs + connecting baseline into O -->
+      <path
+        d="M11.5 17.5 H27.2 V18.6 C24.6 18.9 23.4 20.1 23.4 23.2 V45.3 H38.2 V46.6 H11.5 V45.5 C14.5 45.2 15.8 44.0 15.8 40.8 V23.2 C15.8 20.1 14.5 18.9 11.5 18.6 Z"
+      />
+      <!-- O body overlapping cleanly beside L stem -->
+      <ellipse cx="38.2" cy="32.5" rx="13.8" ry="14.1" />
+    </g>
+  </defs>
+
+  <!-- Outer forged iron chamfered slab -->
+  <polygon
+    points="6,2 58,2 62,6 62,58 58,62 6,62 2,58 2,6"
+    fill="#121415"
+    stroke="url(#lo-gold-bezel)"
+    stroke-width="2.2"
   />
-  <path d="M22 16h7v25h14v7H22z" fill="#fabd2f" />
+
+  <!-- Inner recessed dark-fantasy stone well -->
+  <polygon
+    points="9,6 55,6 58,9 58,55 55,58 9,58 6,55 6,9"
+    fill="url(#lo-plate-bg)"
+    stroke="url(#lo-inner-shadow)"
+    stroke-width="1.4"
+  />
+
+  <!-- Diagonal Radiant / Dire atmospheric sheen -->
+  <polygon points="9,6 55,6 58,9 58,55 55,58 9,58 6,55 6,9" fill="url(#lo-clash-tint)" />
+
+  <!-- Subtle diagonal broadcast slash texture across recessed plate -->
+  <path
+    d="M11 49 L25 15 L28 15 L14 49 Z M36 49 L50 15 L52 15 L38 49 Z"
+    fill="#ebdbb2"
+    fill-opacity="0.035"
+  />
+
+  <!-- Top bevel specular catchlight -->
+  <path d="M9 7 H55" stroke="#ebdbb2" stroke-opacity="0.18" stroke-width="1" />
+
+  <!-- Cast drop shadow beneath the LO ligature -->
+  <use
+    href="#lo-ligature-shape"
+    fill="#090a0b"
+    fill-opacity="0.84"
+    mask="url(#lo-ligature-mask)"
+    transform="translate(1.1, 1.9)"
+  />
+
+  <!-- Sculpted Forge Gold LO ligature -->
+  <use
+    href="#lo-ligature-shape"
+    fill="url(#lo-gold-face)"
+    stroke="#5c3909"
+    stroke-width="0.65"
+    mask="url(#lo-ligature-mask)"
+  />
+
+  <!-- Subtle chiseled top rim highlight on L serif & O crown -->
+  <path
+    d="M12.5 18.1 H26.2 M38.2 19.1 A12.8 13.1 0 0 1 49.5 26.2"
+    fill="none"
+    stroke="url(#lo-gold-rim)"
+    stroke-width="0.7"
+    stroke-linecap="round"
+  />
 </svg>

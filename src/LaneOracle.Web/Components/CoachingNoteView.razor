@@ -1,0 +1,125 @@
+@{
+    var parsed = Parse(Note);
+    var hasMetaFit = ShowMetaFitLabel && parsed.HasMetaFit;
+    var hasSignals = parsed.NearMatch is not null
+        || hasMetaFit
+        || parsed.MatchupSignals.Count > 0
+        || parsed.NeedSignals.Count > 0;
+}
+
+<div class="@(Compact ? "space-y-1" : "mt-2 max-w-3xl space-y-1.5")" data-testid="@TestId">
+    @if (hasSignals)
+    {
+        <div class="flex flex-wrap items-center gap-1.5">
+            @if (parsed.NearMatch is not null)
+            {
+                <span class="border-l-2 border-gb-orange bg-gb-orange/10 px-2 py-0.5 text-xs font-medium text-gb-orange">
+                    <span class="sr-only">[</span>@parsed.NearMatch.Trim('[', ']')<span class="sr-only">]</span>
+                </span>
+            }
+
+            @if (hasMetaFit)
+            {
+                <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-gb-gold">
+                    Patch meta fit
+                </span>
+            }
+
+            @foreach (var signal in parsed.MatchupSignals)
+            {
+                <span class="lo-strip-enter border-l-2 border-gb-ally bg-gb-ally/10 px-2 py-0.5 text-xs font-semibold text-gb-fg">
+                    @signal
+                </span>
+            }
+
+            @foreach (var signal in parsed.NeedSignals)
+            {
+                <span class="lo-strip-enter border-l-2 border-gb-blue bg-gb-blue/10 px-2 py-0.5 text-xs font-semibold text-gb-fg">
+                    @signal
+                </span>
+            }
+        </div>
+    }
+
+    @if (!string.IsNullOrWhiteSpace(parsed.Hook))
+    {
+        <p class="@(Compact ? "text-xs leading-snug text-gb-fg2 lg:text-sm" : "text-base font-medium leading-snug text-gb-fg lg:text-lg")">
+            @parsed.Hook
+        </p>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public string Note { get; set; } = string.Empty;
+
+    [Parameter]
+    public bool ShowMetaFitLabel { get; set; }
+
+    [Parameter]
+    public bool Compact { get; set; }
+
+    [Parameter]
+    public string? TestId { get; set; }
+
+    private static ParsedCoachingNote Parse(string note)
+    {
+        string? nearMatch = null;
+        var hasMetaFit = false;
+        var matchupSignals = new List<string>();
+        var needSignals = new List<string>();
+        var hooks = new List<string>();
+
+        if (!string.IsNullOrWhiteSpace(note))
+        {
+            foreach (var rawSegment in note.Split('\u00b7', StringSplitOptions.RemoveEmptyEntries))
+            {
+                var segment = rawSegment.Trim();
+                if (segment.Length == 0)
+                {
+                    continue;
+                }
+
+                if (segment.StartsWith("[Near-match:", StringComparison.OrdinalIgnoreCase))
+                {
+                    nearMatch = segment;
+                }
+                else if (segment.EndsWith("win rate", StringComparison.OrdinalIgnoreCase))
+                {
+                    // Omit redundant win-rate clause already shown in dedicated tabular metrics.
+                }
+                else if (segment.Equals("Patch meta fit", StringComparison.OrdinalIgnoreCase))
+                {
+                    hasMetaFit = true;
+                }
+                else if (segment.StartsWith("Strong vs ", StringComparison.OrdinalIgnoreCase)
+                         || segment.StartsWith("Synergizes with ", StringComparison.OrdinalIgnoreCase))
+                {
+                    matchupSignals.Add(segment);
+                }
+                else if (segment.StartsWith("Fills missing ", StringComparison.OrdinalIgnoreCase))
+                {
+                    needSignals.Add(segment);
+                }
+                else
+                {
+                    hooks.Add(segment);
+                }
+            }
+        }
+
+        return new ParsedCoachingNote(
+            nearMatch,
+            hasMetaFit,
+            matchupSignals,
+            needSignals,
+            string.Join(" ", hooks));
+    }
+
+    private sealed record ParsedCoachingNote(
+        string? NearMatch,
+        bool HasMetaFit,
+        IReadOnlyList<string> MatchupSignals,
+        IReadOnlyList<string> NeedSignals,
+        string Hook);
+}

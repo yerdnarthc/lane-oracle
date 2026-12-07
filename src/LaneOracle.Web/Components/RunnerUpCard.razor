@@ -1,50 +1,45 @@
 <article aria-labelledby="@($"runner-up-name-{Recommendation.Rank}")"
-         class="rounded-xl border border-gb-border bg-gb-surface p-3 shadow-md shadow-black/20"
+         class="lo-runner-up-rise group border border-gb-border-strong/60 bg-gb-surface/90 p-4 transition-colors hover:border-gb-gold-muted/70"
          data-testid="@($"runner-up-{Recommendation.Rank}")">
-    <div class="flex items-start gap-3">
+    <div class="flex items-start gap-3 sm:gap-4">
         <img src="@Recommendation.Hero.Portrait"
              alt="@($"{Recommendation.Hero.Name} portrait")"
-             width="128"
-             height="72"
-             class="h-12 w-20 shrink-0 rounded border border-gb-border object-cover"
+             width="192"
+             height="104"
+             class="h-16 w-28 shrink-0 border border-gb-border-strong object-cover transition-[filter] duration-200 group-hover:brightness-105 sm:h-20 sm:w-36 lg:h-24 lg:w-44 xl:h-[104px] xl:w-48"
              data-testid="@($"runner-up-portrait-{Recommendation.Rank}")" />
 
         <div class="min-w-0 flex-1">
-            <div class="flex flex-wrap items-center gap-1.5">
-                <span class="text-[11px] font-black text-gb-gold">#@Recommendation.Rank</span>
-                <h3 id="@($"runner-up-name-{Recommendation.Rank}")" class="truncate text-sm font-bold text-gb-fg" data-testid="@($"runner-up-name-{Recommendation.Rank}")">
+            <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-sm font-bold tabular-nums text-gb-gold">#@Recommendation.Rank</span>
+                <h3 id="@($"runner-up-name-{Recommendation.Rank}")"
+                    class="truncate text-lg font-bold text-gb-fg lg:text-xl"
+                    data-testid="@($"runner-up-name-{Recommendation.Rank}")">
                     @Recommendation.Hero.Name
                 </h3>
-                <span class="text-[10px] text-gb-muted">@Recommendation.PositionShortLabel</span>
-                <div class="ml-auto flex items-center gap-1">
-                    <button type="button"
-                            aria-pressed="@(IsComfort ? "true" : "false")"
-                            aria-label="@(IsComfort ? $"Remove {Recommendation.Hero.Name} from Comfort Pool" : $"Add {Recommendation.Hero.Name} to Comfort Pool")"
-                            class="rounded border px-1.5 py-0.5 text-[11px] font-bold transition-colors @(IsComfort ? "border-gb-gold bg-gb-gold/20 text-gb-gold" : "border-gb-border bg-gb-elevated text-gb-muted hover:border-gb-gold hover:text-gb-gold")"
-                            data-testid="@($"comfort-toggle-{Recommendation.Hero.Slug}")"
-                            @onclick="() => OnToggleComfort.InvokeAsync(Recommendation.Hero.Id)">
-                        @(IsComfort ? "★" : "☆")
-                    </button>
-                    <button type="button"
-                            aria-label="@($"Exclude {Recommendation.Hero.Name}")"
-                            class="rounded border border-gb-border bg-gb-elevated px-1.5 py-0.5 text-[10px] text-gb-muted transition-colors hover:border-gb-red hover:text-gb-red"
-                            data-testid="@($"exclude-hero-{Recommendation.Hero.Slug}")"
-                            @onclick="() => OnExcludeHero.InvokeAsync(Recommendation.Hero.Id)">
-                        Exclude
-                    </button>
+                <span class="font-mono text-xs tabular-nums text-gb-muted lg:text-sm">@Recommendation.PositionShortLabel</span>
+                <div class="ml-auto flex items-center">
+                    <HeroPoolActions Hero="Recommendation.Hero"
+                                     IsComfort="IsComfort"
+                                     Compact="true"
+                                     OnToggleComfort="OnToggleComfort"
+                                     OnExcludeHero="OnExcludeHero" />
                 </div>
             </div>
 
-            <p class="mt-1 text-xs leading-snug text-gb-fg2" data-testid="@($"runner-up-note-{Recommendation.Rank}")">
-                @Recommendation.CoachingNote
-            </p>
+            <div class="mt-1.5">
+                <CoachingNoteView Note="@Recommendation.CoachingNote"
+                                  Compact="true"
+                                  TestId="@($"runner-up-note-{Recommendation.Rank}")" />
+            </div>
 
-            <div class="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px]">
-                <span class="font-bold text-gb-ally">@Recommendation.WinRateDeltaLabel</span>
-                <span class="text-gb-muted">@Recommendation.WinRateLabel</span>
+            <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+                <span class="font-mono text-sm font-bold tabular-nums text-gb-ally lg:text-base"
+                      title="Projected win-rate edge vs. 50% baseline after draft matchups & synergies">@Recommendation.WinRateDeltaLabel</span>
+                <span class="font-mono text-xs tabular-nums text-gb-muted lg:text-sm">@Recommendation.WinRateLabel</span>
                 @foreach (var trait in Recommendation.Hero.Traits)
                 {
-                    <span class="rounded bg-gb-elevated px-1 py-0.5 text-gb-fg2">@trait.ToDisplayName()</span>
+                    <span class="bg-gb-canvas/50 px-1.5 py-0.5 text-[11px] font-medium text-gb-muted">@trait.ToDisplayName()</span>
                 }
             </div>
         </div>

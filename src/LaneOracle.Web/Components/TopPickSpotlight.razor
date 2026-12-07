@@ -1,86 +1,95 @@
 <article aria-labelledby="top-pick-name"
-         class="relative overflow-hidden rounded-xl border-2 border-gb-gold/60 bg-linear-to-br from-gb-elevated via-gb-elevated to-gb-surface p-4 shadow-xl shadow-black/30"
+         class="lo-spotlight-enter lo-dossier-stage overflow-hidden border border-gb-border/75 shadow-spotlight"
          data-testid="top-pick">
-    <span class="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-gb-gold/10 blur-2xl" aria-hidden="true"></span>
-
-    <div class="relative grid gap-4 sm:grid-cols-[9rem_1fr_auto] sm:items-start">
-        <img src="@Recommendation.Hero.Portrait"
-             alt="@($"{Recommendation.Hero.Name} portrait")"
-             width="256"
-             height="144"
-             class="h-24 w-full rounded-lg border border-gb-border object-cover shadow-md shadow-black/40 sm:w-36"
-             data-testid="top-pick-portrait" />
+    <div class="grid gap-4 p-4 sm:grid-cols-[16rem_1fr_auto] sm:items-start lg:grid-cols-[20rem_1fr_auto] xl:grid-cols-[22.5rem_1fr_auto] 2xl:grid-cols-[25rem_1fr_auto]">
+        <div class="relative overflow-hidden bg-gb-canvas shadow-[0_14px_30px_-8px_rgba(0,0,0,0.88)]">
+            <img src="@Recommendation.Hero.Portrait"
+                 alt="@($"{Recommendation.Hero.Name} portrait")"
+                 width="360"
+                 height="202"
+                 class="lo-dossier-portrait h-40 w-full object-cover sm:h-40 sm:w-64 lg:h-44 lg:w-80 xl:h-48 xl:w-[360px] 2xl:h-52 2xl:w-[400px]"
+                 data-testid="top-pick-portrait" />
+            <span class="pointer-events-none absolute inset-0 shadow-[inset_0_0_0_1px_rgba(235,219,178,0.08)]" aria-hidden="true"></span>
+        </div>
 
         <div class="min-w-0">
-            <div class="flex flex-wrap items-center gap-2">
-                <span class="rounded bg-gb-gold px-1.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-gb-canvas" data-testid="top-pick-rank">
+            <div class="flex flex-wrap items-center gap-2.5">
+                <span class="lo-rank-badge-live bg-gb-gold px-2.5 py-0.5 font-mono text-xs font-bold uppercase tracking-[0.1em] tabular-nums text-gb-canvas"
+                      data-testid="top-pick-rank">
                     #1 Top Pick
                 </span>
-                <span class="text-[11px] font-semibold text-gb-fg2" data-testid="top-pick-position">
+                <span class="text-xs font-bold uppercase tracking-[0.1em] text-gb-fg lg:text-sm"
+                      data-testid="top-pick-position">
                     @Recommendation.PositionLabel
                 </span>
-                <span class="text-[11px] text-gb-muted">@Recommendation.Hero.PrimaryAttribute</span>
+                <span class="text-xs uppercase tracking-[0.1em] text-gb-muted lg:text-sm">@Recommendation.Hero.PrimaryAttribute</span>
             </div>
 
-            <h3 id="top-pick-name" class="mt-1 text-2xl font-black tracking-tight text-gb-fg" data-testid="top-pick-name">
+            <h3 id="top-pick-name"
+                class="lo-dossier-title mt-1.5 font-display text-3xl font-bold uppercase leading-none tracking-[0.06em] text-gb-fg sm:text-4xl lg:text-[42px] xl:text-5xl"
+                data-testid="top-pick-name">
                 @Recommendation.Hero.Name
             </h3>
 
-            <p class="mt-1.5 max-w-2xl text-sm font-medium leading-snug text-gb-fg" data-testid="top-pick-note">
-                @Recommendation.CoachingNote
-            </p>
+            <CoachingNoteView Note="@Recommendation.CoachingNote"
+                              ShowMetaFitLabel="true"
+                              TestId="top-pick-note" />
 
-            <div class="mt-2 flex flex-wrap items-center gap-1" data-testid="top-pick-traits">
+            <div class="mt-2.5 flex flex-wrap items-center gap-1.5" data-testid="top-pick-traits">
                 @foreach (var trait in Recommendation.Hero.Traits)
                 {
-                    <span class="rounded bg-gb-surface px-1.5 py-0.5 text-[10px] text-gb-fg2">@trait.ToDisplayName()</span>
+                    <span class="bg-gb-canvas/50 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-gb-muted">@trait.ToDisplayName()</span>
                 }
             </div>
-
-            <div class="mt-2.5 inline-flex max-w-full items-center gap-1.5 rounded border border-gb-border bg-gb-canvas/60 px-2 py-1"
-                 data-testid="top-pick-innate"
-                 title="@Recommendation.Hero.InnateAbility.Description"
-                 aria-describedby="top-pick-innate-desc">
-                <img src="@Recommendation.Hero.InnateAbility.Icon"
-                     alt=""
-                     width="24"
-                     height="24"
-                     class="h-5 w-5 rounded-sm"
-                     data-testid="top-pick-innate-icon" />
-                <span class="text-[9px] font-bold uppercase tracking-wider text-gb-muted">Innate</span>
-                <span class="truncate text-xs font-semibold text-gb-fg2" data-testid="top-pick-innate-name">
-                    @Recommendation.Hero.InnateAbility.Name
-                </span>
-            </div>
-            <span id="top-pick-innate-desc" class="sr-only">@Recommendation.Hero.InnateAbility.Description</span>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2 sm:flex-col sm:items-end">
-            <span class="rounded border border-gb-ally/50 bg-gb-ally/15 px-2.5 py-1 text-sm font-black text-gb-ally" data-testid="top-pick-edge">
+        <div class="flex items-center sm:justify-end">
+            <HeroPoolActions Hero="Recommendation.Hero"
+                             IsComfort="IsComfort"
+                             OnToggleComfort="OnToggleComfort"
+                             OnExcludeHero="OnExcludeHero" />
+        </div>
+    </div>
+
+    <div class="grid divide-y divide-gb-border/80 border-t border-gb-border-strong/70 bg-gb-canvas/70 sm:grid-cols-[auto_auto_1fr] sm:divide-x sm:divide-y-0">
+        <div class="flex items-center gap-3 px-4 py-2.5"
+             title="Projected win-rate edge vs. 50% baseline after draft matchups & synergies">
+            <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-gb-muted">Edge</span>
+            <span class="font-mono text-lg font-bold tabular-nums text-gb-ally lg:text-2xl" data-testid="top-pick-edge">
                 @Recommendation.WinRateDeltaLabel
             </span>
-            <span class="text-[11px] font-semibold text-gb-fg2" data-testid="top-pick-winrate">
+            <span class="text-[11px] font-mono text-gb-muted">vs. 50%</span>
+        </div>
+
+        <div class="flex items-center gap-3 px-4 py-2.5 font-mono tabular-nums">
+            <span class="font-sans text-[11px] font-bold uppercase tracking-[0.14em] text-gb-muted">Win Rate</span>
+            <span class="text-base font-bold text-gb-fg lg:text-lg" data-testid="top-pick-winrate">
                 @Recommendation.WinRateLabel
             </span>
-            <span class="text-[10px] text-gb-dim">
+            <span class="text-xs text-gb-muted">
                 @Recommendation.MatchCountLabel matches
             </span>
-            <div class="mt-1 flex items-center gap-1.5">
-                <button type="button"
-                        aria-pressed="@(IsComfort ? "true" : "false")"
-                        aria-label="@(IsComfort ? $"Remove {Recommendation.Hero.Name} from Comfort Pool" : $"Add {Recommendation.Hero.Name} to Comfort Pool")"
-                        class="rounded border px-2 py-0.5 text-xs font-bold transition-colors @(IsComfort ? "border-gb-gold bg-gb-gold/20 text-gb-gold" : "border-gb-border bg-gb-surface text-gb-muted hover:border-gb-gold hover:text-gb-gold")"
-                        data-testid="@($"comfort-toggle-{Recommendation.Hero.Slug}")"
-                        @onclick="() => OnToggleComfort.InvokeAsync(Recommendation.Hero.Id)">
-                    @(IsComfort ? "★" : "☆")
-                </button>
-                <button type="button"
-                        aria-label="@($"Exclude {Recommendation.Hero.Name}")"
-                        class="rounded border border-gb-border bg-gb-surface px-2 py-0.5 text-[11px] font-medium text-gb-muted transition-colors hover:border-gb-red hover:text-gb-red"
-                        data-testid="@($"exclude-hero-{Recommendation.Hero.Slug}")"
-                        @onclick="() => OnExcludeHero.InvokeAsync(Recommendation.Hero.Id)">
-                    Exclude
-                </button>
+        </div>
+
+        <div class="flex min-w-0 items-center gap-3 px-4 py-2.5"
+             data-testid="top-pick-innate"
+             title="@Recommendation.Hero.InnateAbility.Description">
+            <img src="@Recommendation.Hero.InnateAbility.Icon"
+                 alt=""
+                 width="56"
+                 height="56"
+                 class="h-11 w-11 shrink-0 border border-gb-gold-muted/70 lg:h-12 lg:w-12 xl:h-14 xl:w-14"
+                 data-testid="top-pick-innate-icon" />
+            <div class="min-w-0 flex-1">
+                <div class="flex items-baseline gap-2">
+                    <span class="shrink-0 text-[11px] font-bold uppercase tracking-[0.14em] text-gb-gold">Innate</span>
+                    <span class="truncate text-sm font-bold text-gb-fg lg:text-base" data-testid="top-pick-innate-name">
+                        @Recommendation.Hero.InnateAbility.Name
+                    </span>
+                </div>
+                <p class="mt-0.5 line-clamp-2 text-xs leading-snug text-gb-fg2 text-pretty md:line-clamp-none lg:text-sm">
+                    @Recommendation.Hero.InnateAbility.Description
+                </p>
             </div>
         </div>
     </div>

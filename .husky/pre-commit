@@ -1,3 +1,11 @@
 npx lint-staged
-npm run typecheck
-npm run verify:dotnet
+
+staged=$(git diff --cached --name-only --diff-filter=ACMR)
+
+if printf '%s\n' "$staged" | grep -qE '(\.ts$|tsconfig\.json$|playwright\.config\.ts$)'; then
+  npm run typecheck
+fi
+
+if printf '%s\n' "$staged" | grep -qE '(\.cs$|\.razor$|\.csproj$|\.slnx$|curated-heroes\.json$|global\.json$)'; then
+  npm run verify:dotnet
+fi
