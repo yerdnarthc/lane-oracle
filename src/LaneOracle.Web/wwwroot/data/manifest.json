@@ -3,12 +3,12 @@
   "patch": "7.42a",
   "patchTimestamp": 1795507200,
   "statsWindow": "patch",
-  "sampleSize": 93452,
-  "generatedAt": "2026-12-09T10:50:49.5198689+00:00",
-  "snapshotHash": "c3b0eaf813f3",
-  "heroesFile": "heroes.c3b0eaf813f3.json",
-  "matchupsFile": "matchups.c3b0eaf813f3.json",
-  "assetCount": 343,
+  "sampleSize": 84787,
+  "generatedAt": "2026-12-10T22:18:35.205713+00:00",
+  "snapshotHash": "e55a5610773e",
+  "heroesFile": "heroes.e55a5610773e.json",
+  "matchupsFile": "matchups.e55a5610773e.json",
+  "assetCount": 349,
   "assets": {
     "assets/heroes/antimage.png": {
       "sha256": "7e47a9f52f7f1cdcb77b38e1f3e26ce967a3ed0eceb4b0d808f5ea14d347ce39",
@@ -930,6 +930,11 @@
       "eTag": "\u0022674fb561-1421\u0022",
       "lastModified": "Wed, 04 Dec 2024 01:50:25 GMT"
     },
+    "assets/innates/ursa_ursa_maul.png": {
+      "sha256": "e854e6cd7bcb8fb51bb79d94a1185e3430c64a8f1b6ffddfc65102bab257fb6a",
+      "eTag": "\u00226b19d112-5cec\u0022",
+      "lastModified": "Wed, 09 Dec 2026 22:07:14 GMT"
+    },
     "assets/heroes/spirit_breaker.png": {
       "sha256": "9445bef6712904450335d0dd51c19fcbb5237554338f9f3d1880567bb5f496b0",
       "eTag": "\u0022674fb560-10453\u0022",
@@ -1625,6 +1630,11 @@
       "eTag": "\u0022674fb560-1b05\u0022",
       "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
     },
+    "assets/innates/mars_mars_dauntless.png": {
+      "sha256": "c78a5265321573a7ad808a5c83129966ac1a44de761f4504df6465c00849cc5b",
+      "eTag": "\u00226b19d112-829e\u0022",
+      "lastModified": "Wed, 09 Dec 2026 22:07:14 GMT"
+    },
     "assets/heroes/ringmaster.png": {
       "sha256": "78dcf87ba363828f133f143836b02568daf0711a117f68b528a55ec3f8310f79",
       "eTag": "\u0022674fb560-cb28\u0022",
@@ -1649,6 +1659,11 @@
       "sha256": "89440401b89777512925ec724614e4da879c0e341ae644f57f1e5003b6a8b80e",
       "eTag": "\u0022674fb560-14fa\u0022",
       "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
+    },
+    "assets/innates/dawnbreaker_dawnbreaker_break_of_dawn.png": {
+      "sha256": "5dfe5f7962d40c47ae0178dd8e707f13713f59be0ba98586925759565229aa7e",
+      "eTag": "\u00226b19d112-5a8c\u0022",
+      "lastModified": "Wed, 09 Dec 2026 22:07:14 GMT"
     },
     "assets/heroes/marci.png": {
       "sha256": "96116ad1b05b55f29f1dd2daa575dcd75edbb2bb6e71cead7cffbbc992392cdc",
@@ -1704,6 +1719,21 @@
       "sha256": "851bfe43fb9864511b6316310d9374483003b5c7b64aa0b2620a27141160b309",
       "eTag": "\u002269c322bf-3da7\u0022",
       "lastModified": "Tue, 24 Mar 2026 23:48:15 GMT"
+    },
+    "assets/heroes/bex.png": {
+      "sha256": "01ea71d3c3b422c66bfe89faf4021a54b9109922054bc97fcef4db99ff536068",
+      "eTag": "\u00226b19d112-10e9f\u0022",
+      "lastModified": "Wed, 09 Dec 2026 22:07:14 GMT"
+    },
+    "assets/minimap/bex.png": {
+      "sha256": "f9a3a4db12ebb5e2baa267c444423c79af547da63a719fa72abe985d4eb49dd5",
+      "eTag": "\u00226b19d112-1ac8\u0022",
+      "lastModified": "Wed, 09 Dec 2026 22:07:14 GMT"
+    },
+    "assets/innates/bex_bex_madness.png": {
+      "sha256": "ec3230cbb92ab0ca1295c62458645abd7a1a475b9886673b27abc52e4ba6dc0c",
+      "eTag": "\u00226b19d112-80f0\u0022",
+      "lastModified": "Wed, 09 Dec 2026 22:07:14 GMT"
     },
     "assets/heroes/largo.png": {
       "sha256": "5fa1ff41035b6d84886275c88df4f446a376e742d744509488291181a845fa78",
