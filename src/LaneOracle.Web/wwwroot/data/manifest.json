@@ -3,11 +3,11 @@
   "patch": "7.42a",
   "patchTimestamp": 1795507200,
   "statsWindow": "patch",
-  "sampleSize": 99110,
-  "generatedAt": "2026-12-13T21:13:29.89093+00:00",
-  "snapshotHash": "872370ad06b4",
-  "heroesFile": "heroes.872370ad06b4.json",
-  "matchupsFile": "matchups.872370ad06b4.json",
+  "sampleSize": 55682,
+  "generatedAt": "2026-12-15T13:48:41.41749+00:00",
+  "snapshotHash": "706632fd9771",
+  "heroesFile": "heroes.706632fd9771.json",
+  "matchupsFile": "matchups.706632fd9771.json",
   "assetCount": 349,
   "assets": {
     "assets/heroes/antimage.png": {
@@ -1206,9 +1206,9 @@
       "lastModified": "Wed, 04 Dec 2024 01:50:24 GMT"
     },
     "assets/innates/keeper_of_the_light_keeper_of_the_light_bright_speed.png": {
-      "sha256": "ca8de7d99841b97ebcd66ab5b6324398fa3e4215fc918b05f61c778956f5b8a3",
-      "eTag": "\u002269c322bf-806c\u0022",
-      "lastModified": "Tue, 24 Mar 2026 23:48:15 GMT"
+      "sha256": "a8646b3196c4ba8bf1fa42db6ddc672c07e57fbb7498a6a20abef227e9a3cc8a",
+      "eTag": "\u00226b19d112-6347\u0022",
+      "lastModified": "Wed, 09 Dec 2026 22:07:14 GMT"
     },
     "assets/heroes/wisp.png": {
       "sha256": "2b7a2edc56d448ce03a90d340febe227a6d1371ea00b3536996344d0f844d23c",
