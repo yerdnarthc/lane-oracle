@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "patch": "7.42a",
   "statsWindow": "patch",
-  "sampleSize": 64416,
-  "generatedAt": "2026-12-20T11:53:55.1927617+00:00",
+  "sampleSize": 64882,
+  "generatedAt": "2026-12-21T14:47:53.7656218+00:00",
   "source": "Valve datafeed \u002B dotaconstants \u002B OpenDota Herald-Ancient (avg_rank_tier 10-69, lobby_type 7)",
   "heroes": [
     {
@@ -24,8 +24,8 @@
       "portrait": "assets/heroes/antimage.png",
       "minimapIcon": "assets/minimap/antimage.png",
       "meta": {
-        "winRate": 48.04,
-        "matches": 294874
+        "winRate": 48.05,
+        "matches": 306933
       },
       "innateAbility": {
         "name": "Persecutor",
@@ -54,8 +54,8 @@
       "portrait": "assets/heroes/axe.png",
       "minimapIcon": "assets/minimap/axe.png",
       "meta": {
-        "winRate": 49.88,
-        "matches": 314673
+        "winRate": 49.82,
+        "matches": 327390
       },
       "innateAbility": {
         "name": "One Man Army",
@@ -84,8 +84,8 @@
       "portrait": "assets/heroes/bane.png",
       "minimapIcon": "assets/minimap/bane.png",
       "meta": {
-        "winRate": 49.07,
-        "matches": 54744
+        "winRate": 49.06,
+        "matches": 56521
       },
       "innateAbility": {
         "name": "Ichor of Nyctasha",
@@ -115,8 +115,8 @@
       "portrait": "assets/heroes/bloodseeker.png",
       "minimapIcon": "assets/minimap/bloodseeker.png",
       "meta": {
-        "winRate": 53.02,
-        "matches": 113429
+        "winRate": 52.89,
+        "matches": 118153
       },
       "innateAbility": {
         "name": "Sanguivore",
@@ -146,8 +146,8 @@
       "portrait": "assets/heroes/crystal_maiden.png",
       "minimapIcon": "assets/minimap/crystal_maiden.png",
       "meta": {
-        "winRate": 52.6,
-        "matches": 298113
+        "winRate": 52.57,
+        "matches": 309716
       },
       "innateAbility": {
         "name": "Glacial Guard",
@@ -174,8 +174,8 @@
       "portrait": "assets/heroes/drow_ranger.png",
       "minimapIcon": "assets/minimap/drow_ranger.png",
       "meta": {
-        "winRate": 47.83,
-        "matches": 235847
+        "winRate": 47.82,
+        "matches": 245347
       },
       "innateAbility": {
         "name": "Precision Aura",
@@ -207,8 +207,8 @@
       "portrait": "assets/heroes/earthshaker.png",
       "minimapIcon": "assets/minimap/earthshaker.png",
       "meta": {
-        "winRate": 50.7,
-        "matches": 387400
+        "winRate": 50.74,
+        "matches": 403269
       },
       "innateAbility": {
         "name": "Slugger",
@@ -236,8 +236,8 @@
       "portrait": "assets/heroes/juggernaut.png",
       "minimapIcon": "assets/minimap/juggernaut.png",
       "meta": {
-        "winRate": 50.73,
-        "matches": 274730
+        "winRate": 50.8,
+        "matches": 286772
       },
       "innateAbility": {
         "name": "Bladeform",
@@ -268,8 +268,8 @@
       "portrait": "assets/heroes/mirana.png",
       "minimapIcon": "assets/minimap/mirana.png",
       "meta": {
-        "winRate": 50.52,
-        "matches": 171819
+        "winRate": 50.42,
+        "matches": 178683
       },
       "innateAbility": {
         "name": "Celestial Quiver",
@@ -299,8 +299,8 @@
       "portrait": "assets/heroes/morphling.png",
       "minimapIcon": "assets/minimap/morphling.png",
       "meta": {
-        "winRate": 47.95,
-        "matches": 106973
+        "winRate": 48.01,
+        "matches": 111318
       },
       "innateAbility": {
         "name": "Ebb and Flow",
@@ -330,8 +330,8 @@
       "portrait": "assets/heroes/nevermore.png",
       "minimapIcon": "assets/minimap/nevermore.png",
       "meta": {
-        "winRate": 47.35,
-        "matches": 237920
+        "winRate": 47.38,
+        "matches": 247189
       },
       "innateAbility": {
         "name": "Necromastery",
@@ -358,8 +358,8 @@
       "portrait": "assets/heroes/phantom_lancer.png",
       "minimapIcon": "assets/minimap/phantom_lancer.png",
       "meta": {
-        "winRate": 51.26,
-        "matches": 204213
+        "winRate": 51.4,
+        "matches": 212248
       },
       "innateAbility": {
         "name": "Illusory Armaments",
@@ -388,8 +388,8 @@
       "portrait": "assets/heroes/puck.png",
       "minimapIcon": "assets/minimap/puck.png",
       "meta": {
-        "winRate": 47.75,
-        "matches": 62471
+        "winRate": 47.63,
+        "matches": 65668
       },
       "innateAbility": {
         "name": "Puckish",
@@ -421,8 +421,8 @@
       "portrait": "assets/heroes/pudge.png",
       "minimapIcon": "assets/minimap/pudge.png",
       "meta": {
-        "winRate": 49.18,
-        "matches": 595770
+        "winRate": 49.08,
+        "matches": 617703
       },
       "innateAbility": {
         "name": "Flesh Heap",
@@ -452,8 +452,8 @@
       "portrait": "assets/heroes/razor.png",
       "minimapIcon": "assets/minimap/razor.png",
       "meta": {
-        "winRate": 49.88,
-        "matches": 118267
+        "winRate": 49.79,
+        "matches": 123297
       },
       "innateAbility": {
         "name": "Unstable Current",
@@ -485,8 +485,8 @@
       "portrait": "assets/heroes/sand_king.png",
       "minimapIcon": "assets/minimap/sand_king.png",
       "meta": {
-        "winRate": 52.62,
-        "matches": 244693
+        "winRate": 52.65,
+        "matches": 252596
       },
       "innateAbility": {
         "name": "Caustic Finale",
@@ -515,8 +515,8 @@
       "portrait": "assets/heroes/storm_spirit.png",
       "minimapIcon": "assets/minimap/storm_spirit.png",
       "meta": {
-        "winRate": 48.7,
-        "matches": 144760
+        "winRate": 48.71,
+        "matches": 152302
       },
       "innateAbility": {
         "name": "Galvanized",
@@ -547,8 +547,8 @@
       "portrait": "assets/heroes/sven.png",
       "minimapIcon": "assets/minimap/sven.png",
       "meta": {
-        "winRate": 51.55,
-        "matches": 228233
+        "winRate": 51.44,
+        "matches": 237964
       },
       "innateAbility": {
         "name": "Wrath of God",
@@ -581,8 +581,8 @@
       "portrait": "assets/heroes/tiny.png",
       "minimapIcon": "assets/minimap/tiny.png",
       "meta": {
-        "winRate": 46.91,
-        "matches": 136691
+        "winRate": 47.01,
+        "matches": 145285
       },
       "innateAbility": {
         "name": "Insurmountable",
@@ -614,7 +614,7 @@
       "minimapIcon": "assets/minimap/vengefulspirit.png",
       "meta": {
         "winRate": 52.98,
-        "matches": 174800
+        "matches": 182691
       },
       "innateAbility": {
         "name": "Retribution",
@@ -647,8 +647,8 @@
       "portrait": "assets/heroes/windrunner.png",
       "minimapIcon": "assets/minimap/windrunner.png",
       "meta": {
-        "winRate": 50.26,
-        "matches": 369328
+        "winRate": 50.27,
+        "matches": 384253
       },
       "innateAbility": {
         "name": "Tailwind",
@@ -677,8 +677,8 @@
       "portrait": "assets/heroes/zuus.png",
       "minimapIcon": "assets/minimap/zuus.png",
       "meta": {
-        "winRate": 49.16,
-        "matches": 232250
+        "winRate": 49.04,
+        "matches": 241681
       },
       "innateAbility": {
         "name": "Static Field",
@@ -709,8 +709,8 @@
       "portrait": "assets/heroes/kunkka.png",
       "minimapIcon": "assets/minimap/kunkka.png",
       "meta": {
-        "winRate": 50.75,
-        "matches": 124247
+        "winRate": 50.8,
+        "matches": 129746
       },
       "innateAbility": {
         "name": "Admiral\u0027s Rum",
@@ -741,8 +741,8 @@
       "portrait": "assets/heroes/lina.png",
       "minimapIcon": "assets/minimap/lina.png",
       "meta": {
-        "winRate": 44.44,
-        "matches": 174269
+        "winRate": 44.41,
+        "matches": 180554
       },
       "innateAbility": {
         "name": "Slow Burn",
@@ -771,8 +771,8 @@
       "portrait": "assets/heroes/lion.png",
       "minimapIcon": "assets/minimap/lion.png",
       "meta": {
-        "winRate": 49.33,
-        "matches": 467851
+        "winRate": 49.31,
+        "matches": 487389
       },
       "innateAbility": {
         "name": "To Hell and Back",
@@ -802,8 +802,8 @@
       "portrait": "assets/heroes/shadow_shaman.png",
       "minimapIcon": "assets/minimap/shadow_shaman.png",
       "meta": {
-        "winRate": 53.35,
-        "matches": 322758
+        "winRate": 53.42,
+        "matches": 336195
       },
       "innateAbility": {
         "name": "Fowl Play",
@@ -833,8 +833,8 @@
       "portrait": "assets/heroes/slardar.png",
       "minimapIcon": "assets/minimap/slardar.png",
       "meta": {
-        "winRate": 50.76,
-        "matches": 130100
+        "winRate": 50.77,
+        "matches": 135946
       },
       "innateAbility": {
         "name": "Seaborn Sentinel",
@@ -863,8 +863,8 @@
       "portrait": "assets/heroes/tidehunter.png",
       "minimapIcon": "assets/minimap/tidehunter.png",
       "meta": {
-        "winRate": 49.8,
-        "matches": 161573
+        "winRate": 49.76,
+        "matches": 167596
       },
       "innateAbility": {
         "name": "Leviathan\u0027s Catch",
@@ -893,8 +893,8 @@
       "portrait": "assets/heroes/witch_doctor.png",
       "minimapIcon": "assets/minimap/witch_doctor.png",
       "meta": {
-        "winRate": 51.86,
-        "matches": 349773
+        "winRate": 51.8,
+        "matches": 363959
       },
       "innateAbility": {
         "name": "Gris-Gris",
@@ -922,8 +922,8 @@
       "portrait": "assets/heroes/lich.png",
       "minimapIcon": "assets/minimap/lich.png",
       "meta": {
-        "winRate": 52.4,
-        "matches": 203442
+        "winRate": 52.47,
+        "matches": 212104
       },
       "innateAbility": {
         "name": "Sacrifice",
@@ -952,8 +952,8 @@
       "portrait": "assets/heroes/riki.png",
       "minimapIcon": "assets/minimap/riki.png",
       "meta": {
-        "winRate": 54.52,
-        "matches": 220658
+        "winRate": 54.53,
+        "matches": 227934
       },
       "innateAbility": {
         "name": "Backstab",
@@ -983,8 +983,8 @@
       "portrait": "assets/heroes/enigma.png",
       "minimapIcon": "assets/minimap/enigma.png",
       "meta": {
-        "winRate": 48.11,
-        "matches": 67679
+        "winRate": 48.15,
+        "matches": 69883
       },
       "innateAbility": {
         "name": "Event Horizon",
@@ -1014,8 +1014,8 @@
       "portrait": "assets/heroes/tinker.png",
       "minimapIcon": "assets/minimap/tinker.png",
       "meta": {
-        "winRate": 45.74,
-        "matches": 89234
+        "winRate": 45.82,
+        "matches": 93045
       },
       "innateAbility": {
         "name": "Eureka!",
@@ -1045,8 +1045,8 @@
       "portrait": "assets/heroes/sniper.png",
       "minimapIcon": "assets/minimap/sniper.png",
       "meta": {
-        "winRate": 50.1,
-        "matches": 438284
+        "winRate": 50.04,
+        "matches": 455424
       },
       "innateAbility": {
         "name": "Keen Scope",
@@ -1076,8 +1076,8 @@
       "portrait": "assets/heroes/necrolyte.png",
       "minimapIcon": "assets/minimap/necrolyte.png",
       "meta": {
-        "winRate": 47.72,
-        "matches": 215919
+        "winRate": 47.77,
+        "matches": 224932
       },
       "innateAbility": {
         "name": "Sadist",
@@ -1106,8 +1106,8 @@
       "portrait": "assets/heroes/warlock.png",
       "minimapIcon": "assets/minimap/warlock.png",
       "meta": {
-        "winRate": 50.52,
-        "matches": 134150
+        "winRate": 50.62,
+        "matches": 139488
       },
       "innateAbility": {
         "name": "Eldritch Summoning",
@@ -1135,8 +1135,8 @@
       "portrait": "assets/heroes/beastmaster.png",
       "minimapIcon": "assets/minimap/beastmaster.png",
       "meta": {
-        "winRate": 50.93,
-        "matches": 81864
+        "winRate": 51.08,
+        "matches": 89562
       },
       "innateAbility": {
         "name": "Inner Beast",
@@ -1166,8 +1166,8 @@
       "portrait": "assets/heroes/queenofpain.png",
       "minimapIcon": "assets/minimap/queenofpain.png",
       "meta": {
-        "winRate": 48.58,
-        "matches": 215745
+        "winRate": 48.46,
+        "matches": 225545
       },
       "innateAbility": {
         "name": "Succubus",
@@ -1197,8 +1197,8 @@
       "portrait": "assets/heroes/venomancer.png",
       "minimapIcon": "assets/minimap/venomancer.png",
       "meta": {
-        "winRate": 48.53,
-        "matches": 175945
+        "winRate": 48.61,
+        "matches": 182592
       },
       "innateAbility": {
         "name": "Poison Sting",
@@ -1226,8 +1226,8 @@
       "portrait": "assets/heroes/faceless_void.png",
       "minimapIcon": "assets/minimap/faceless_void.png",
       "meta": {
-        "winRate": 50.32,
-        "matches": 224721
+        "winRate": 50.33,
+        "matches": 233979
       },
       "innateAbility": {
         "name": "Distortion Field",
@@ -1258,8 +1258,8 @@
       "portrait": "assets/heroes/skeleton_king.png",
       "minimapIcon": "assets/minimap/skeleton_king.png",
       "meta": {
-        "winRate": 54.98,
-        "matches": 278687
+        "winRate": 54.97,
+        "matches": 290040
       },
       "innateAbility": {
         "name": "Vampiric Spirit",
@@ -1289,8 +1289,8 @@
       "portrait": "assets/heroes/death_prophet.png",
       "minimapIcon": "assets/minimap/death_prophet.png",
       "meta": {
-        "winRate": 47.01,
-        "matches": 91283
+        "winRate": 46.94,
+        "matches": 94332
       },
       "innateAbility": {
         "name": "Witchcraft",
@@ -1317,8 +1317,8 @@
       "portrait": "assets/heroes/phantom_assassin.png",
       "minimapIcon": "assets/minimap/phantom_assassin.png",
       "meta": {
-        "winRate": 50.93,
-        "matches": 341022
+        "winRate": 50.85,
+        "matches": 354615
       },
       "innateAbility": {
         "name": "Blur",
@@ -1350,8 +1350,8 @@
       "portrait": "assets/heroes/pugna.png",
       "minimapIcon": "assets/minimap/pugna.png",
       "meta": {
-        "winRate": 46.85,
-        "matches": 90561
+        "winRate": 46.87,
+        "matches": 94099
       },
       "innateAbility": {
         "name": "Oblivion Savant",
@@ -1381,8 +1381,8 @@
       "portrait": "assets/heroes/templar_assassin.png",
       "minimapIcon": "assets/minimap/templar_assassin.png",
       "meta": {
-        "winRate": 45.81,
-        "matches": 95491
+        "winRate": 45.85,
+        "matches": 99099
       },
       "innateAbility": {
         "name": "Inner Peace",
@@ -1411,8 +1411,8 @@
       "portrait": "assets/heroes/viper.png",
       "minimapIcon": "assets/minimap/viper.png",
       "meta": {
-        "winRate": 48.2,
-        "matches": 176921
+        "winRate": 48.22,
+        "matches": 183930
       },
       "innateAbility": {
         "name": "Predator",
@@ -1440,8 +1440,8 @@
       "portrait": "assets/heroes/luna.png",
       "minimapIcon": "assets/minimap/luna.png",
       "meta": {
-        "winRate": 47.43,
-        "matches": 210733
+        "winRate": 46.96,
+        "matches": 214068
       },
       "innateAbility": {
         "name": "Lunar Blessing",
@@ -1474,7 +1474,7 @@
       "minimapIcon": "assets/minimap/dragon_knight.png",
       "meta": {
         "winRate": 50,
-        "matches": 153387
+        "matches": 157757
       },
       "innateAbility": {
         "name": "Dragon Blood",
@@ -1505,7 +1505,7 @@
       "minimapIcon": "assets/minimap/dazzle.png",
       "meta": {
         "winRate": 53.41,
-        "matches": 176854
+        "matches": 183539
       },
       "innateAbility": {
         "name": "Weave",
@@ -1536,8 +1536,8 @@
       "portrait": "assets/heroes/rattletrap.png",
       "minimapIcon": "assets/minimap/rattletrap.png",
       "meta": {
-        "winRate": 49.72,
-        "matches": 53208
+        "winRate": 49.8,
+        "matches": 55342
       },
       "innateAbility": {
         "name": "Armor Power",
@@ -1567,8 +1567,8 @@
       "portrait": "assets/heroes/leshrac.png",
       "minimapIcon": "assets/minimap/leshrac.png",
       "meta": {
-        "winRate": 47.56,
-        "matches": 33021
+        "winRate": 47.54,
+        "matches": 34187
       },
       "innateAbility": {
         "name": "Defilement",
@@ -1599,8 +1599,8 @@
       "portrait": "assets/heroes/furion.png",
       "minimapIcon": "assets/minimap/furion.png",
       "meta": {
-        "winRate": 41.5,
-        "matches": 151142
+        "winRate": 41.33,
+        "matches": 156714
       },
       "innateAbility": {
         "name": "Spirit of the Forest",
@@ -1627,8 +1627,8 @@
       "portrait": "assets/heroes/life_stealer.png",
       "minimapIcon": "assets/minimap/life_stealer.png",
       "meta": {
-        "winRate": 50.98,
-        "matches": 220789
+        "winRate": 50.84,
+        "matches": 228856
       },
       "innateAbility": {
         "name": "Ghoul Frenzy",
@@ -1657,8 +1657,8 @@
       "portrait": "assets/heroes/dark_seer.png",
       "minimapIcon": "assets/minimap/dark_seer.png",
       "meta": {
-        "winRate": 49.14,
-        "matches": 53374
+        "winRate": 49.58,
+        "matches": 55277
       },
       "innateAbility": {
         "name": "Quick Wit",
@@ -1690,7 +1690,7 @@
       "minimapIcon": "assets/minimap/clinkz.png",
       "meta": {
         "winRate": 51.66,
-        "matches": 151520
+        "matches": 159146
       },
       "innateAbility": {
         "name": "Infernal Shred",
@@ -1719,8 +1719,8 @@
       "portrait": "assets/heroes/omniknight.png",
       "minimapIcon": "assets/minimap/omniknight.png",
       "meta": {
-        "winRate": 54.47,
-        "matches": 148560
+        "winRate": 54.54,
+        "matches": 157200
       },
       "innateAbility": {
         "name": "Degen Aura",
@@ -1750,8 +1750,8 @@
       "portrait": "assets/heroes/enchantress.png",
       "minimapIcon": "assets/minimap/enchantress.png",
       "meta": {
-        "winRate": 49.29,
-        "matches": 65898
+        "winRate": 49.33,
+        "matches": 68095
       },
       "innateAbility": {
         "name": "Rabble-Rouser",
@@ -1781,7 +1781,7 @@
       "minimapIcon": "assets/minimap/huskar.png",
       "meta": {
         "winRate": 44.7,
-        "matches": 91758
+        "matches": 95058
       },
       "innateAbility": {
         "name": "Blood Magic",
@@ -1809,8 +1809,8 @@
       "portrait": "assets/heroes/night_stalker.png",
       "minimapIcon": "assets/minimap/night_stalker.png",
       "meta": {
-        "winRate": 52.06,
-        "matches": 130895
+        "winRate": 52.03,
+        "matches": 137365
       },
       "innateAbility": {
         "name": "Hunter in the Night",
@@ -1840,8 +1840,8 @@
       "portrait": "assets/heroes/broodmother.png",
       "minimapIcon": "assets/minimap/broodmother.png",
       "meta": {
-        "winRate": 51.15,
-        "matches": 92819
+        "winRate": 51.07,
+        "matches": 98594
       },
       "innateAbility": {
         "name": "Spider\u0027s Milk",
@@ -1870,8 +1870,8 @@
       "portrait": "assets/heroes/bounty_hunter.png",
       "minimapIcon": "assets/minimap/bounty_hunter.png",
       "meta": {
-        "winRate": 48.48,
-        "matches": 98531
+        "winRate": 48.5,
+        "matches": 102580
       },
       "innateAbility": {
         "name": "Big Game Hunter",
@@ -1900,8 +1900,8 @@
       "portrait": "assets/heroes/weaver.png",
       "minimapIcon": "assets/minimap/weaver.png",
       "meta": {
-        "winRate": 50.82,
-        "matches": 178701
+        "winRate": 50.75,
+        "matches": 186897
       },
       "innateAbility": {
         "name": "Threads of Fate",
@@ -1931,8 +1931,8 @@
       "portrait": "assets/heroes/jakiro.png",
       "minimapIcon": "assets/minimap/jakiro.png",
       "meta": {
-        "winRate": 49.52,
-        "matches": 159655
+        "winRate": 49.45,
+        "matches": 165715
       },
       "innateAbility": {
         "name": "Double Trouble",
@@ -1963,8 +1963,8 @@
       "portrait": "assets/heroes/batrider.png",
       "minimapIcon": "assets/minimap/batrider.png",
       "meta": {
-        "winRate": 45.71,
-        "matches": 80119
+        "winRate": 45.79,
+        "matches": 80573
       },
       "innateAbility": {
         "name": "Smoldering Resin",
@@ -1993,8 +1993,8 @@
       "portrait": "assets/heroes/chen.png",
       "minimapIcon": "assets/minimap/chen.png",
       "meta": {
-        "winRate": 49.74,
-        "matches": 27563
+        "winRate": 49.65,
+        "matches": 28594
       },
       "innateAbility": {
         "name": "Zealot",
@@ -2021,8 +2021,8 @@
       "portrait": "assets/heroes/spectre.png",
       "minimapIcon": "assets/minimap/spectre.png",
       "meta": {
-        "winRate": 54.01,
-        "matches": 185630
+        "winRate": 54.06,
+        "matches": 193581
       },
       "innateAbility": {
         "name": "Desolate",
@@ -2051,8 +2051,8 @@
       "portrait": "assets/heroes/ancient_apparition.png",
       "minimapIcon": "assets/minimap/ancient_apparition.png",
       "meta": {
-        "winRate": 52.53,
-        "matches": 217032
+        "winRate": 52.55,
+        "matches": 225195
       },
       "innateAbility": {
         "name": "Bone Chill",
@@ -2080,8 +2080,8 @@
       "portrait": "assets/heroes/doom_bringer.png",
       "minimapIcon": "assets/minimap/doom_bringer.png",
       "meta": {
-        "winRate": 46.73,
-        "matches": 83055
+        "winRate": 46.63,
+        "matches": 86484
       },
       "innateAbility": {
         "name": "Lvl ? Pain",
@@ -2108,8 +2108,8 @@
       "portrait": "assets/heroes/ursa.png",
       "minimapIcon": "assets/minimap/ursa.png",
       "meta": {
-        "winRate": 48.64,
-        "matches": 153802
+        "winRate": 48.65,
+        "matches": 159208
       },
       "innateAbility": {
         "name": "Maul",
@@ -2140,7 +2140,7 @@
       "minimapIcon": "assets/minimap/spirit_breaker.png",
       "meta": {
         "winRate": 48.19,
-        "matches": 281513
+        "matches": 292630
       },
       "innateAbility": {
         "name": "Empowering Haste",
@@ -2169,8 +2169,8 @@
       "portrait": "assets/heroes/gyrocopter.png",
       "minimapIcon": "assets/minimap/gyrocopter.png",
       "meta": {
-        "winRate": 45.55,
-        "matches": 81802
+        "winRate": 45.52,
+        "matches": 84525
       },
       "innateAbility": {
         "name": "Afterburner",
@@ -2201,8 +2201,8 @@
       "portrait": "assets/heroes/alchemist.png",
       "minimapIcon": "assets/minimap/alchemist.png",
       "meta": {
-        "winRate": 48.25,
-        "matches": 82896
+        "winRate": 48.29,
+        "matches": 85062
       },
       "innateAbility": {
         "name": "Greevil\u0027s Greed",
@@ -2233,8 +2233,8 @@
       "portrait": "assets/heroes/invoker.png",
       "minimapIcon": "assets/minimap/invoker.png",
       "meta": {
-        "winRate": 48.99,
-        "matches": 343474
+        "winRate": 48.94,
+        "matches": 356450
       },
       "innateAbility": {
         "name": "Invoke",
@@ -2263,8 +2263,8 @@
       "portrait": "assets/heroes/silencer.png",
       "minimapIcon": "assets/minimap/silencer.png",
       "meta": {
-        "winRate": 53.08,
-        "matches": 251396
+        "winRate": 53.12,
+        "matches": 261533
       },
       "innateAbility": {
         "name": "Suffer In Silence",
@@ -2291,8 +2291,8 @@
       "portrait": "assets/heroes/obsidian_destroyer.png",
       "minimapIcon": "assets/minimap/obsidian_destroyer.png",
       "meta": {
-        "winRate": 47.81,
-        "matches": 108318
+        "winRate": 47.76,
+        "matches": 111738
       },
       "innateAbility": {
         "name": "Essence Flux",
@@ -2321,8 +2321,8 @@
       "portrait": "assets/heroes/lycan.png",
       "minimapIcon": "assets/minimap/lycan.png",
       "meta": {
-        "winRate": 52.15,
-        "matches": 78440
+        "winRate": 52.29,
+        "matches": 81447
       },
       "innateAbility": {
         "name": "Pack Hunter",
@@ -2350,8 +2350,8 @@
       "portrait": "assets/heroes/brewmaster.png",
       "minimapIcon": "assets/minimap/brewmaster.png",
       "meta": {
-        "winRate": 50.5,
-        "matches": 38452
+        "winRate": 50.6,
+        "matches": 40015
       },
       "innateAbility": {
         "name": "Liquid Courage",
@@ -2380,8 +2380,8 @@
       "portrait": "assets/heroes/shadow_demon.png",
       "minimapIcon": "assets/minimap/shadow_demon.png",
       "meta": {
-        "winRate": 47.52,
-        "matches": 70915
+        "winRate": 47.56,
+        "matches": 72777
       },
       "innateAbility": {
         "name": "Menace",
@@ -2411,8 +2411,8 @@
       "portrait": "assets/heroes/lone_druid.png",
       "minimapIcon": "assets/minimap/lone_druid.png",
       "meta": {
-        "winRate": 46.81,
-        "matches": 23885
+        "winRate": 46.79,
+        "matches": 24813
       },
       "innateAbility": {
         "name": "Summon Spirit Bear",
@@ -2443,8 +2443,8 @@
       "portrait": "assets/heroes/chaos_knight.png",
       "minimapIcon": "assets/minimap/chaos_knight.png",
       "meta": {
-        "winRate": 50.31,
-        "matches": 84786
+        "winRate": 50.16,
+        "matches": 87263
       },
       "innateAbility": {
         "name": "Ahead, Armageddon",
@@ -2474,8 +2474,8 @@
       "portrait": "assets/heroes/meepo.png",
       "minimapIcon": "assets/minimap/meepo.png",
       "meta": {
-        "winRate": 54.4,
-        "matches": 50397
+        "winRate": 54.52,
+        "matches": 52837
       },
       "innateAbility": {
         "name": "Geomancy",
@@ -2505,8 +2505,8 @@
       "portrait": "assets/heroes/treant.png",
       "minimapIcon": "assets/minimap/treant.png",
       "meta": {
-        "winRate": 45.79,
-        "matches": 34350
+        "winRate": 45.9,
+        "matches": 35657
       },
       "innateAbility": {
         "name": "Nature\u0027s Guise",
@@ -2537,8 +2537,8 @@
       "portrait": "assets/heroes/ogre_magi.png",
       "minimapIcon": "assets/minimap/ogre_magi.png",
       "meta": {
-        "winRate": 50.4,
-        "matches": 338361
+        "winRate": 50.28,
+        "matches": 352887
       },
       "innateAbility": {
         "name": "Dumb Luck",
@@ -2568,8 +2568,8 @@
       "portrait": "assets/heroes/undying.png",
       "minimapIcon": "assets/minimap/undying.png",
       "meta": {
-        "winRate": 49.62,
-        "matches": 201927
+        "winRate": 49.64,
+        "matches": 209118
       },
       "innateAbility": {
         "name": "Ceaseless Dirge",
@@ -2599,8 +2599,8 @@
       "portrait": "assets/heroes/rubick.png",
       "minimapIcon": "assets/minimap/rubick.png",
       "meta": {
-        "winRate": 47.85,
-        "matches": 354178
+        "winRate": 47.88,
+        "matches": 368658
       },
       "innateAbility": {
         "name": "Curiosity",
@@ -2629,8 +2629,8 @@
       "portrait": "assets/heroes/disruptor.png",
       "minimapIcon": "assets/minimap/disruptor.png",
       "meta": {
-        "winRate": 51.65,
-        "matches": 166234
+        "winRate": 51.56,
+        "matches": 173962
       },
       "innateAbility": {
         "name": "Electromagnetic Repulsion",
@@ -2659,8 +2659,8 @@
       "portrait": "assets/heroes/nyx_assassin.png",
       "minimapIcon": "assets/minimap/nyx_assassin.png",
       "meta": {
-        "winRate": 52.63,
-        "matches": 151720
+        "winRate": 52.58,
+        "matches": 157137
       },
       "innateAbility": {
         "name": "Scarab Metabolism",
@@ -2691,8 +2691,8 @@
       "portrait": "assets/heroes/naga_siren.png",
       "minimapIcon": "assets/minimap/naga_siren.png",
       "meta": {
-        "winRate": 48.93,
-        "matches": 35298
+        "winRate": 48.96,
+        "matches": 36195
       },
       "innateAbility": {
         "name": "Eelskin",
@@ -2722,8 +2722,8 @@
       "portrait": "assets/heroes/keeper_of_the_light.png",
       "minimapIcon": "assets/minimap/keeper_of_the_light.png",
       "meta": {
-        "winRate": 47.13,
-        "matches": 76191
+        "winRate": 47.11,
+        "matches": 79511
       },
       "innateAbility": {
         "name": "Bright Speed",
@@ -2751,8 +2751,8 @@
       "portrait": "assets/heroes/wisp.png",
       "minimapIcon": "assets/minimap/wisp.png",
       "meta": {
-        "winRate": 47.09,
-        "matches": 63162
+        "winRate": 47.21,
+        "matches": 66669
       },
       "innateAbility": {
         "name": "Equilibrium",
@@ -2782,8 +2782,8 @@
       "portrait": "assets/heroes/visage.png",
       "minimapIcon": "assets/minimap/visage.png",
       "meta": {
-        "winRate": 53.56,
-        "matches": 33851
+        "winRate": 53.48,
+        "matches": 35480
       },
       "innateAbility": {
         "name": "Silent as the Grave",
@@ -2810,8 +2810,8 @@
       "portrait": "assets/heroes/slark.png",
       "minimapIcon": "assets/minimap/slark.png",
       "meta": {
-        "winRate": 49.73,
-        "matches": 262563
+        "winRate": 49.65,
+        "matches": 272891
       },
       "innateAbility": {
         "name": "Essence Shift",
@@ -2839,8 +2839,8 @@
       "portrait": "assets/heroes/medusa.png",
       "minimapIcon": "assets/minimap/medusa.png",
       "meta": {
-        "winRate": 50.23,
-        "matches": 57093
+        "winRate": 50.18,
+        "matches": 59005
       },
       "innateAbility": {
         "name": "Mana Shield",
@@ -2870,8 +2870,8 @@
       "portrait": "assets/heroes/troll_warlord.png",
       "minimapIcon": "assets/minimap/troll_warlord.png",
       "meta": {
-        "winRate": 53.5,
-        "matches": 96940
+        "winRate": 53.57,
+        "matches": 99769
       },
       "innateAbility": {
         "name": "Battle Stance",
@@ -2900,8 +2900,8 @@
       "portrait": "assets/heroes/centaur.png",
       "minimapIcon": "assets/minimap/centaur.png",
       "meta": {
-        "winRate": 46.68,
-        "matches": 73655
+        "winRate": 46.61,
+        "matches": 75991
       },
       "innateAbility": {
         "name": "Horsepower",
@@ -2933,8 +2933,8 @@
       "portrait": "assets/heroes/magnataur.png",
       "minimapIcon": "assets/minimap/magnataur.png",
       "meta": {
-        "winRate": 49.84,
-        "matches": 274489
+        "winRate": 49.87,
+        "matches": 285150
       },
       "innateAbility": {
         "name": "Solid Core",
@@ -2965,8 +2965,8 @@
       "portrait": "assets/heroes/shredder.png",
       "minimapIcon": "assets/minimap/shredder.png",
       "meta": {
-        "winRate": 43.93,
-        "matches": 80962
+        "winRate": 44.13,
+        "matches": 83652
       },
       "innateAbility": {
         "name": "Exposure Therapy",
@@ -2995,8 +2995,8 @@
       "portrait": "assets/heroes/bristleback.png",
       "minimapIcon": "assets/minimap/bristleback.png",
       "meta": {
-        "winRate": 49.98,
-        "matches": 164204
+        "winRate": 50.12,
+        "matches": 170901
       },
       "innateAbility": {
         "name": "Prickly",
@@ -3028,8 +3028,8 @@
       "portrait": "assets/heroes/tusk.png",
       "minimapIcon": "assets/minimap/tusk.png",
       "meta": {
-        "winRate": 48.29,
-        "matches": 88369
+        "winRate": 48.17,
+        "matches": 92198
       },
       "innateAbility": {
         "name": "Bitter Chill",
@@ -3058,8 +3058,8 @@
       "portrait": "assets/heroes/skywrath_mage.png",
       "minimapIcon": "assets/minimap/skywrath_mage.png",
       "meta": {
-        "winRate": 50.13,
-        "matches": 244283
+        "winRate": 50.11,
+        "matches": 254445
       },
       "innateAbility": {
         "name": "Shield of the Scion",
@@ -3089,8 +3089,8 @@
       "portrait": "assets/heroes/abaddon.png",
       "minimapIcon": "assets/minimap/abaddon.png",
       "meta": {
-        "winRate": 56.21,
-        "matches": 235346
+        "winRate": 56.23,
+        "matches": 244817
       },
       "innateAbility": {
         "name": "Withering Mist",
@@ -3120,8 +3120,8 @@
       "portrait": "assets/heroes/elder_titan.png",
       "minimapIcon": "assets/minimap/elder_titan.png",
       "meta": {
-        "winRate": 51.19,
-        "matches": 34898
+        "winRate": 50.92,
+        "matches": 36167
       },
       "innateAbility": {
         "name": "Momentum",
@@ -3150,8 +3150,8 @@
       "portrait": "assets/heroes/legion_commander.png",
       "minimapIcon": "assets/minimap/legion_commander.png",
       "meta": {
-        "winRate": 52.45,
-        "matches": 305615
+        "winRate": 52.46,
+        "matches": 317788
       },
       "innateAbility": {
         "name": "Outfight Them!",
@@ -3181,8 +3181,8 @@
       "portrait": "assets/heroes/techies.png",
       "minimapIcon": "assets/minimap/techies.png",
       "meta": {
-        "winRate": 50.72,
-        "matches": 179418
+        "winRate": 50.66,
+        "matches": 185963
       },
       "innateAbility": {
         "name": "M.A.D.",
@@ -3211,8 +3211,8 @@
       "portrait": "assets/heroes/ember_spirit.png",
       "minimapIcon": "assets/minimap/ember_spirit.png",
       "meta": {
-        "winRate": 46.78,
-        "matches": 77336
+        "winRate": 46.58,
+        "matches": 81594
       },
       "innateAbility": {
         "name": "Immolation",
@@ -3243,8 +3243,8 @@
       "portrait": "assets/heroes/earth_spirit.png",
       "minimapIcon": "assets/minimap/earth_spirit.png",
       "meta": {
-        "winRate": 46.12,
-        "matches": 43067
+        "winRate": 46.13,
+        "matches": 44702
       },
       "innateAbility": {
         "name": "Stone Remnant",
@@ -3273,8 +3273,8 @@
       "portrait": "assets/heroes/abyssal_underlord.png",
       "minimapIcon": "assets/minimap/abyssal_underlord.png",
       "meta": {
-        "winRate": 49.29,
-        "matches": 84244
+        "winRate": 49.34,
+        "matches": 87040
       },
       "innateAbility": {
         "name": "Invading Force",
@@ -3302,8 +3302,8 @@
       "portrait": "assets/heroes/terrorblade.png",
       "minimapIcon": "assets/minimap/terrorblade.png",
       "meta": {
-        "winRate": 45.5,
-        "matches": 61837
+        "winRate": 45.47,
+        "matches": 64116
       },
       "innateAbility": {
         "name": "Dark Unity",
@@ -3335,8 +3335,8 @@
       "portrait": "assets/heroes/phoenix.png",
       "minimapIcon": "assets/minimap/phoenix.png",
       "meta": {
-        "winRate": 49.07,
-        "matches": 62689
+        "winRate": 49.2,
+        "matches": 65397
       },
       "innateAbility": {
         "name": "Dying Light",
@@ -3363,8 +3363,8 @@
       "portrait": "assets/heroes/oracle.png",
       "minimapIcon": "assets/minimap/oracle.png",
       "meta": {
-        "winRate": 50.73,
-        "matches": 74401
+        "winRate": 50.55,
+        "matches": 77209
       },
       "innateAbility": {
         "name": "Prognosticate",
@@ -3395,8 +3395,8 @@
       "portrait": "assets/heroes/winter_wyvern.png",
       "minimapIcon": "assets/minimap/winter_wyvern.png",
       "meta": {
-        "winRate": 49.23,
-        "matches": 88537
+        "winRate": 49.42,
+        "matches": 91494
       },
       "innateAbility": {
         "name": "Eldwurm\u0027s Edda",
@@ -3426,8 +3426,8 @@
       "portrait": "assets/heroes/arc_warden.png",
       "minimapIcon": "assets/minimap/arc_warden.png",
       "meta": {
-        "winRate": 50.9,
-        "matches": 128232
+        "winRate": 50.96,
+        "matches": 134121
       },
       "innateAbility": {
         "name": "Runic Infusion",
@@ -3459,8 +3459,8 @@
       "portrait": "assets/heroes/monkey_king.png",
       "minimapIcon": "assets/minimap/monkey_king.png",
       "meta": {
-        "winRate": 50.95,
-        "matches": 345355
+        "winRate": 50.97,
+        "matches": 354661
       },
       "innateAbility": {
         "name": "Mischief",
@@ -3490,8 +3490,8 @@
       "portrait": "assets/heroes/dark_willow.png",
       "minimapIcon": "assets/minimap/dark_willow.png",
       "meta": {
-        "winRate": 48.17,
-        "matches": 124449
+        "winRate": 48.23,
+        "matches": 128920
       },
       "innateAbility": {
         "name": "Pixie Dust",
@@ -3523,8 +3523,8 @@
       "portrait": "assets/heroes/pangolier.png",
       "minimapIcon": "assets/minimap/pangolier.png",
       "meta": {
-        "winRate": 44.84,
-        "matches": 46166
+        "winRate": 44.9,
+        "matches": 47403
       },
       "innateAbility": {
         "name": "Fortune Favors the Bold",
@@ -3555,7 +3555,7 @@
       "minimapIcon": "assets/minimap/grimstroke.png",
       "meta": {
         "winRate": 52.53,
-        "matches": 148072
+        "matches": 154308
       },
       "innateAbility": {
         "name": "Ink Trail",
@@ -3587,8 +3587,8 @@
       "portrait": "assets/heroes/hoodwink.png",
       "minimapIcon": "assets/minimap/hoodwink.png",
       "meta": {
-        "winRate": 46.94,
-        "matches": 172808
+        "winRate": 46.97,
+        "matches": 180284
       },
       "innateAbility": {
         "name": "Mistwoods Wayfarer",
@@ -3617,8 +3617,8 @@
       "portrait": "assets/heroes/void_spirit.png",
       "minimapIcon": "assets/minimap/void_spirit.png",
       "meta": {
-        "winRate": 50.96,
-        "matches": 204843
+        "winRate": 51.03,
+        "matches": 219385
       },
       "innateAbility": {
         "name": "Intrinsic Edge",
@@ -3650,8 +3650,8 @@
       "portrait": "assets/heroes/snapfire.png",
       "minimapIcon": "assets/minimap/snapfire.png",
       "meta": {
-        "winRate": 44.78,
-        "matches": 106775
+        "winRate": 44.8,
+        "matches": 110545
       },
       "innateAbility": {
         "name": "Boomstick",
@@ -3682,8 +3682,8 @@
       "portrait": "assets/heroes/mars.png",
       "minimapIcon": "assets/minimap/mars.png",
       "meta": {
-        "winRate": 48.34,
-        "matches": 109504
+        "winRate": 48.21,
+        "matches": 114220
       },
       "innateAbility": {
         "name": "Dauntless",
@@ -3713,8 +3713,8 @@
       "portrait": "assets/heroes/ringmaster.png",
       "minimapIcon": "assets/minimap/ringmaster.png",
       "meta": {
-        "winRate": 48.08,
-        "matches": 165031
+        "winRate": 48.11,
+        "matches": 169880
       },
       "innateAbility": {
         "name": "Dark Carnival Barker",
@@ -3747,8 +3747,8 @@
       "portrait": "assets/heroes/dawnbreaker.png",
       "minimapIcon": "assets/minimap/dawnbreaker.png",
       "meta": {
-        "winRate": 51.31,
-        "matches": 129115
+        "winRate": 51.15,
+        "matches": 133895
       },
       "innateAbility": {
         "name": "Break of Dawn",
@@ -3781,8 +3781,8 @@
       "portrait": "assets/heroes/marci.png",
       "minimapIcon": "assets/minimap/marci.png",
       "meta": {
-        "winRate": 51.23,
-        "matches": 98815
+        "winRate": 51.19,
+        "matches": 104213
       },
       "innateAbility": {
         "name": "Special Delivery",
@@ -3813,8 +3813,8 @@
       "portrait": "assets/heroes/primal_beast.png",
       "minimapIcon": "assets/minimap/primal_beast.png",
       "meta": {
-        "winRate": 49.29,
-        "matches": 133802
+        "winRate": 49.39,
+        "matches": 139030
       },
       "innateAbility": {
         "name": "Colossal",
@@ -3845,8 +3845,8 @@
       "portrait": "assets/heroes/muerta.png",
       "minimapIcon": "assets/minimap/muerta.png",
       "meta": {
-        "winRate": 50.96,
-        "matches": 61706
+        "winRate": 50.84,
+        "matches": 63953
       },
       "innateAbility": {
         "name": "Supernatural",
@@ -3876,8 +3876,8 @@
       "portrait": "assets/heroes/kez.png",
       "minimapIcon": "assets/minimap/kez.png",
       "meta": {
-        "winRate": 44.98,
-        "matches": 116610
+        "winRate": 45.14,
+        "matches": 122025
       },
       "innateAbility": {
         "name": "Switch Discipline",
@@ -3906,8 +3906,8 @@
       "portrait": "assets/heroes/bex.png",
       "minimapIcon": "assets/minimap/bex.png",
       "meta": {
-        "winRate": 50.41,
-        "matches": 881788
+        "winRate": 50.65,
+        "matches": 871940
       },
       "innateAbility": {
         "name": "Mouth of Madness",
@@ -3938,8 +3938,8 @@
       "portrait": "assets/heroes/largo.png",
       "minimapIcon": "assets/minimap/largo.png",
       "meta": {
-        "winRate": 47.59,
-        "matches": 32848
+        "winRate": 47.57,
+        "matches": 33166
       },
       "innateAbility": {
         "name": "Encore",
