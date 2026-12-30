@@ -3,11 +3,11 @@
   "patch": "7.42a",
   "patchTimestamp": 1795507200,
   "statsWindow": "patch",
-  "sampleSize": 65818,
-  "generatedAt": "2026-12-29T01:41:23.9210591+00:00",
-  "snapshotHash": "95cfa275e1d9",
-  "heroesFile": "heroes.95cfa275e1d9.json",
-  "matchupsFile": "matchups.95cfa275e1d9.json",
+  "sampleSize": 135945,
+  "generatedAt": "2026-12-30T05:50:54.4892437+00:00",
+  "snapshotHash": "c0bcbb57d3be",
+  "heroesFile": "heroes.c0bcbb57d3be.json",
+  "matchupsFile": "matchups.c0bcbb57d3be.json",
   "assetCount": 349,
   "assets": {
     "assets/heroes/antimage.png": {
